@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DRIP — Achados de moda</title>
-<meta name="description" content="Achados de moda e estilo selecionados por Alisson Lira. Ofertas da Shopee, Shein e Mercado Livre.">
+<title>DRIP — Moda e estilo</title>
+<meta name="description" content="Moda e estilo selecionados por Alisson Lira. Ofertas da Shopee, Shein e Mercado Livre.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -134,7 +134,7 @@ footer{border-top:1px solid var(--linha)}
 <div id="loading" aria-hidden="true">
   <div class="marca">LIRA<em>.</em>LOOK</div>
   <div class="anel"></div>
-  <p>Separando os achados</p>
+  <p>Separando o drip</p>
 </div>
 
 <header class="topo">
@@ -146,7 +146,7 @@ footer{border-top:1px solid var(--linha)}
 
 <section class="hero">
   <div class="hero-in">
-    <span class="selo">Achados atualizados</span>
+    <span class="selo">Novidades toda semana</span>
     <h1>Estilo<br><span class="vazado">que se</span><br><span class="destaque">veste.</span></h1>
     <p class="sub">Curadoria de moda e estilo selecionada por <strong>Alisson Lira</strong> — peças que eu usaria, com preço que cabe no bolso.</p>
     <div class="lojas">
@@ -191,12 +191,12 @@ var PRODUTOS = [
   { nome:"Exemplo — troque no painel", preco:0, categoria:"Feminino", loja:"Shein", link:"", foto:"", exemplo:true },
   { nome:"Exemplo — troque no painel", preco:0, categoria:"Tênis", loja:"Mercado Livre", link:"", foto:"", exemplo:true },
   { nome:"Exemplo — troque no painel", preco:0, categoria:"Acessórios", loja:"Shopee", link:"", foto:"", exemplo:true },
-  { nome:"Exemplo — troque no painel", preco:0, categoria:"Achados", loja:"Shein", link:"", foto:"", exemplo:true },
+  { nome:"Exemplo — troque no painel", preco:0, categoria:"Destaques", loja:"Shein", link:"", foto:"", exemplo:true },
   { nome:"Exemplo — troque no painel", preco:0, categoria:"Masculino", loja:"Mercado Livre", link:"", foto:"", exemplo:true }
 ];
 
 var CHAVE_LOCAL = "lira-estilo-produtos-v1";
-var CATEGORIAS = ["Todos","Masculino","Feminino","Tênis","Acessórios","Achados"];
+var CATEGORIAS = ["Todos","Masculino","Feminino","Tênis","Acessórios","Destaques"];
 var GRADIENTES = [
   "linear-gradient(145deg,#2b2118,#57402a)",
   "linear-gradient(145deg,#1a1f2e,#33406b)",
@@ -268,12 +268,12 @@ function desenharGrade(){
   });
 
   document.getElementById("contagem").innerHTML =
-    "<b>" + lista.length + "</b> " + (lista.length === 1 ? "achado" : "achados") +
+    "<b>" + lista.length + "</b> " + (lista.length === 1 ? "peça" : "peças") +
     (categoriaAtiva !== "Todos" ? " em " + escapar(categoriaAtiva) : " na vitrine");
 
   if(!lista.length){
     grade.innerHTML = '<div class="vazio"><div class="titulo">Nada por aqui ainda</div>' +
-      "Nenhum achado bate com essa busca. Tenta outra palavra ou categoria.</div>";
+      "Nenhuma peça bate com essa busca. Tenta outra palavra ou categoria.</div>";
     return;
   }
 
@@ -291,7 +291,7 @@ function desenharGrade(){
         (p.exemplo ? '<span class="selo-exemplo">Exemplo</span>' : '') +
       '</div>' +
       '<div class="corpo">' +
-        '<span class="categoria">' + escapar(p.categoria || "Achados") + '</span>' +
+        '<span class="categoria">' + escapar(p.categoria || "Destaques") + '</span>' +
         '<h3>' + escapar(p.nome) + '</h3>' +
         '<div class="preco">' + formatarPreco(p.preco) +
           (Number(p.preco) > 0 ? ' <small>na loja</small>' : '') + '</div>' +
