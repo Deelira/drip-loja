@@ -81,6 +81,11 @@ button{font-family:inherit;cursor:pointer}
 .kit-corpo button{margin-top:10px;background:var(--acento);color:var(--acento-texto);border:none;font-weight:800;font-size:15px;padding:15px;border-radius:14px;cursor:pointer}
 @media(max-width:560px){.kits{padding:28px 12px 2px}.kits-grade{grid-template-columns:1fr 1fr;gap:10px}.kit-corpo{padding:12px}.kit-corpo h3{font-size:15px}.kit-corpo .total-kit{font-size:17px}.kit-corpo button{padding:12px;font-size:13px}}
 
+
+.banner-kits{display:flex;align-items:center;justify-content:space-between;gap:14px;width:calc(100% - 40px);max-width:1200px;margin:26px auto 0;background:var(--texto);color:var(--fundo);border:none;border-radius:16px;padding:17px 20px;font-size:14.5px;text-align:left;cursor:pointer}
+.banner-kits .ver{flex:0 0 auto;font-weight:800;color:#ffb59a}
+@media(max-width:560px){.banner-kits{width:calc(100% - 24px);padding:15px 16px;font-size:13.5px}}
+
 /* ===== Busca e filtros ===== */
 .ferramentas{max-width:1240px;margin:0 auto;padding:34px 20px 6px}
 .busca{position:relative;max-width:560px}
@@ -241,7 +246,10 @@ footer{border-top:1px solid var(--linha)}
 </section>
 
 <main>
-  <section class="kits" id="kits">
+  <button class="banner-kits" id="bannerKits" type="button">
+    <span><b>Kits prontos</b> — look completo montado pra ti, num toque só</span><span class="ver">Ver kits →</span>
+  </button>
+  <section class="kits" id="kits" style="display:none">
     <div class="kits-topo"><h2>Kits prontos</h2><span>look completo</span></div>
     <p>Combinações montadas pra tu não pensar muito: um toque e o kit inteiro vai pro carrinho.</p>
     <div class="kits-grade" id="kitsGrade"></div>
@@ -963,7 +971,7 @@ var PRODUTOS = [
 ];
 
 var CHAVE_LOCAL = "lira-estilo-produtos-v1";
-var CATEGORIAS = ["Todos","Oversized","Cargo","Jeans","Bermuda","Moletom","Tênis","Feminino","Bonés","Correntes"];
+var CATEGORIAS = ["Todos","Kits prontos","Oversized","Básicas","Regatas","Cargo","Jeans","Bermuda","Shorts","Jogger","Moletom","Jaquetas","Tênis","Feminino","Croppeds","Saias","Vestidos","Bonés","Correntes","Óculos","Relógios","Mochilas","Meias"];
 var GRADIENTES = [
   "linear-gradient(145deg,#2b2118,#57402a)",
   "linear-gradient(145deg,#1a1f2e,#33406b)",
@@ -1035,10 +1043,14 @@ function desenharGrade(){
   });
 
   listaAtual = lista;
-  document.getElementById("kits").style.display = (categoriaAtiva === "Todos" && !termo) ? "" : "none";
-  document.getElementById("contagem").innerHTML =
-    "<b>" + lista.length + "</b> " + (lista.length === 1 ? "peça" : "peças") +
-    (categoriaAtiva !== "Todos" ? " em " + escapar(categoriaAtiva) : " na vitrine");
+  var mostrandoKits = categoriaAtiva === "Kits prontos" && !termo;
+  document.getElementById("kits").style.display = mostrandoKits ? "" : "none";
+  document.getElementById("bannerKits").style.display = mostrandoKits ? "none" : "";
+  document.getElementById("contagem").innerHTML = mostrandoKits
+    ? "<b>" + KITS.length + "</b> kits prontos pra montar o look"
+    : "<b>" + lista.length + "</b> " + (lista.length === 1 ? "peça" : "peças") +
+      (categoriaAtiva !== "Todos" ? " em " + escapar(categoriaAtiva) : " na vitrine");
+  if(mostrandoKits){ grade.innerHTML = ""; return; }
 
   if(!lista.length){
     grade.innerHTML = '<div class="vazio"><div class="titulo">Nada por aqui ainda</div>' +
@@ -1254,6 +1266,11 @@ function desenharKits(){
 }
 
 desenharKits();
+document.getElementById("bannerKits").addEventListener("click", function(){
+  categoriaAtiva = "Kits prontos";
+  desenharFiltros(); desenharGrade();
+  document.getElementById("kits").scrollIntoView({behavior:"smooth"});
+});
 desenharFiltros();
 desenharGrade();
 
