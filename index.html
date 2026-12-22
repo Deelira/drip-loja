@@ -113,6 +113,27 @@ footer{border-top:1px solid var(--linha)}
 .aviso{font-size:12.5px;line-height:1.65;color:#7d776c;max-width:720px}
 .credito{font-size:12px;color:#5d594f;letter-spacing:.04em}
 
+
+/* ===== Modal de prévia ===== */
+.modal-fundo{position:fixed;inset:0;background:rgba(5,5,4,.72);backdrop-filter:blur(8px);display:none;align-items:flex-end;justify-content:center;z-index:60}
+.modal-fundo.aberto{display:flex}
+.modal{background:var(--superficie);border:1px solid var(--linha);border-radius:26px 26px 0 0;width:100%;max-width:520px;max-height:92dvh;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--acento) transparent;animation:sobe .3s ease}
+.modal::-webkit-scrollbar{width:5px}.modal::-webkit-scrollbar-thumb{background:var(--acento);border-radius:99px}
+@keyframes sobe{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.modal .m-foto{position:relative;aspect-ratio:4/3;background:var(--superficie2)}
+.modal .m-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.modal .fechar{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--linha);background:rgba(10,10,9,.65);color:#fff;font-size:17px;cursor:pointer;backdrop-filter:blur(6px)}
+.modal .m-corpo{padding:22px 22px 28px;display:flex;flex-direction:column;gap:8px}
+.modal .m-cat{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.modal h2{font-size:20px;line-height:1.35}
+.modal .m-preco{font-family:Syne,sans-serif;font-weight:800;font-size:32px}
+.modal .m-preco small{font-family:Inter,sans-serif;font-size:12.5px;font-weight:500;color:var(--muted)}
+.modal .m-nota{font-size:13px;color:var(--muted);line-height:1.55}
+.modal .comprar{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:9px;background:var(--acento);color:var(--acento-texto);font-weight:800;font-size:16px;padding:17px;border-radius:16px}
+.modal .comprar svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.card{cursor:pointer}
+@media(min-width:640px){.modal-fundo{align-items:center;padding:20px}.modal{border-radius:26px}}
+
 @media(max-width:560px){
   .grade{grid-template-columns:repeat(3,1fr);gap:9px;padding:16px 12px 56px}
   .ferramentas{padding:26px 14px 4px}
@@ -132,14 +153,14 @@ footer{border-top:1px solid var(--linha)}
 <body>
 
 <div id="loading" aria-hidden="true">
-  <div class="marca">LIRA<em>.</em>LOOK</div>
+  <div class="marca">DRIP<em>.</em></div>
   <div class="anel"></div>
   <p>Separando o drip</p>
 </div>
 
 <header class="topo">
   <div class="topo-in">
-    <a class="logo" href="#">LIRA<em>.</em>LOOK</a>
+    <a class="logo" href="#">DRIP<em>.</em></a>
     <a class="perfil" href="https://instagram.com/oalissonlira" target="_blank" rel="noopener">@oalissonlira</a>
   </div>
 </header>
@@ -169,9 +190,14 @@ footer{border-top:1px solid var(--linha)}
   <section class="grade" id="grade" aria-live="polite"></section>
 </main>
 
+
+<div class="modal-fundo" id="modalFundo" role="dialog" aria-modal="true" aria-label="Prévia do produto">
+  <div class="modal" id="modalCaixa"></div>
+</div>
+
 <footer>
   <div class="rodape-in">
-    <span class="logo">LIRA<em>.</em>LOOK</span>
+    <span class="logo">DRIP<em>.</em></span>
     <p class="aviso">Preços e disponibilidade são definidos pelas lojas e podem mudar a qualquer momento. A entrega é garantida e feita por elas, assim como a troca e a garantia.</p>
     <p class="credito">Página criada por Alisson Lira</p>
   </div>
@@ -357,6 +383,7 @@ function desenharGrade(){
     return naCategoria && noTermo;
   });
 
+  listaAtual = lista;
   document.getElementById("contagem").innerHTML =
     "<b>" + lista.length + "</b> " + (lista.length === 1 ? "peça" : "peças") +
     (categoriaAtiva !== "Todos" ? " em " + escapar(categoriaAtiva) : " na vitrine");
@@ -372,10 +399,10 @@ function desenharGrade(){
       ? '<img src="' + escapar(p.foto) + '" alt="' + escapar(p.nome) + '" loading="lazy" onerror="this.remove()">'
       : '<div class="gradiente" style="background:' + GRADIENTES[i % GRADIENTES.length] + '"><span>LE</span></div>';
     var botao = p.link
-      ? '<a class="oferta" href="' + escapar(p.link) + '" target="_blank" rel="noopener sponsored">Ver oferta' +
-        '<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>'
+      ? '<span class="oferta">Ver oferta' +
+        '<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>'
       : '<button class="oferta desativada" type="button" disabled>Em breve</button>';
-    return '<article class="card">' +
+    return '<article class="card" data-idx="' + i + '">' +
       '<div class="foto">' + foto +
         '<span class="selo-loja ' + classeLoja(p.loja) + '">' + escapar(p.loja || "Loja") + '</span>' +
         (p.exemplo ? '<span class="selo-exemplo">Exemplo</span>' : '') +
@@ -389,6 +416,47 @@ function desenharGrade(){
       '</div></article>';
   }).join("");
 }
+
+
+var listaAtual = [];
+function abrirModal(p){
+  var caixa = document.getElementById("modalCaixa");
+  caixa.innerHTML =
+    '<div class="m-foto">' +
+      (p.foto ? '<img src="' + escapar(p.foto) + '" alt="' + escapar(p.nome) + '">' : '') +
+      '<span class="selo-loja ' + classeLoja(p.loja) + '">' + escapar(p.loja || "Loja") + '</span>' +
+      '<button class="fechar" type="button" id="modalFechar" aria-label="Fechar">✕</button>' +
+    '</div>' +
+    '<div class="m-corpo">' +
+      '<span class="m-cat">' + escapar(p.categoria || "") + '</span>' +
+      '<h2>' + escapar(p.nome) + '</h2>' +
+      '<div class="m-preco">' + formatarPreco(p.preco) + ' <small>na ' + escapar(p.loja || "loja") + '</small></div>' +
+      '<p class="m-nota">Você conclui a compra na loja oficial, com a sua conta de lá. A entrega é garantida e feita pela loja.</p>' +
+      (p.link
+        ? '<a class="comprar" href="' + escapar(p.link) + '" target="_blank" rel="noopener sponsored">Comprar na ' + escapar(p.loja || "loja") +
+          '<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>'
+        : '<span class="comprar" style="opacity:.5">Em breve</span>') +
+    '</div>';
+  document.getElementById("modalFundo").classList.add("aberto");
+  document.body.style.overflow = "hidden";
+  document.getElementById("modalFechar").addEventListener("click", fecharModal);
+}
+function fecharModal(){
+  document.getElementById("modalFundo").classList.remove("aberto");
+  document.body.style.overflow = "";
+}
+document.getElementById("modalFundo").addEventListener("click", function(ev){
+  if(ev.target === this) fecharModal();
+});
+document.addEventListener("keydown", function(ev){
+  if(ev.key === "Escape") fecharModal();
+});
+document.getElementById("grade").addEventListener("click", function(ev){
+  var card = ev.target.closest(".card");
+  if(!card) return;
+  var p = listaAtual[Number(card.getAttribute("data-idx"))];
+  if(p) abrirModal(p);
+});
 
 document.getElementById("busca").addEventListener("input", function(ev){
   termoBusca = ev.target.value;
