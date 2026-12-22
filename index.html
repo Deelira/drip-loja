@@ -253,11 +253,6 @@ footer{border-top:1px solid var(--linha)}
   <button class="banner-kits" id="bannerKits" type="button">
     <span><b>Kits prontos</b> — look completo montado pra ti, num toque só</span><span class="ver">Ver kits →</span>
   </button>
-  <section class="kits" id="kits" style="display:none">
-    <div class="kits-topo"><h2>Kits prontos</h2><span>look completo</span></div>
-    <p>Combinações montadas pra tu não pensar muito: um toque e o kit inteiro vai pro carrinho.</p>
-    <div class="kits-grade" id="kitsGrade"></div>
-  </section>
   <div class="ferramentas">
     <div class="busca">
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -267,6 +262,11 @@ footer{border-top:1px solid var(--linha)}
     <nav class="filtros" id="filtros" aria-label="Categorias"></nav>
     <p class="contagem" id="contagem"></p>
   </div>
+  <section class="kits" id="kits" style="display:none">
+    <div class="kits-topo"><h2>Kits prontos</h2><span>look completo</span></div>
+    <p>Combinações montadas pra tu não pensar muito: um toque e o kit inteiro vai pro carrinho.</p>
+    <div class="kits-grade" id="kitsGrade"></div>
+  </section>
   <section class="grade" id="grade" aria-live="polite"></section>
 </main>
 
@@ -1295,7 +1295,7 @@ desenharKits();
 document.getElementById("bannerKits").addEventListener("click", function(){
   categoriaAtiva = "Kits prontos";
   desenharFiltros(); desenharGrade();
-  document.getElementById("kits").scrollIntoView({behavior:"smooth"});
+  document.querySelector(".ferramentas").scrollIntoView({behavior:"smooth"});
 });
 desenharFiltroLojas();
 desenharFiltros();
