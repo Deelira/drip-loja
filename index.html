@@ -78,7 +78,7 @@ button{font-family:inherit;cursor:pointer}
 .contagem b{color:var(--texto)}
 
 /* ===== Grade ===== */
-.grade{max-width:1240px;margin:0 auto;padding:22px 20px 70px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.grade{max-width:1240px;margin:0 auto;padding:22px 20px 70px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
 .card{background:var(--superficie);border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s ease,border-color .3s ease}
 .card:hover{transform:translateY(-5px);border-color:rgba(216,255,62,.4)}
 .card .foto{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--superficie2)}
@@ -114,14 +114,14 @@ footer{border-top:1px solid var(--linha)}
 .credito{font-size:12px;color:#5d594f;letter-spacing:.04em}
 
 @media(max-width:560px){
-  .grade{grid-template-columns:repeat(2,1fr);gap:12px;padding:18px 14px 56px}
+  .grade{grid-template-columns:repeat(3,1fr);gap:9px;padding:16px 12px 56px}
   .ferramentas{padding:26px 14px 4px}
   .hero-in{padding-left:16px;padding-right:16px}
   .topo-in{padding:12px 14px}
-  .card .corpo{padding:14px}
-  .card h3{font-size:14px}
-  .card .preco{font-size:19px}
-  .card .oferta{padding:13px;font-size:14px}
+  .card .corpo{padding:10px}
+  .card h3{font-size:11.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .card .preco{font-size:15px}
+  .card .oferta{padding:9px 4px;font-size:12px;border-radius:10px;margin-top:9px}
   .card .foto .gradiente span{font-size:42px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -190,7 +190,7 @@ var PRODUTOS = [
   {
     "nome": "Camiseta Oversized Masculina Algodão Premium Streetwear Moderna Skate ",
     "preco": 24.89,
-    "categoria": "Masculino",
+    "categoria": "Oversized",
     "loja": "Shopee",
     "link": "https://shp.ee/ta1azbd7",
     "foto": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-mdbqq7uhmpma21@resize_w250_nl.webp"
@@ -198,7 +198,7 @@ var PRODUTOS = [
   {
     "nome": "BEAST FASHION Camiseta oversized streetwear, modelagem larga para um e",
     "preco": 27.97,
-    "categoria": "Masculino",
+    "categoria": "Oversized",
     "loja": "Shopee",
     "link": "https://shp.ee/omreqdje",
     "foto": "https://down-br.img.susercontent.com/file/sg-11134201-8259i-mg19o5wyqgi182@resize_w250_nl.webp"
@@ -206,7 +206,7 @@ var PRODUTOS = [
   {
     "nome": "Camiseta Oversized Streetwear Samurai 100% Algodão Unissex Feminino Ma",
     "preco": 44.52,
-    "categoria": "Masculino",
+    "categoria": "Oversized",
     "loja": "Shopee",
     "link": "https://shp.ee/ke6f2cs7",
     "foto": "https://down-br.img.susercontent.com/file/sg-11134201-81zvg-mn4d57q526143c@resize_w250_nl.webp"
@@ -214,7 +214,7 @@ var PRODUTOS = [
   {
     "nome": "Camiseta Oversized Streetwear Masculina 100% Algodão Padrão Americano",
     "preco": 29.84,
-    "categoria": "Masculino",
+    "categoria": "Oversized",
     "loja": "Shopee",
     "link": "https://shp.ee/m1qid57x",
     "foto": "https://down-br.img.susercontent.com/file/br-11134207-81zuk-ml3t433frcoz43@resize_w250_nl.webp"
@@ -222,7 +222,7 @@ var PRODUTOS = [
   {
     "nome": "Calça Cargo Masculina/Feminina Streetwear Preta Mescla Cinza Grafite",
     "preco": 57.0,
-    "categoria": "Masculino",
+    "categoria": "Cargo",
     "loja": "Shopee",
     "link": "https://shp.ee/d4ytrsj6",
     "foto": "https://down-br.img.susercontent.com/file/br-11134201-820ma-mumqvh8cdd6q33@resize_w250_nl.webp"
@@ -230,7 +230,7 @@ var PRODUTOS = [
   {
     "nome": "Calça Cargo Masculina Streetwear Preta Mescla Cinza Grafite 34 Ao 44",
     "preco": 58.0,
-    "categoria": "Masculino",
+    "categoria": "Cargo",
     "loja": "Shopee",
     "link": "https://shp.ee/5yzijl1l",
     "foto": "https://down-br.img.susercontent.com/file/br-11134201-820m3-muccjad1ezgi07@resize_w250_nl.webp"
@@ -238,7 +238,7 @@ var PRODUTOS = [
   {
     "nome": "Calça Jeans Cargo Masculina/Feminina Streetwear Preta Mescla Cinza Gra",
     "preco": 59.0,
-    "categoria": "Masculino",
+    "categoria": "Cargo",
     "loja": "Shopee",
     "link": "https://shp.ee/3bv2rouw",
     "foto": "https://down-br.img.susercontent.com/file/br-11134201-820lb-mv3yjs10kw75ba@resize_w250_nl.webp"
@@ -246,7 +246,7 @@ var PRODUTOS = [
   {
     "nome": "Calça Cargo Unissex Larga Baggy Streetwear Ajustável Bolsos Moda Cargo",
     "preco": 59.9,
-    "categoria": "Masculino",
+    "categoria": "Cargo",
     "loja": "Shopee",
     "link": "https://shp.ee/zn1ta59m",
     "foto": "https://down-br.img.susercontent.com/file/br-11134207-820m2-mr8497b037d08e@resize_w250_nl.webp"
@@ -286,7 +286,7 @@ var PRODUTOS = [
 ];
 
 var CHAVE_LOCAL = "lira-estilo-produtos-v1";
-var CATEGORIAS = ["Todos","Masculino","Feminino","Tênis","Acessórios","Destaques"];
+var CATEGORIAS = ["Todos","Oversized","Cargo","Tênis","Feminino","Acessórios"];
 var GRADIENTES = [
   "linear-gradient(145deg,#2b2118,#57402a)",
   "linear-gradient(145deg,#1a1f2e,#33406b)",
