@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIRA LOOK — Achados de moda</title>
+<meta name="description" content="Achados de moda e estilo selecionados por Alisson Lira. Ofertas da Shopee, Shein e Mercado Livre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fundo:#0a0a0b; --superficie:#141416; --superficie2:#1c1c1f;
+  --texto:#f5f2ec; --muted:#a49e94; --linha:rgba(245,242,236,.1);
+  --acento:#d8ff3e; --acento-texto:#141a00;
+  --shopee:#ee4d2d; --shein:#f5f2ec; --ml:#ffe600;
+  --raio:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--fundo);color:var(--texto);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--acento);color:var(--acento-texto)}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#3a3a3e,#26262a);border-radius:999px;border:2px solid var(--fundo)}
+::-webkit-scrollbar-thumb:hover{background:#4a4a50}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+
+/* ===== Loading ===== */
+#loading{position:fixed;inset:0;z-index:100;background:var(--fundo);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .5s ease,visibility .5s}
+#loading.saiu{opacity:0;visibility:hidden}
+#loading .marca{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(28px,7vw,44px);letter-spacing:.04em}
+#loading .marca em{font-style:normal;color:var(--acento)}
+.anel{width:46px;height:46px;border-radius:50%;border:3px solid rgba(216,255,62,.18);border-top-color:var(--acento);animation:girar .8s linear infinite}
+@keyframes girar{to{transform:rotate(360deg)}}
+#loading p{color:var(--muted);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+
+/* ===== Topo ===== */
+.topo{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(10,10,11,.78);border-bottom:1px solid var(--linha)}
+.topo-in{max-width:1240px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-family:Syne,sans-serif;font-weight:800;font-size:20px;letter-spacing:.03em}
+.logo em{font-style:normal;color:var(--acento)}
+.topo a.perfil{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted);border:1px solid var(--linha);padding:8px 14px;border-radius:999px;transition:.25s}
+.topo a.perfil:hover{color:var(--texto);border-color:rgba(216,255,62,.5)}
+
+/* ===== Hero ===== */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--linha)}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(700px 420px at 85% -10%,rgba(216,255,62,.16),transparent 60%),
+  radial-gradient(600px 400px at -10% 110%,rgba(238,77,45,.14),transparent 60%)}
+.hero-in{position:relative;max-width:1240px;margin:0 auto;padding:clamp(48px,9vw,104px) 20px clamp(40px,7vw,72px)}
+.hero .selo{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--acento);border:1px solid rgba(216,255,62,.4);padding:7px 14px;border-radius:999px;margin-bottom:26px}
+.hero .selo::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acento);animation:pulso 1.8s ease infinite}
+@keyframes pulso{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(44px,10.5vw,118px);line-height:.96;letter-spacing:-.01em;text-transform:uppercase}
+.hero h1 .vazado{color:transparent;-webkit-text-stroke:2px var(--texto)}
+.hero h1 .destaque{color:var(--acento)}
+.hero p.sub{margin-top:24px;max-width:520px;color:var(--muted);font-size:clamp(15px,2.4vw,18px);line-height:1.6}
+.hero p.sub strong{color:var(--texto)}
+.hero .lojas{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
+.hero .lojas span{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:9px 16px;border-radius:999px;border:1px solid var(--linha);color:var(--muted)}
+.hero .lojas span b{color:var(--texto)}
+
+/* ===== Busca e filtros ===== */
+.ferramentas{max-width:1240px;margin:0 auto;padding:34px 20px 6px}
+.busca{position:relative;max-width:560px}
+.busca svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:19px;height:19px;stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round}
+.busca input{width:100%;background:var(--superficie);border:1px solid var(--linha);border-radius:999px;padding:16px 20px 16px 50px;color:var(--texto);font-size:15px;font-family:inherit;outline:none;transition:.25s}
+.busca input::placeholder{color:#6f6a61}
+.busca input:focus{border-color:rgba(216,255,62,.55);box-shadow:0 0 0 4px rgba(216,255,62,.1)}
+.filtros{display:flex;gap:9px;margin-top:20px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.filtros::-webkit-scrollbar{display:none}
+.filtros button{flex:0 0 auto;background:transparent;color:var(--muted);border:1px solid var(--linha);padding:10px 20px;border-radius:999px;font-size:14px;font-weight:600;transition:.25s}
+.filtros button:hover{color:var(--texto);border-color:rgba(245,242,236,.35)}
+.filtros button.ativo{background:var(--acento);color:var(--acento-texto);border-color:var(--acento)}
+.contagem{margin-top:14px;font-size:13px;color:var(--muted)}
+.contagem b{color:var(--texto)}
+
+/* ===== Grade ===== */
+.grade{max-width:1240px;margin:0 auto;padding:22px 20px 70px;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.card{background:var(--superficie);border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s ease,border-color .3s ease}
+.card:hover{transform:translateY(-5px);border-color:rgba(216,255,62,.4)}
+.card .foto{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--superficie2)}
+.card .foto img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.card:hover .foto img{transform:scale(1.05)}
+.card .foto .gradiente{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.card .foto .gradiente span{font-family:Syne,sans-serif;font-weight:800;font-size:64px;color:rgba(255,255,255,.16);letter-spacing:.02em}
+.selo-loja{position:absolute;top:12px;left:12px;z-index:2;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:6px 11px;border-radius:999px}
+.selo-loja.shopee{background:var(--shopee);color:#fff}
+.selo-loja.shein{background:#000;color:#fff;border:1px solid rgba(255,255,255,.35)}
+.selo-loja.mercadolivre{background:var(--ml);color:#2d3277}
+.selo-exemplo{position:absolute;top:12px;right:12px;z-index:2;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:rgba(10,10,11,.72);color:var(--acento);border:1px solid rgba(216,255,62,.45);backdrop-filter:blur(6px)}
+.card .corpo{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .categoria{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.card h3{font-size:16px;font-weight:600;line-height:1.4;flex:1}
+.card .preco{font-family:Syne,sans-serif;font-weight:800;font-size:24px;margin-top:6px}
+.card .preco small{font-family:Inter,sans-serif;font-size:12px;font-weight:500;color:var(--muted)}
+.card .oferta{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:9px;background:var(--acento);color:var(--acento-texto);font-weight:800;font-size:15px;padding:15px;border-radius:14px;transition:.25s;border:none;width:100%}
+.card .oferta:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.card .oferta svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.card .oferta.desativada{background:var(--superficie2);color:var(--muted);cursor:default}
+.card .oferta.desativada:hover{transform:none;filter:none}
+
+/* ===== Vazio ===== */
+.vazio{grid-column:1/-1;text-align:center;padding:70px 20px;border:1px dashed var(--linha);border-radius:var(--raio);color:var(--muted)}
+.vazio .titulo{font-family:Syne,sans-serif;font-weight:800;font-size:26px;color:var(--texto);margin-bottom:10px}
+
+/* ===== Rodapé ===== */
+footer{border-top:1px solid var(--linha)}
+.rodape-in{max-width:1240px;margin:0 auto;padding:38px 20px 46px;display:flex;flex-direction:column;gap:14px}
+.rodape-in .logo{font-size:18px}
+.aviso{font-size:12.5px;line-height:1.65;color:#7d776c;max-width:720px}
+.credito{font-size:12px;color:#5d594f;letter-spacing:.04em}
+
+@media(max-width:560px){
+  .grade{grid-template-columns:repeat(2,1fr);gap:12px;padding:18px 14px 56px}
+  .ferramentas{padding:26px 14px 4px}
+  .hero-in{padding-left:16px;padding-right:16px}
+  .topo-in{padding:12px 14px}
+  .card .corpo{padding:14px}
+  .card h3{font-size:14px}
+  .card .preco{font-size:19px}
+  .card .oferta{padding:13px;font-size:14px}
+  .card .foto .gradiente span{font-size:42px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<div id="loading" aria-hidden="true">
+  <div class="marca">LIRA<em>.</em>LOOK</div>
+  <div class="anel"></div>
+  <p>Separando os achados</p>
+</div>
+
+<header class="topo">
+  <div class="topo-in">
+    <a class="logo" href="#">LIRA<em>.</em>LOOK</a>
+    <a class="perfil" href="https://instagram.com/oalissonlira" target="_blank" rel="noopener">@oalissonlira</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <span class="selo">Achados atualizados</span>
+    <h1>Estilo<br><span class="vazado">que se</span><br><span class="destaque">veste.</span></h1>
+    <p class="sub">Curadoria de moda e estilo selecionada por <strong>Alisson Lira</strong> — peças que eu usaria, com preço que cabe no bolso.</p>
+    <div class="lojas">
+      <span>Ofertas de <b>Shopee</b></span>
+      <span><b>Shein</b></span>
+      <span><b>Mercado Livre</b></span>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="ferramentas">
+    <div class="busca">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="busca" type="search" placeholder="Buscar peça, tênis, acessório..." autocomplete="off">
+    </div>
+    <nav class="filtros" id="filtros" aria-label="Categorias"></nav>
+    <p class="contagem" id="contagem"></p>
+  </div>
+  <section class="grade" id="grade" aria-live="polite"></section>
+</main>
+
+<footer>
+  <div class="rodape-in">
+    <span class="logo">LIRA<em>.</em>LOOK</span>
+    <p class="aviso">Os links desta página são de afiliado: ao comprar por eles, posso receber uma comissão da loja, sem custo extra pra você. Preços e disponibilidade são definidos pela Shopee, Shein ou Mercado Livre e podem mudar a qualquer momento. A entrega, troca e garantia são responsabilidade da loja onde a compra é feita.</p>
+    <p class="credito">Página criada por Alisson Lira</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+/* ============================================================
+   PRODUTOS FIXOS DA VITRINE
+   Edite esta lista ou use o painel (admin.html) — produtos do
+   painel são salvos no navegador e aparecem junto destes.
+   Campos: nome, preco (número), categoria, loja
+   ("Shopee" | "Shein" | "Mercado Livre"), link, foto (URL).
+   ============================================================ */
+var PRODUTOS = [
+  { nome:"Exemplo — troque no painel", preco:0, categoria:"Masculino", loja:"Shopee", link:"", foto:"", exemplo:true },
+  { nome:"Exemplo — troque no painel", preco:0, categoria:"Feminino", loja:"Shein", link:"", foto:"", exemplo:true },
+  { nome:"Exemplo — troque no painel", preco:0, categoria:"Tênis", loja:"Mercado Livre", link:"", foto:"", exemplo:true },
+  { nome:"Exemplo — troque no painel", preco:0, categoria:"Acessórios", loja:"Shopee", link:"", foto:"", exemplo:true },
+  { nome:"Exemplo — troque no painel", preco:0, categoria:"Achados", loja:"Shein", link:"", foto:"", exemplo:true },
+  { nome:"Exemplo — troque no painel", preco:0, categoria:"Masculino", loja:"Mercado Livre", link:"", foto:"", exemplo:true }
+];
+
+var CHAVE_LOCAL = "lira-estilo-produtos-v1";
+var CATEGORIAS = ["Todos","Masculino","Feminino","Tênis","Acessórios","Achados"];
+var GRADIENTES = [
+  "linear-gradient(145deg,#2b2118,#57402a)",
+  "linear-gradient(145deg,#1a1f2e,#33406b)",
+  "linear-gradient(145deg,#241a2e,#4b2d63)",
+  "linear-gradient(145deg,#12261e,#1f4d3a)",
+  "linear-gradient(145deg,#2e1a1a,#632d2d)",
+  "linear-gradient(145deg,#26260f,#4d4d1a)"
+];
+
+var categoriaAtiva = "Todos";
+var termoBusca = "";
+
+function produtosDoPainel(){
+  try{
+    var bruto = localStorage.getItem(CHAVE_LOCAL);
+    var lista = bruto ? JSON.parse(bruto) : [];
+    return Array.isArray(lista) ? lista : [];
+  }catch(e){ return []; }
+}
+
+function todosProdutos(){
+  return produtosDoPainel().concat(PRODUTOS);
+}
+
+function formatarPreco(valor){
+  var n = Number(valor) || 0;
+  if(n <= 0) return "—";
+  return n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+}
+
+function classeLoja(loja){
+  var l = String(loja || "").toLowerCase();
+  if(l.indexOf("shopee") > -1) return "shopee";
+  if(l.indexOf("shein") > -1) return "shein";
+  return "mercadolivre";
+}
+
+function escapar(texto){
+  return String(texto == null ? "" : texto)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+
+function desenharFiltros(){
+  var nav = document.getElementById("filtros");
+  nav.innerHTML = "";
+  CATEGORIAS.forEach(function(cat){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = cat;
+    if(cat === categoriaAtiva) b.className = "ativo";
+    b.setAttribute("aria-pressed", String(cat === categoriaAtiva));
+    b.addEventListener("click", function(){
+      categoriaAtiva = cat;
+      desenharFiltros();
+      desenharGrade();
+    });
+    nav.appendChild(b);
+  });
+}
+
+function desenharGrade(){
+  var grade = document.getElementById("grade");
+  var termo = termoBusca.trim().toLowerCase();
+  var lista = todosProdutos().filter(function(p){
+    var naCategoria = categoriaAtiva === "Todos" || p.categoria === categoriaAtiva;
+    var noTermo = !termo || (String(p.nome||"") + " " + String(p.categoria||"") + " " + String(p.loja||"")).toLowerCase().indexOf(termo) > -1;
+    return naCategoria && noTermo;
+  });
+
+  document.getElementById("contagem").innerHTML =
+    "<b>" + lista.length + "</b> " + (lista.length === 1 ? "achado" : "achados") +
+    (categoriaAtiva !== "Todos" ? " em " + escapar(categoriaAtiva) : " na vitrine");
+
+  if(!lista.length){
+    grade.innerHTML = '<div class="vazio"><div class="titulo">Nada por aqui ainda</div>' +
+      "Nenhum achado bate com essa busca. Tenta outra palavra ou categoria.</div>";
+    return;
+  }
+
+  grade.innerHTML = lista.map(function(p, i){
+    var foto = p.foto
+      ? '<img src="' + escapar(p.foto) + '" alt="' + escapar(p.nome) + '" loading="lazy" onerror="this.remove()">'
+      : '<div class="gradiente" style="background:' + GRADIENTES[i % GRADIENTES.length] + '"><span>LE</span></div>';
+    var botao = p.link
+      ? '<a class="oferta" href="' + escapar(p.link) + '" target="_blank" rel="noopener sponsored">Ver oferta' +
+        '<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>'
+      : '<button class="oferta desativada" type="button" disabled>Em breve</button>';
+    return '<article class="card">' +
+      '<div class="foto">' + foto +
+        '<span class="selo-loja ' + classeLoja(p.loja) + '">' + escapar(p.loja || "Loja") + '</span>' +
+        (p.exemplo ? '<span class="selo-exemplo">Exemplo</span>' : '') +
+      '</div>' +
+      '<div class="corpo">' +
+        '<span class="categoria">' + escapar(p.categoria || "Achados") + '</span>' +
+        '<h3>' + escapar(p.nome) + '</h3>' +
+        '<div class="preco">' + formatarPreco(p.preco) +
+          (Number(p.preco) > 0 ? ' <small>na loja</small>' : '') + '</div>' +
+        botao +
+      '</div></article>';
+  }).join("");
+}
+
+document.getElementById("busca").addEventListener("input", function(ev){
+  termoBusca = ev.target.value;
+  desenharGrade();
+});
+
+desenharFiltros();
+desenharGrade();
+
+window.addEventListener("load", function(){
+  setTimeout(function(){
+    document.getElementById("loading").classList.add("saiu");
+  }, 450);
+});
+setTimeout(function(){
+  document.getElementById("loading").classList.add("saiu");
+}, 2500);
+</script>
+</body>
+</html>

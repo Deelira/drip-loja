@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel — LIRA.LOOK</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fundo:#0a0a0b; --superficie:#141416; --superficie2:#1c1c1f;
+  --texto:#f5f2ec; --muted:#a49e94; --linha:rgba(245,242,236,.1);
+  --acento:#d8ff3e; --acento-texto:#141a00; --perigo:#ff6b5e;
+  --raio:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--fundo);color:var(--texto);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--acento);color:var(--acento-texto)}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#3a3a3e,#26262a);border-radius:999px;border:2px solid var(--fundo)}
+button{font-family:inherit;cursor:pointer}
+a{color:inherit}
+
+#loading{position:fixed;inset:0;z-index:100;background:var(--fundo);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .5s ease,visibility .5s}
+#loading.saiu{opacity:0;visibility:hidden}
+#loading .marca{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(26px,6vw,40px);letter-spacing:.04em}
+#loading .marca em{font-style:normal;color:var(--acento)}
+.anel{width:44px;height:44px;border-radius:50%;border:3px solid rgba(216,255,62,.18);border-top-color:var(--acento);animation:girar .8s linear infinite}
+@keyframes girar{to{transform:rotate(360deg)}}
+#loading p{color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+
+.layout{display:flex;min-height:100vh}
+
+/* Menu lateral (PC) */
+.lateral{width:264px;flex:0 0 264px;border-right:1px solid var(--linha);padding:28px 22px;display:flex;flex-direction:column;gap:8px;position:sticky;top:0;height:100vh;background:rgba(20,20,22,.5)}
+.logo{font-family:Syne,sans-serif;font-weight:800;font-size:21px;letter-spacing:.03em;margin-bottom:4px}
+.logo em{font-style:normal;color:var(--acento)}
+.lateral .sub{font-size:12px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:26px}
+.lateral nav{display:flex;flex-direction:column;gap:6px}
+.lateral nav button,.lateral nav a{background:transparent;border:1px solid transparent;color:var(--muted);text-align:left;font-size:14.5px;font-weight:600;padding:12px 14px;border-radius:12px;text-decoration:none;transition:.2s;display:block}
+.lateral nav button:hover,.lateral nav a:hover{color:var(--texto);background:var(--superficie)}
+.lateral nav button.ativo{background:var(--superficie2);color:var(--texto);border-color:var(--linha)}
+.lateral .rodape{margin-top:auto;font-size:11.5px;color:#5d594f;line-height:1.6}
+
+.conteudo{flex:1;min-width:0;padding:34px clamp(18px,4vw,48px) 70px;max-width:980px}
+h1{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(28px,5vw,40px);letter-spacing:-.01em}
+.aviso-local{margin-top:16px;background:rgba(216,255,62,.07);border:1px solid rgba(216,255,62,.35);border-radius:14px;padding:15px 18px;font-size:13.5px;line-height:1.65;color:#e6e2d5}
+.aviso-local b{color:var(--acento)}
+
+.painel{background:var(--superficie);border:1px solid var(--linha);border-radius:var(--raio);padding:26px;margin-top:26px}
+.painel h2{font-family:Syne,sans-serif;font-weight:800;font-size:20px;margin-bottom:20px}
+.grade-form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.campo{display:flex;flex-direction:column;gap:8px}
+.campo.largo{grid-column:1/-1}
+.campo label{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.campo input,.campo select{background:var(--fundo);border:1px solid var(--linha);border-radius:12px;padding:14px 16px;color:var(--texto);font-size:15px;font-family:inherit;outline:none;transition:.2s;width:100%}
+.campo input:focus,.campo select:focus{border-color:rgba(216,255,62,.55);box-shadow:0 0 0 4px rgba(216,255,62,.1)}
+.campo input::placeholder{color:#6f6a61}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:14.5px;padding:14px 24px;border-radius:13px;border:1px solid var(--linha);background:var(--superficie2);color:var(--texto);transition:.2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.primario{background:var(--acento);color:var(--acento-texto);border-color:var(--acento)}
+.btn.perigo{color:var(--perigo)}
+.feedback{margin-top:16px;font-size:13.5px;color:var(--acento);min-height:20px}
+.feedback.erro{color:var(--perigo)}
+
+.lista{display:flex;flex-direction:column;gap:12px}
+.item{display:flex;gap:16px;align-items:center;background:var(--fundo);border:1px solid var(--linha);border-radius:15px;padding:14px}
+.item .mini{width:58px;height:70px;flex:0 0 58px;border-radius:10px;overflow:hidden;background:var(--superficie2);display:flex;align-items:center;justify-content:center;font-family:Syne,sans-serif;font-weight:800;color:rgba(255,255,255,.25)}
+.item .mini img{width:100%;height:100%;object-fit:cover;display:block}
+.item .info{flex:1;min-width:0}
+.item .info b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .info span{font-size:12.5px;color:var(--muted)}
+.item .preco{font-family:Syne,sans-serif;font-weight:800;font-size:17px;white-space:nowrap}
+.item .excluir{background:transparent;border:1px solid var(--linha);color:var(--perigo);font-weight:700;font-size:13px;padding:10px 16px;border-radius:11px;transition:.2s}
+.item .excluir:hover{border-color:rgba(255,107,94,.55);background:rgba(255,107,94,.08)}
+.vazio{color:var(--muted);font-size:14.5px;line-height:1.65;border:1px dashed var(--linha);border-radius:15px;padding:28px;text-align:center}
+
+@media(max-width:860px){
+  .layout{flex-direction:column}
+  .lateral{width:auto;flex:none;height:auto;position:static;border-right:none;border-bottom:1px solid var(--linha);padding:20px 18px}
+  .lateral .sub{margin-bottom:14px}
+  .lateral nav{flex-direction:row;flex-wrap:wrap}
+  .lateral .rodape{display:none}
+  .conteudo{padding:26px 16px 60px}
+  .grade-form{grid-template-columns:1fr}
+  .painel{padding:20px 16px}
+  .item{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<div id="loading" aria-hidden="true">
+  <div class="marca">LIRA<em>.</em>LOOK</div>
+  <div class="anel"></div>
+  <p>Abrindo o painel</p>
+</div>
+
+<div class="layout">
+  <aside class="lateral">
+    <div class="logo">LIRA<em>.</em>LOOK</div>
+    <div class="sub">Painel da vitrine</div>
+    <nav>
+      <button type="button" class="ativo" data-ir="novo">Novo produto</button>
+      <button type="button" data-ir="produtos">Meus produtos</button>
+      <a href="index.html" target="_blank" rel="noopener">Ver a vitrine ↗</a>
+    </nav>
+    <p class="rodape">Rascunho local — os produtos ficam salvos neste navegador até a vitrine ganhar banco de dados.</p>
+  </aside>
+
+  <main class="conteudo">
+    <h1>Painel da vitrine</h1>
+    <p class="aviso-local"><b>Rascunho local:</b> o que você cadastrar aqui fica salvo <b>neste navegador</b> e já aparece na vitrine aberta nele. Pra valer pra todo mundo, exporte o JSON e me mande — eu publico na vitrine oficial.</p>
+
+    <section class="painel" id="novo">
+      <h2>Novo produto</h2>
+      <form id="form">
+        <div class="grade-form">
+          <div class="campo largo">
+            <label for="nome">Nome do produto</label>
+            <input id="nome" type="text" placeholder="Ex.: Camiseta oversized streetwear" required>
+          </div>
+          <div class="campo">
+            <label for="preco">Preço (R$)</label>
+            <input id="preco" type="text" inputmode="decimal" placeholder="Ex.: 49,90" required>
+          </div>
+          <div class="campo">
+            <label for="categoria">Categoria</label>
+            <select id="categoria">
+              <option>Masculino</option>
+              <option>Feminino</option>
+              <option>Tênis</option>
+              <option>Acessórios</option>
+              <option>Achados</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="loja">Loja de origem</label>
+            <select id="loja">
+              <option>Shopee</option>
+              <option>Shein</option>
+              <option>Mercado Livre</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="foto">URL da foto</label>
+            <input id="foto" type="url" placeholder="https://...">
+          </div>
+          <div class="campo largo">
+            <label for="link">Link de afiliado</label>
+            <input id="link" type="url" placeholder="Cole aqui o link gerado no programa de afiliado" required>
+          </div>
+        </div>
+        <div class="acoes">
+          <button class="btn primario" type="submit">Adicionar à vitrine</button>
+          <button class="btn" type="button" id="exportar">Exportar JSON</button>
+        </div>
+        <p class="feedback" id="feedback" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="painel" id="produtos">
+      <h2>Meus produtos <span id="total" style="color:var(--muted);font-size:15px"></span></h2>
+      <div class="lista" id="lista"></div>
+      <div class="acoes">
+        <button class="btn perigo" type="button" id="limpar">Apagar todos os rascunhos</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+"use strict";
+var CHAVE_LOCAL = "lira-estilo-produtos-v1";
+
+function ler(){
+  try{
+    var bruto = localStorage.getItem(CHAVE_LOCAL);
+    var lista = bruto ? JSON.parse(bruto) : [];
+    return Array.isArray(lista) ? lista : [];
+  }catch(e){ return []; }
+}
+function salvar(lista){
+  localStorage.setItem(CHAVE_LOCAL, JSON.stringify(lista));
+}
+function escapar(texto){
+  return String(texto == null ? "" : texto)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function formatarPreco(valor){
+  return (Number(valor) || 0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+}
+function aviso(texto, erro){
+  var el = document.getElementById("feedback");
+  el.textContent = texto;
+  el.className = "feedback" + (erro ? " erro" : "");
+}
+
+function desenharLista(){
+  var lista = ler();
+  var caixa = document.getElementById("lista");
+  document.getElementById("total").textContent = lista.length ? "(" + lista.length + ")" : "";
+  if(!lista.length){
+    caixa.innerHTML = '<div class="vazio">Nenhum produto cadastrado ainda.<br>Adicione o primeiro no formulário acima — ele aparece na vitrine deste navegador na hora.</div>';
+    return;
+  }
+  caixa.innerHTML = lista.map(function(p, i){
+    var mini = p.foto
+      ? '<img src="' + escapar(p.foto) + '" alt="" onerror="this.remove()">'
+      : "LE";
+    return '<div class="item">' +
+      '<div class="mini">' + mini + '</div>' +
+      '<div class="info"><b>' + escapar(p.nome) + '</b>' +
+      '<span>' + escapar(p.categoria) + ' · ' + escapar(p.loja) + '</span></div>' +
+      '<span class="preco">' + formatarPreco(p.preco) + '</span>' +
+      '<button class="excluir" type="button" data-excluir="' + i + '">Excluir</button>' +
+    '</div>';
+  }).join("");
+  caixa.querySelectorAll("[data-excluir]").forEach(function(botao){
+    botao.addEventListener("click", function(){
+      var listaAtual = ler();
+      var removido = listaAtual.splice(Number(botao.getAttribute("data-excluir")), 1)[0];
+      salvar(listaAtual);
+      desenharLista();
+      aviso('"' + (removido ? removido.nome : "Produto") + '" removido do rascunho.');
+    });
+  });
+}
+
+document.getElementById("form").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var nome = document.getElementById("nome").value.trim();
+  var precoTexto = document.getElementById("preco").value.trim().replace(/\./g,"").replace(",",".");
+  var preco = parseFloat(precoTexto);
+  var link = document.getElementById("link").value.trim();
+  if(!nome){ aviso("Dá um nome pro produto.", true); return; }
+  if(!(preco > 0)){ aviso("Preço inválido — usa o formato 49,90.", true); return; }
+  if(!/^https?:\/\//i.test(link)){ aviso("O link de afiliado precisa começar com https://", true); return; }
+
+  var lista = ler();
+  lista.unshift({
+    nome: nome,
+    preco: preco,
+    categoria: document.getElementById("categoria").value,
+    loja: document.getElementById("loja").value,
+    link: link,
+    foto: document.getElementById("foto").value.trim()
+  });
+  salvar(lista);
+  desenharLista();
+  ev.target.reset();
+  aviso('"' + nome + '" entrou na vitrine deste navegador. Exporta o JSON pra eu publicar pra todo mundo.');
+});
+
+document.getElementById("exportar").addEventListener("click", function(){
+  var lista = ler();
+  if(!lista.length){ aviso("Nada pra exportar ainda — cadastra um produto primeiro.", true); return; }
+  var blob = new Blob([JSON.stringify(lista, null, 2)], {type:"application/json"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "lira-estilo-produtos.json";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+  aviso("JSON exportado com " + lista.length + " produto(s). É só me mandar o arquivo.");
+});
+
+document.getElementById("limpar").addEventListener("click", function(){
+  if(!ler().length){ aviso("Não há rascunhos pra apagar.", true); return; }
+  if(!confirm("Apagar todos os produtos do rascunho local?")) return;
+  salvar([]);
+  desenharLista();
+  aviso("Rascunhos apagados.");
+});
+
+document.querySelectorAll("[data-ir]").forEach(function(botao){
+  botao.addEventListener("click", function(){
+    document.querySelectorAll("[data-ir]").forEach(function(b){ b.classList.remove("ativo"); });
+    botao.classList.add("ativo");
+    document.getElementById(botao.getAttribute("data-ir")).scrollIntoView({behavior:"smooth", block:"start"});
+  });
+});
+
+desenharLista();
+window.addEventListener("load", function(){
+  setTimeout(function(){ document.getElementById("loading").classList.add("saiu"); }, 400);
+});
+setTimeout(function(){ document.getElementById("loading").classList.add("saiu"); }, 2500);
+</script>
+</body>
+</html>
