@@ -98,6 +98,10 @@ button{font-family:inherit;cursor:pointer}
 .filtros button{flex:0 0 auto;background:transparent;color:var(--muted);border:1px solid var(--linha);padding:10px 20px;border-radius:999px;font-size:14px;font-weight:600;transition:.25s}
 .filtros button:hover{color:var(--texto);border-color:rgba(245,242,236,.35)}
 .filtros button.ativo{background:var(--acento);color:var(--acento-texto);border-color:var(--acento)}
+.lojas-filtro{margin-top:22px}
+.lojas-filtro button{font-weight:800;padding:11px 24px}
+.lojas-filtro button.ativo-shopee{background:#ee4d2d;border-color:#ee4d2d;color:#fff}
+.lojas-filtro button.ativo-ml{background:#ffe600;border-color:#e6cf00;color:#2d3277}
 .contagem{margin-top:14px;font-size:13px;color:var(--muted)}
 .contagem b{color:var(--texto)}
 
@@ -259,6 +263,7 @@ footer{border-top:1px solid var(--linha)}
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="busca" type="search" placeholder="Buscar peça, tênis, acessório..." autocomplete="off">
     </div>
+    <nav class="filtros lojas-filtro" id="filtroLojas" aria-label="Lojas"></nav>
     <nav class="filtros" id="filtros" aria-label="Categorias"></nav>
     <p class="contagem" id="contagem"></p>
   </div>
@@ -982,6 +987,7 @@ var GRADIENTES = [
 ];
 
 var categoriaAtiva = "Todos";
+var lojaAtiva = "Todas as lojas";
 var termoBusca = "";
 
 function produtosDoPainel(){
@@ -1015,6 +1021,23 @@ function escapar(texto){
     .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
 }
 
+
+function desenharFiltroLojas(){
+  var nav = document.getElementById("filtroLojas");
+  nav.innerHTML = "";
+  ["Todas as lojas","Shopee","Mercado Livre"].forEach(function(loja){
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = loja;
+    if(loja === lojaAtiva) b.className = loja === "Shopee" ? "ativo-shopee" : (loja === "Mercado Livre" ? "ativo-ml" : "ativo");
+    b.setAttribute("aria-pressed", String(loja === lojaAtiva));
+    b.addEventListener("click", function(){
+      lojaAtiva = loja;
+      desenharFiltroLojas(); desenharKits(); desenharGrade();
+    });
+    nav.appendChild(b);
+  });
+}
+
 function desenharFiltros(){
   var nav = document.getElementById("filtros");
   nav.innerHTML = "";
@@ -1038,6 +1061,8 @@ function desenharGrade(){
   var termo = termoBusca.trim().toLowerCase();
   var lista = todosProdutos().filter(function(p){
     var naCategoria = categoriaAtiva === "Todos" || p.categoria === categoriaAtiva;
+    var naLoja = lojaAtiva === "Todas as lojas" || p.loja === lojaAtiva;
+    if(!naLoja) return false;
     var noTermo = !termo || (String(p.nome||"") + " " + String(p.categoria||"") + " " + String(p.loja||"")).toLowerCase().indexOf(termo) > -1;
     return naCategoria && noTermo;
   });
@@ -1049,7 +1074,8 @@ function desenharGrade(){
   document.getElementById("contagem").innerHTML = mostrandoKits
     ? "<b>" + KITS.length + "</b> kits prontos pra montar o look"
     : "<b>" + lista.length + "</b> " + (lista.length === 1 ? "peça" : "peças") +
-      (categoriaAtiva !== "Todos" ? " em " + escapar(categoriaAtiva) : " na vitrine");
+      (categoriaAtiva !== "Todos" ? " em " + escapar(categoriaAtiva) : " na vitrine") +
+      (lojaAtiva !== "Todas as lojas" ? " · " + escapar(lojaAtiva) : "");
   if(mostrandoKits){ grade.innerHTML = ""; return; }
 
   if(!lista.length){
@@ -1237,7 +1263,7 @@ var KITS = [
 ];
 function pecasDoKit(kit){
   return kit.cats.map(function(cat){
-    var opcoes = todosProdutos().filter(function(p){ return p.categoria === cat && p.link; })
+    var opcoes = todosProdutos().filter(function(p){ return p.categoria === cat && p.link && (lojaAtiva === "Todas as lojas" || p.loja === lojaAtiva); })
       .sort(function(a,b){ return a.preco - b.preco; });
     return opcoes[0];
   }).filter(Boolean);
@@ -1271,6 +1297,7 @@ document.getElementById("bannerKits").addEventListener("click", function(){
   desenharFiltros(); desenharGrade();
   document.getElementById("kits").scrollIntoView({behavior:"smooth"});
 });
+desenharFiltroLojas();
 desenharFiltros();
 desenharGrade();
 
