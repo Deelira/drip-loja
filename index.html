@@ -32,9 +32,13 @@ button{font-family:inherit;cursor:pointer}
 #loading.saiu{opacity:0;visibility:hidden}
 #loading .marca{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(28px,7vw,44px);letter-spacing:.04em}
 #loading .marca em{font-style:normal;color:var(--destaque)}
-.anel{width:46px;height:46px;border-radius:50%;border:3px solid rgba(199,80,31,.18);border-top-color:var(--acento);animation:girar .8s linear infinite}
+.anel{width:46px;height:46px;border-radius:50%;border:3px solid rgba(255,106,38,.18);border-top-color:#ff6a26;animation:girar .8s linear infinite}
 @keyframes girar{to{transform:rotate(360deg)}}
 #loading p{color:var(--muted);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+#loading .assinatura-al{margin-top:6px;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}
+#loading .assinatura-al strong{color:var(--texto);font-size:12px;font-weight:800;letter-spacing:.2em;text-indent:.2em}
+#loading .assinatura-al span{color:var(--muted);font-size:9px;font-weight:600;letter-spacing:.34em;text-indent:.34em}
+#loading .assinatura-al small{color:var(--muted);font-size:11px;letter-spacing:.03em}
 
 /* ===== Topo ===== */
 .topo{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(250,248,244,.88);border-bottom:1px solid var(--linha)}
@@ -221,6 +225,11 @@ footer{border-top:1px solid var(--linha)}
   <div class="marca">DRIP<em>.</em></div>
   <div class="anel"></div>
   <p>Separando o drip</p>
+  <div class="assinatura-al">
+    <strong>ALISSON LIRA</strong>
+    <span>SISTEMAS E DESIGN</span>
+    <small>Sistema desenvolvido por Alisson Lira</small>
+  </div>
 </div>
 
 <header class="topo">
@@ -1490,14 +1499,21 @@ document.getElementById("bannerKits").addEventListener("click", function(){
 desenharFiltros();
 desenharGrade();
 
-window.addEventListener("load", function(){
-  setTimeout(function(){
+(function(){
+  var saiu=false;
+  function sairLoading(){
+    if(saiu)return;saiu=true;
     document.getElementById("loading").classList.add("saiu");
-  }, 450);
-});
-setTimeout(function(){
-  document.getElementById("loading").classList.add("saiu");
-}, 2500);
+  }
+  /* Minimo ~1,2s visivel apos o load; failsafe inicia a saida em 1,45s
+     (some ate ~1,8s) mesmo se a pagina demorar: nunca trava atras do loading. */
+  window.addEventListener("load", function(){
+    var decorrido=(window.performance&&performance.now)?performance.now():1200;
+    setTimeout(sairLoading, Math.max(0, 1200-decorrido));
+  });
+  var inicio=(window.performance&&performance.now)?performance.now():0;
+  setTimeout(sairLoading, Math.max(0, 1450-inicio));
+})();
 </script>
 <section style="max-width:1100px;margin:28px auto;padding:0 16px"><h2 style="text-align:center">Por que comprar pela DRIP?</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px"><div style="border:1px solid var(--linha);background:#fff;border-radius:16px;padding:18px"><b>Curadoria DRIP</b><p>A seleção é nossa: peças escolhidas uma a uma, kits montados pra ti, sem garimpar por horas.</p></div><div style="border:1px solid var(--linha);background:#fff;border-radius:16px;padding:18px"><b>Entrega Shopee e Mercado Livre</b><p>Tu finaliza na loja oficial: a entrega, a troca e a garantia são da Shopee ou do Mercado Livre, com a segurança deles.</p></div><div style="border:1px solid var(--linha);background:#fff;border-radius:16px;padding:18px"><b>Preço da loja</b><p>Sem taxa extra pra você: o preço é o da loja.</p></div></div></section></body>
 </html>
