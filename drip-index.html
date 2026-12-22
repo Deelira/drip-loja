@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DRIP — Moda e estilo</title>
+<meta name="description" content="Moda e estilo selecionados por Alisson Lira. Ofertas da Shopee, Shein e Mercado Livre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fundo:#faf8f4; --superficie:#ffffff; --superficie2:#f1ede6;
+  --texto:#16130f; --muted:#71695d; --linha:rgba(22,19,15,.13);
+  --acento:#16130f; --acento-texto:#faf8f4; --destaque:#c7501f;
+  --shopee:#ee4d2d; --shein:#f5f2ec; --ml:#ffe600;
+  --raio:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--fundo);color:var(--texto);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--acento);color:var(--acento-texto)}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#3a3a3e,#26262a);border-radius:999px;border:2px solid var(--fundo)}
+::-webkit-scrollbar-thumb:hover{background:#4a4a50}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+
+
+/* ===== Topo ===== */
+.topo{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(250,248,244,.88);border-bottom:1px solid var(--linha)}
+.topo-in{max-width:1240px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-family:Syne,sans-serif;font-weight:800;font-size:20px;letter-spacing:.03em}
+.logo em{font-style:normal;color:var(--destaque)}
+.topo a.perfil{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted);border:1px solid var(--linha);padding:8px 14px;border-radius:999px;transition:.25s}
+.topo a.perfil:hover{color:var(--texto);border-color:rgba(199,80,31,.5)}
+
+/* ===== Hero ===== */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--linha)}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(700px 420px at 85% -10%,rgba(199,80,31,.14),transparent 60%),
+  radial-gradient(600px 400px at -10% 110%,rgba(238,77,45,.14),transparent 60%)}
+.hero-in{position:relative;max-width:1240px;margin:0 auto;padding:clamp(48px,9vw,104px) 20px clamp(40px,7vw,72px)}
+.hero .selo{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--destaque);border:1px solid rgba(199,80,31,.4);padding:7px 14px;border-radius:999px;margin-bottom:26px}
+.hero .selo::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--destaque);animation:pulso 1.8s ease infinite}
+@keyframes pulso{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(44px,10.5vw,118px);line-height:.96;letter-spacing:-.01em;text-transform:uppercase}
+.hero h1 .vazado{color:transparent;-webkit-text-stroke:2px var(--texto)}
+.hero h1 .destaque{color:var(--destaque)}
+.hero p.sub{margin-top:24px;max-width:520px;color:var(--muted);font-size:clamp(15px,2.4vw,18px);line-height:1.6}
+.hero p.sub strong{color:var(--texto)}
+.hero .lojas{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px}
+.hero .lojas span{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:9px 16px;border-radius:999px;border:1px solid var(--linha);color:var(--muted)}
+.hero .lojas span b{color:var(--texto)}
+
+
+/* ===== Kits prontos ===== */
+.kits{max-width:1240px;margin:0 auto;padding:36px 20px 4px}
+.kits-topo{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.kits-topo h2{font-family:Syne,sans-serif;font-weight:800;font-size:clamp(24px,5vw,34px);text-transform:uppercase;letter-spacing:-.01em}
+.kits-topo span{font-size:12.5px;font-weight:700;color:var(--destaque);letter-spacing:.08em;text-transform:uppercase}
+.kits>p{color:var(--muted);font-size:14.5px;margin-bottom:18px}
+.kits-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.kit{background:var(--superficie);border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(22,19,15,.05)}
+.kit-fotos{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--superficie2)}
+.kit-fotos img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.kit-corpo{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.kit-corpo h3{font-family:Syne,sans-serif;font-weight:800;font-size:18px}
+.kit-corpo .pecas{font-size:13px;color:var(--muted);line-height:1.55;flex:1}
+.kit-corpo .total-kit{font-family:Syne,sans-serif;font-weight:800;font-size:22px}
+.kit-corpo .total-kit small{font-family:Inter,sans-serif;font-size:12px;font-weight:500;color:var(--muted)}
+.kit-corpo button{margin-top:10px;background:var(--acento);color:var(--acento-texto);border:none;font-weight:800;font-size:15px;padding:15px;border-radius:14px;cursor:pointer}
+@media(max-width:560px){.kits{padding:28px 12px 2px}.kits-grade{grid-template-columns:1fr 1fr;gap:10px}.kit-corpo{padding:12px}.kit-corpo h3{font-size:15px}.kit-corpo .total-kit{font-size:17px}.kit-corpo button{padding:12px;font-size:13px}}
+
+
+.banner-kits{display:flex;align-items:center;justify-content:space-between;gap:14px;width:calc(100% - 40px);max-width:1200px;margin:26px auto 0;background:var(--texto);color:var(--fundo);border:none;border-radius:16px;padding:17px 20px;font-size:14.5px;text-align:left;cursor:pointer}
+.banner-kits .ver{flex:0 0 auto;font-weight:800;color:#ffb59a}
+@media(max-width:560px){.banner-kits{width:calc(100% - 24px);padding:15px 16px;font-size:13.5px}}
+
+/* ===== Busca e filtros ===== */
+.ferramentas{max-width:1240px;margin:0 auto;padding:34px 20px 6px}
+.busca{position:relative;max-width:560px}
+.busca svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:19px;height:19px;stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round}
+.busca input{width:100%;background:var(--superficie);border:1px solid var(--linha);border-radius:999px;padding:16px 20px 16px 50px;color:var(--texto);font-size:15px;font-family:inherit;outline:none;transition:.25s}
+.busca input::placeholder{color:#6f6a61}
+.busca input:focus{border-color:rgba(199,80,31,.55);box-shadow:0 0 0 4px rgba(199,80,31,.1)}
+.filtros{display:flex;gap:9px;margin-top:20px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.filtros::-webkit-scrollbar{display:none}
+.filtros button{flex:0 0 auto;background:transparent;color:var(--muted);border:1px solid var(--linha);padding:10px 20px;border-radius:999px;font-size:14px;font-weight:600;transition:.25s}
+.filtros button:hover{color:var(--texto);border-color:rgba(245,242,236,.35)}
+.filtros button.ativo{background:var(--acento);color:var(--acento-texto);border-color:var(--acento)}
+.lojas-filtro{margin-top:22px}
+.lojas-filtro button{font-weight:800;padding:11px 24px}
+.lojas-filtro button.ativo-shopee{background:#ee4d2d;border-color:#ee4d2d;color:#fff}
+.lojas-filtro button.ativo-ml{background:#ffe600;border-color:#e6cf00;color:#2d3277}
+.contagem{margin-top:14px;font-size:13px;color:var(--muted)}
+.contagem b{color:var(--texto)}
+
+/* ===== Grade ===== */
+.grade{max-width:1240px;margin:0 auto;padding:22px 20px 70px;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
+.card{background:var(--superficie);border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s ease,border-color .3s ease}
+.card:hover{transform:translateY(-5px);border-color:rgba(199,80,31,.4)}
+.card .foto{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--superficie2)}
+.card .foto img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.card:hover .foto img{transform:scale(1.05)}
+.card .foto .gradiente{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.card .foto .gradiente span{font-family:Syne,sans-serif;font-weight:800;font-size:64px;color:rgba(255,255,255,.16);letter-spacing:.02em}
+.selo-loja{position:absolute;top:12px;left:12px;z-index:2;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:6px 11px;border-radius:999px}
+.selo-loja.shopee{background:var(--shopee);color:#fff}
+.selo-loja.shein{background:#000;color:#fff;border:1px solid rgba(255,255,255,.35)}
+.selo-loja.mercadolivre{background:var(--ml);color:#2d3277}
+.selo-exemplo{position:absolute;top:12px;right:12px;z-index:2;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:rgba(10,10,11,.72);color:var(--acento);border:1px solid rgba(199,80,31,.45);backdrop-filter:blur(6px)}
+.card .corpo{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .categoria{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.card h3{font-size:16px;font-weight:600;line-height:1.4;flex:1}
+.card .preco{font-family:Syne,sans-serif;font-weight:800;font-size:24px;margin-top:6px}
+.card .preco small{font-family:Inter,sans-serif;font-size:12px;font-weight:500;color:var(--muted)}
+.card .oferta{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:9px;background:var(--acento);color:var(--acento-texto);font-weight:800;font-size:15px;padding:15px;border-radius:14px;transition:.25s;border:none;width:100%}
+.card .oferta:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.card .oferta svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.card .oferta.desativada{background:var(--superficie2);color:var(--muted);cursor:default}
+.card .oferta.desativada:hover{transform:none;filter:none}
+
+.secao-cat{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;margin-top:26px}
+.secao-cat:first-child{margin-top:2px}
+.secao-cat h2{font-family:Syne,sans-serif;font-weight:800;font-size:26px;letter-spacing:-.01em;text-transform:uppercase}
+.secao-cat span{font-size:12.5px;font-weight:700;color:var(--destaque);letter-spacing:.08em;text-transform:uppercase}
+.secao-cat::after{content:"";flex:1;height:1px;background:var(--linha)}
+
+/* ===== Vazio ===== */
+.vazio{grid-column:1/-1;text-align:center;padding:70px 20px;border:1px dashed var(--linha);border-radius:var(--raio);color:var(--muted)}
+.vazio .titulo{font-family:Syne,sans-serif;font-weight:800;font-size:26px;color:var(--texto);margin-bottom:10px}
+
+/* ===== Rodapé ===== */
+footer{border-top:1px solid var(--linha)}
+.rodape-in{max-width:1240px;margin:0 auto;padding:38px 20px 46px;display:flex;flex-direction:column;gap:14px}
+.rodape-in .logo{font-size:18px}
+.aviso{font-size:12.5px;line-height:1.65;color:#7d776c;max-width:720px}
+.credito{font-size:12px;color:#5d594f;letter-spacing:.04em}
+
+
+
+/* ===== Carrinho ===== */
+.topo-acoes{display:flex;align-items:center;gap:9px}
+.btn-carrinho{position:relative;display:inline-flex;align-items:center;gap:8px;background:var(--acento);color:var(--acento-texto);border:none;font-weight:800;font-size:13px;padding:9px 15px;border-radius:999px;cursor:pointer}
+.btn-carrinho svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.btn-carrinho .qtd{position:absolute;top:-7px;right:-5px;background:var(--destaque);color:#fff;font-size:11px;font-weight:800;min-width:20px;height:20px;border-radius:99px;display:flex;align-items:center;justify-content:center;padding:0 5px;border:2px solid var(--fundo)}
+.add-carrinho{position:absolute;top:10px;right:10px;z-index:3;width:34px;height:34px;border-radius:50%;border:1px solid rgba(199,80,31,.55);background:rgba(250,248,244,.88);color:var(--acento);font-size:20px;font-weight:700;line-height:1;cursor:pointer;backdrop-filter:blur(6px)}
+.add-carrinho.no-carrinho{background:var(--acento);color:var(--acento-texto)}
+.gaveta-fundo{position:fixed;inset:0;background:rgba(5,5,4,.72);backdrop-filter:blur(8px);display:none;z-index:70}
+.gaveta-fundo.aberto{display:block}
+.gaveta{position:absolute;top:0;right:0;height:100dvh;width:min(430px,94vw);background:var(--superficie);border-left:1px solid var(--linha);display:flex;flex-direction:column;animation:entra .3s ease}
+@keyframes entra{from{transform:translateX(50px);opacity:0}to{transform:none;opacity:1}}
+.gaveta-topo{display:flex;align-items:center;justify-content:space-between;padding:20px 20px 14px;border-bottom:1px solid var(--linha)}
+.gaveta-topo h2{font-family:Syne,sans-serif;font-weight:800;font-size:23px}
+.gaveta-topo button{width:36px;height:36px;border-radius:50%;border:1px solid var(--linha);background:transparent;color:var(--texto);font-size:16px;cursor:pointer}
+.gaveta-itens{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin;scrollbar-color:var(--acento) transparent}
+.grupo-loja .selo-loja{position:static}.grupo-loja{display:flex;flex-direction:column;gap:10px}.grupo-loja-topo{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:var(--muted);margin-top:6px}.item-carrinho{display:flex;gap:12px;border:1px solid var(--linha);border-radius:16px;padding:10px;background:var(--superficie2)}
+.item-carrinho img{width:64px;height:76px;object-fit:cover;border-radius:11px;flex:0 0 auto}
+.item-carrinho .info{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.item-carrinho .nome{font-size:13px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item-carrinho .preco{font-family:Syne,sans-serif;font-weight:800;font-size:17px}
+.item-carrinho .acoes{display:flex;gap:8px;margin-top:5px}
+.item-carrinho .comprar-item{flex:1;text-align:center;background:var(--acento);color:var(--acento-texto);font-weight:800;font-size:13px;padding:10px;border-radius:11px}
+.item-carrinho .comprar-item.feito{background:transparent;color:var(--destaque);border:1px solid rgba(199,80,31,.55)}
+.item-carrinho .remover{background:transparent;border:1px solid var(--linha);color:var(--muted);border-radius:11px;padding:0 12px;cursor:pointer;font-size:13px}
+.gaveta-rodape{padding:16px 20px 22px;border-top:1px solid var(--linha)}
+.gaveta-rodape .total{display:flex;justify-content:space-between;font-family:Syne,sans-serif;font-weight:800;font-size:20px;margin-bottom:8px}
+.gaveta-rodape p{font-size:12.5px;color:var(--muted);line-height:1.55}
+.carrinho-vazio{text-align:center;color:var(--muted);padding:50px 16px;line-height:1.6}
+.modal .add-modal{margin-top:10px;width:100%;background:transparent;color:var(--texto);border:1px solid rgba(199,80,31,.55);font-weight:800;font-size:15px;padding:15px;border-radius:16px;cursor:pointer}
+
+/* ===== Modal de prévia ===== */
+.modal-fundo{position:fixed;inset:0;background:rgba(5,5,4,.72);backdrop-filter:blur(8px);display:none;align-items:flex-end;justify-content:center;z-index:60}
+.modal-fundo.aberto{display:flex}
+.modal{background:var(--superficie);border:1px solid var(--linha);border-radius:26px 26px 0 0;width:100%;max-width:520px;max-height:92dvh;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--acento) transparent;animation:sobe .3s ease}
+.modal::-webkit-scrollbar{width:5px}.modal::-webkit-scrollbar-thumb{background:var(--acento);border-radius:99px}
+@keyframes sobe{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.modal .m-foto{position:relative;aspect-ratio:4/3;background:var(--superficie2)}
+.modal .m-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.modal .fechar{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--linha);background:rgba(10,10,9,.65);color:#fff;font-size:17px;cursor:pointer;backdrop-filter:blur(6px)}
+.modal .m-corpo{padding:22px 22px 28px;display:flex;flex-direction:column;gap:8px}
+.modal .m-cat{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.modal h2{font-size:20px;line-height:1.35}
+.modal .m-preco{font-family:Syne,sans-serif;font-weight:800;font-size:32px}
+.modal .m-preco small{font-family:Inter,sans-serif;font-size:12.5px;font-weight:500;color:var(--muted)}
+.modal .m-nota{font-size:13px;color:var(--muted);line-height:1.55}
+.modal .comprar{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:9px;background:var(--acento);color:var(--acento-texto);font-weight:800;font-size:16px;padding:17px;border-radius:16px}
+.modal .comprar svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.card{cursor:pointer;box-shadow:0 1px 3px rgba(22,19,15,.05)}
+@media(min-width:640px){.modal-fundo{align-items:center;padding:20px}.modal{border-radius:26px}}
+
+@media(max-width:560px){
+  .grade{grid-template-columns:repeat(3,1fr);gap:9px;padding:16px 12px 56px}
+  .ferramentas{padding:26px 14px 4px}
+  .hero-in{padding-left:16px;padding-right:16px}
+  .topo-in{padding:12px 14px}
+  .card .corpo{padding:10px}
+  .card h3{font-size:11.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .card .preco{font-size:15px}
+  .card .oferta{padding:9px 4px;font-size:12px;border-radius:10px;margin-top:9px}
+  .card .foto .gradiente span{font-size:42px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<script src="https://alissonlira.com.br/loading.js" data-tema="claro" data-marca="DRIP." data-subtitulo="Desenvolvido por Alisson Lira" data-frase="Separando o drip"></script>
+
+<header class="topo">
+  <div class="topo-in">
+    <a class="logo" href="#">DRIP<em>.</em></a>
+    <div class="topo-acoes">
+      <a class="perfil" href="https://instagram.com/usedrip.loja" target="_blank" rel="noopener">@usedrip.loja</a>
+      <button class="btn-carrinho" id="abrirCarrinho" type="button" aria-label="Abrir carrinho">
+        <svg viewBox="0 0 24 24"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7 5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg>
+        Carrinho<span class="qtd" id="qtdCarrinho" hidden>0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <span class="selo">Novidades toda semana</span>
+    <h1>Estilo<br><span class="vazado">que se</span><br><span class="destaque">veste.</span></h1>
+    <p class="sub">Curadoria de moda e estilo selecionada por <strong>Alisson Lira</strong> — peças que eu usaria, com preço que cabe no bolso.</p>
+    <div class="lojas">
+      <span>Ofertas de <b>Shopee</b></span>
+      <span><b>Shein</b></span>
+      <span><b>Mercado Livre</b></span>
+    </div>
+  </div>
+</section>
+
+<main>
+  <button class="banner-kits" id="bannerKits" type="button">
+    <span><b>Kits prontos</b> — look completo montado pra ti, num toque só</span><span class="ver">Ver kits →</span>
+  </button>
+  <div class="ferramentas">
+    <div class="busca">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="busca" type="search" placeholder="Buscar peça, tênis, acessório..." autocomplete="off">
+    </div>
+    <nav class="filtros" id="filtros" aria-label="Categorias"></nav>
+    <p class="contagem" id="contagem"></p>
+  </div>
+  <section class="kits" id="kits" style="display:none">
+    <div class="kits-topo"><h2>Kits prontos</h2><span>look completo</span></div>
+    <p>Combinações montadas pra tu não pensar muito: um toque e o kit inteiro vai pro carrinho.</p>
+    <div class="kits-grade" id="kitsGrade"></div>
+  </section>
+  <section class="grade" id="grade" aria-live="polite"></section>
+</main>
+
+
+<div class="gaveta-fundo" id="gavetaFundo" role="dialog" aria-modal="true" aria-label="Carrinho">
+  <aside class="gaveta">
+    <div class="gaveta-topo"><h2>Teu carrinho</h2><button type="button" id="fecharCarrinho" aria-label="Fechar carrinho">✕</button></div>
+    <div class="gaveta-itens" id="itensCarrinho"></div>
+    <div class="gaveta-rodape" id="rodapeCarrinho"></div>
+  </aside>
+</div>
+
+<div class="modal-fundo" id="modalFundo" role="dialog" aria-modal="true" aria-label="Prévia do produto">
+  <div class="modal" id="modalCaixa"></div>
+</div>
+
+<footer>
+  <div class="rodape-in">
+    <span class="logo">DRIP<em>.</em></span>
+    <p class="aviso">Preços e disponibilidade são definidos pelas lojas e podem mudar a qualquer momento. A entrega é garantida e feita por elas, assim como a troca e a garantia.</p>
+    <p class="credito">Página criada por Alisson Lira</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+/* ============================================================
+   PRODUTOS FIXOS DA VITRINE
+   Edite esta lista ou use o painel (admin.html) — produtos do
+   painel são salvos no navegador e aparecem junto destes.
+   Campos: nome, preco (número), categoria, loja
+   ("Shopee" | "Shein" | "Mercado Livre"), link, foto (URL).
+   ============================================================ */
+var PRODUTOS = [
+  {
+    "nome": "Camiseta Oversized Masculina Algodão Premium Streetwear Moderna Skate",
+    "preco": 24.89,
+    "categoria": "Oversized",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/1W1jDIRGJJ",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-mdbqq7uhmpma21@resize_w800_nl.webp"
+  },
+  {
+    "nome": "BEAST FASHION Camiseta oversized streetwear, modelagem larga para um e",
+    "preco": 27.97,
+    "categoria": "Oversized",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/3g6DnI5p3b",
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-8259i-mg19o5wyqgi182@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Camiseta Oversized Streetwear Masculina 100% Algodão Padrão Americano",
+    "preco": 29.84,
+    "categoria": "Oversized",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/1BOsoijJwi",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-81zuk-ml3t433frcoz43@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Camiseta Oversized Streetwear Samurai 100% Algodão Unissex Feminino Ma",
+    "preco": 44.52,
+    "categoria": "Oversized",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/6q3FZ7gAC3",
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-81zvg-mn4d57q526143c@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Kit 3 Camisetas para Senhor Masculina 100% Algodão Premium Básica Lisa Manga Curta Confortável",
+    "preco": 49.93,
+    "categoria": "Básicas",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/LplpwCOGB",
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-82582-mtx3e1x4xg5i07@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Kit 3 Camisetas Básicas Masculina 100% Algodão Reforço Ombro a Ombro Moderna Casual Lisa",
+    "preco": 57.9,
+    "categoria": "Básicas",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/2LaqDdZ6Oi",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820ly-mlnobp2w385gf2@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Kit 3 Camisetas 100% Algodão Masculina Básicas Lisa Premium Fio 30.1 Gola Redonda",
+    "preco": 74.9,
+    "categoria": "Básicas",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/6VQPBHbF4Y",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lg-muappb0r04xt67@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Kit 5 Camiseta Masculina 100% Algodão Básica Varias Cores Lisa Gola Redonda Camisa do P ao G5",
+    "preco": 109.17,
+    "categoria": "Básicas",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/gScEaNVrE",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820mc-mt4c15l305qfaa@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Regata Masculina Oversized 100% Algodão Streetwear Básica Blusa Lisa Larga Estilosa Confortável",
+    "preco": 26.8,
+    "categoria": "Regatas",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/5qAiOL1dtz",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820ly-msa167cwef4403@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Regata Masculina Oversized Algodão Básica Lisa Treino Estilo Streetwear",
+    "preco": 28.78,
+    "categoria": "Regatas",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/5qAiOMWApr",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820l4-mw04tr0a3x1cc8@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Regata Oversized Masculina Streetwear Discipline Is Everything Academia Fitness Estilo Urbano Premium Algodão",
+    "preco": 31.75,
+    "categoria": "Regatas",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/9fNQxOZVyc",
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-8258z-mrlwgazlhy4l96@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Regata Masculina Streetwear Marvel X-Men Nerd Casual",
+    "preco": 32.9,
+    "categoria": "Regatas",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/6fjpNuAvlQ",
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-8259p-mqqci02uk5q8e1@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Calça Cargo Masculina/Feminina Streetwear Preta Mescla Cinza Grafite",
+    "preco": 57.0,
+    "categoria": "Cargo",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/8fUtkW3Zvh",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134201-820ma-mumqvh8cdd6q33@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Calça Cargo Masculina Streetwear Preta Mescla Cinza Grafite 34 Ao 44",
+    "preco": 58.0,
+    "categoria": "Cargo",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/9fNQwMcxNH",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134201-820m3-muccjad1ezgi07@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Calça Jeans Cargo Masculina/Feminina Streetwear Preta Mescla Cinza Gra",
+    "preco": 59.0,
+    "categoria": "Cargo",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/7pvml0WoVO",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134201-820lb-mv3yjs10kw75ba@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Calça Cargo Unissex Larga Baggy Streetwear Ajustável Bolsos Moda Cargo",
+    "preco": 59.9,
+    "categoria": "Cargo",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/1qeZbzbaFF",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820m2-mr8497b037d08e@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Calça Balão Jeans Masculina Grafite 100% Algodão Grosso Boca Larga Bag",
+    "preco": 59.0,
+    "categoria": "Jeans",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/1CvQsyATL",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134201-820le-mu4crwrg9p8h5c@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Calça Denim Baggy Masculina Balão Larga Carpenter Jeans Premium Street",
+    "preco": 59.9,
+    "categoria": "Jeans",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/4LLuarPfUH",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820l8-mq8fa2rxab5tec@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Calça Jeans Baggy Masculina Balão Larga Carpenter Streetwear Skatista",
+    "preco": 60.9,
+    "categoria": "Jeans",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/70Mfllx22h",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820m0-mqrqa4vzelmqdf@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Calça Jeans Balão Masculina Baggy Wide Larga Premium Unissex do 36 ao",
+    "preco": 78.6,
+    "categoria": "Jeans",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/7VIwMhhwD9",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-81ztc-mkbgvww57w8zb3@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Bermuda Masculina Tactel Cargo Premium Techwear Streetwear com Bolso Z",
+    "preco": 39.5,
+    "categoria": "Bermuda",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/70MfliyFAP",
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-82620-mlzl2ehawxl4f6@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Bermuda Cargo Masculino Bolso Lateral Skatista Streetwear Preta Mescla",
+    "preco": 60.42,
+    "categoria": "Bermuda",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/5LERmfrOjP",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-81z1k-mg3ti1x4ay9s98@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Bermuda Cargo Larga Masculina Streetwear 6 Bolsos Skate",
+    "preco": 74.25,
+    "categoria": "Bermuda",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/1W1jDakrxc",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820mc-mu87e3yld4ap52@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Kit 2 Bermuda cargo elastano masculina P ao G1 Plus size 4 bolsos com",
+    "preco": 94.05,
+    "categoria": "Bermuda",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/2BHQ0pUFNj",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820m2-mwm60h49j9j790@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Short Bermuda Tactel Masculina Praia Academia Dragão Seca Rápido Streetwear Várias Cores",
+    "preco": 22.9,
+    "categoria": "Shorts",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/1qeZd9dMmo",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-m1ict9x0jr4817@resize_w800_nl.webp"
+  },
+  {
+    "nome": "BERMUDA SHORTS DOLLARS TACTEL ELASTANO PRAIA SKATE VERAO OFERTA UNISSEX",
+    "preco": 29.9,
+    "categoria": "Shorts",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/8poJxziBbk",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-m84y43w7mdqpd8@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Bermuda Masculina Shorts Streetwear Impure Star Tactel com Elastano Academia",
+    "preco": 44.99,
+    "categoria": "Shorts",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/6fjpO32Twt",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-m85jz5i4z08hb4@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Kit 4 Shorts Bermudas Liso Lisa Masculino Tactel elastano Básico Academia Treino Praia com 2 bolsos",
+    "preco": 93.96,
+    "categoria": "Shorts",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/40j4D7iaG4",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820la-mp3qx85oe03ndf@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Calça moletom Unissex calça Jogger aveludada 100% algodão confortável quentinha Com bolso caimento perfeito",
+    "preco": 58.43,
+    "categoria": "Jogger",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/907k9qwuzV",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134201-820lr-mwdfslccn4sh5f@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Calça Jogger Moletom Art Life masculina streetwear 100% algodão com estampa lateral urbana",
+    "preco": 59.9,
+    "categoria": "Jogger",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/20xzoyg3EA",
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-8258i-muce7a5ozmdif7@resize_w800_nl.webp"
+  },
+  {
+    "nome": "KIT 2 Calças Moletom Jogger Macio Confortável P M G GG 2 Cores Casual Academia",
+    "preco": 79.7,
+    "categoria": "Jogger",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/Lplpu000g",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820mg-mq9dqot1qf42e5@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Calça Moletom Masculino Slim Jogger Algodão Premium Conforto",
+    "preco": 94.91,
+    "categoria": "Jogger",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/8Ks3Man45X",
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-8226n-mhhwn8invymecc@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Moletom Canguru Cruz Gótica Unissex Masculino e Feminino Streetwear Fl",
+    "preco": 41.9,
+    "categoria": "Moletom",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/2LaqD4ZyKT",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-lvizd3i0xs9db9@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Moletom Masculino Adulto e Infantil Canguru Preto Unissex Estampado Alc",
+    "preco": 49.12,
+    "categoria": "Moletom",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/1LiJ1Gycrs",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820l9-mmsxdy03jbifdb@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Moletom Canguru Unissex Estampado Anjo Gótico Cruz Espinhos Street Dar",
+    "preco": 63.99,
+    "categoria": "Moletom",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/1gL9PsBN8M",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lz-mn4pxgpo0x6qc1@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Moletom Canguru Preto Estampa Streetwear Capuz Bolso Frontal Manga Lon",
+    "preco": 69.9,
+    "categoria": "Moletom",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/A00HLAsq4c",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lf-ms4b34fkdszo5f@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Corta Vento Jaqueta Ziper Masculino Money Impermeável Leve Semi Forrado Estampa Streetwear Envio em 24 Horas",
+    "preco": 64.9,
+    "categoria": "Jaquetas",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/9V40ktRnVq",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820ld-mqqddeiry8sib0@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Corta Vento Masculina Streetwear Impermeável Semi Forrada Berth",
+    "preco": 66.41,
+    "categoria": "Jaquetas",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/AUwXwifa46",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820mb-mofq6ejycrgjcb@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Jaqueta Blusa Corta Vento Moto Masculina Esportiva Impermeável Corrida Motors Racing Alpine Streetwear Leve do P ao XG",
+    "preco": 79.9,
+    "categoria": "Jaquetas",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/5frIBrOJuD",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820m9-mqqapkhuf37leb@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Corta Vento Preta Masculina Modelo Paris modelo sem forro e Forrado– Jaqueta Streetwear – Repelente à Água e Leve",
+    "preco": 79.99,
+    "categoria": "Jaquetas",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/9KkaYbwpHL",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-mdb6pu23hvea79@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Tênis Brown Suplly Low Skate Robusto Streetwear Premium Solado Resiste",
+    "preco": 79.6,
+    "categoria": "Tênis",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/W9C1ZoeTc",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820ll-mv6j88qgjdoh27@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Tênis Skate HEY JHOW Streetwear Premium Robusto Casual Confortável + 2",
+    "preco": 92.63,
+    "categoria": "Tênis",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/7KzWA9B6Rl",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lh-musj56zzmewzfe@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Tênis Masculino Casual Red Nose Chunky Skate Original",
+    "preco": 161.5,
+    "categoria": "Tênis",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/7KzWA6yZeU",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lm-mrt1mqzrokcn95@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Tênis Red Nose Rising Bumper Robusto Chunky Masculino RN-865",
+    "preco": 205.12,
+    "categoria": "Tênis",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/2VuGPEz2a6",
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-7rep5-m83hanv6ybyt7f@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Camiseta Oversized Feminina Streetwear Moda Cristã Yeshua Estampada 10",
+    "preco": 24.99,
+    "categoria": "Feminino",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/70MflXttBG",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820l5-mo017pmntp8h26@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Camiseta Oversized Feminina Streetwear Número 23 Esportiva Algodão - En",
+    "preco": 35.65,
+    "categoria": "Feminino",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/1qeZc5dd1g",
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-8258i-mvoze5u9li4gba@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Kit 2 Camisetão Feminina Streetwear King Numero 93 Camiseta Oversized",
+    "preco": 39.9,
+    "categoria": "Feminino",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/2gDgbbjagk",
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-8260h-mjeayd0nzfgicb@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Camiseta Feminina Streetwear Oversized Algodão Esportiva Número 23 - En",
+    "preco": 54.9,
+    "categoria": "Feminino",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/8poJwvZJ20",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lj-mmrwmi22du699b@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Cropped Feminino Oversized Liso Camiseta Algodão Blusa Básica Academia Casual Confortável Streetwear Dia a Dia Feminina",
+    "preco": 25.17,
+    "categoria": "Croppeds",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/30qX0t0xQz",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820mh-mtshaz86ww0214@resize_w800_nl.webp"
+  },
+  {
+    "nome": "T-shirt Streetwear Slim Feminina Cropped De Algodão Estampa Urbana Casual",
+    "preco": 25.76,
+    "categoria": "Croppeds",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/3VmnbqFQv0",
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-824i5-mpmno8468npd35@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Cropped Feminino Oversized Oncinha Estampado Camiseta Algodão Animal Print Blusa Streetwear Casual Moda Feminina Tendênc",
+    "preco": 28.76,
+    "categoria": "Croppeds",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/9fNQx9Je0e",
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-8258f-mskn6bhvbvnm1a@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Kit 3 Cropped Feminino 100% Algodão | Estilo Streetwear | Blogueira | Moda Casual",
+    "preco": 59.94,
+    "categoria": "Croppeds",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/4VfKnfPEGE",
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-82583-mru7yr1p0oaw35@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Saia Cargo Feminino Moletinho Cintura Alta Bolso Lateral Confortável Casual Verão 2027",
+    "preco": 29.98,
+    "categoria": "Saias",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/7fcMZpIIpr",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134201-820lg-mqyscmgwsgsk80@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Saia Cargo Moletinho Moleton com Cintura Alta Conforto e Estilo Tendência 2026 Moda Verão",
+    "preco": 32.95,
+    "categoria": "Saias",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/9V40lBOvVs",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820mh-mskgyk0bwsn9a9@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Saia Jeans Marmorizada Cargo Lápis Com Bolso Lateral E Barra Desfiada Cintura Alta Com Elastano",
+    "preco": 62.99,
+    "categoria": "Saias",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/2gDgceJP7r",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lk-mswa5ltxl8n8e3@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Shorts Saia Cargo Jeans Grafite Feminino Moda Lançamento Verão",
+    "preco": 85.5,
+    "categoria": "Saias",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/115SdYDDeh",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lj-msddu9uhtk3rf9@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Vestido Longo Feminino Estampado Bolinhas Poá Soltinho Casual Elegante",
+    "preco": 44.84,
+    "categoria": "Vestidos",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/AUwXx6ad5E",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820m9-mu52yx968b28b4@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Vestido Casual Jeans Tencel com Botões e Bolsos para Mulheres Moda Verão Confortável",
+    "preco": 65.8,
+    "categoria": "Vestidos",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/4VfKo6WOzy",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lu-mt0ftram874440@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Vestido Chemise Feminino Elegante Acinturado com Elástico nas Costas Casual Confortável",
+    "preco": 68.4,
+    "categoria": "Vestidos",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/4qIBCjHShB",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820me-mnkxkmzxwykgfb@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Kit 3 Vestidos Midi Feminino Algodão Premium Casual Confortável Moda Evangélica Com Bolso",
+    "preco": 100.61,
+    "categoria": "Vestidos",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/AKd7koJOnB",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lu-mp9of5ekya6e2e@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Boné Five Panel Aba Reta New York NY Fecho Ajustável 5-Panel Original",
+    "preco": 19.99,
+    "categoria": "Bonés",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/907k9IX3Vt",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lp-mrxhztdajev98e@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Boné Aba RETA FIVE PANEL COMPTON THUG LIFE E CALIFÓRNIA FITÃO",
+    "preco": 29.99,
+    "categoria": "Bonés",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/gScDyGj5Y",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-lzb3i7hvatn916@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Boné Five Panel NY New York Aba Reta Bicolor Tactel Premium Regulável",
+    "preco": 30.0,
+    "categoria": "Bonés",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/8AYd9mN2Mg",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820l4-mrn8rrdnukudd4@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Boné Aba Reta Masculino Skate Bordado MXC BRASIL",
+    "preco": 41.0,
+    "categoria": "Bonés",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/4B2UOOCbcR",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820m7-mnel8qkqr08y47@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Colar Corrente Masculina Aço Inox Grumet Grossa 8mm Prata 60cm 70cm NÃ",
+    "preco": 16.9,
+    "categoria": "Correntes",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/2VuGPYvIDw",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-81ztc-mjrrpnwddk3q95@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Colar 3x1 Masculino De Prata De Aço Inoxidável Com Corrente Grossa De",
+    "preco": 19.99,
+    "categoria": "Correntes",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/1qeZcKBZVH",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lo-mv2jfhaji1oh1d@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Corrente Aço Inox Masculina Pingente Lâmina Elegante",
+    "preco": 25.99,
+    "categoria": "Correntes",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/60U8ZyDduo",
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-7rceh-lserprkmd8m9a6@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Colar Cruz Toretto Aço Inox Legítimo Cravejado - Cordão Crucifixo Masc",
+    "preco": 59.9,
+    "categoria": "Correntes",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/9pgr90Gdiq",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-maltldobdkzz14@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Óculos de Sol Retrô Vintage Feminino Masculino Festa Hype Preto Branco",
+    "preco": 10.47,
+    "categoria": "Óculos",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/8poJxpLU3W",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-81zu7-mkke5ox1bxmrac@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Y2k Millennium Future Sense Cyberpunk Futuristic Hip Hop Óculos De Sol Para Homens E Mulheres Spice Girls Millennial Style Riding Shades Ciclismo De Resistência UV",
+    "preco": 18.75,
+    "categoria": "Óculos",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/30qX1602Ma",
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-7qvcp-lhk3up0y26rc50@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Óculos de ciclismo futurista UV400 estilo Y2K, leves, para homens e mulheres",
+    "preco": 19.89,
+    "categoria": "Óculos",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/A00HLwmzaC",
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-8258l-mtypdckkdjidb8@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Óculos De Sol Y2K Prata Punk Esportes Designer Feminino E Masculino Moda Futurista Steampunk Com Proteção Uv400",
+    "preco": 21.5,
+    "categoria": "Óculos",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/1CvRbbaf3",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lc-mvfxq92r6l8hda@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Relógio Masculino De Pulso Social Clássico Casual Analógico Modelo Tipo Couro Dia Dos Pais Natal Amigo Secreto",
+    "preco": 27.9,
+    "categoria": "Relógios",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/qm2RCJSt5",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820m1-mudki9qqs0lf51@resize_w800_nl.webp"
+  },
+  {
+    "nome": "VETRA Relógio Masculino Original Relogio Luxo a Prova d Água Presente para Homem Aço Inoxidável Preto Prata 6115",
+    "preco": 79.9,
+    "categoria": "Relógios",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/60U8ajCBhe",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820ld-mnji2ixdz7y864@resize_w800_nl.webp"
+  },
+  {
+    "nome": "OPK Relógio Masculino de Quartzo Aço Inox Impermeável E Luminoso Estilo Casual Presente Ideal 6026",
+    "preco": 79.99,
+    "categoria": "Relógios",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/5LERnUSOg5",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-mdgxt3n7n3khaa@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Relógio Unissex Luxo Cronógrafo 30M + 6 Pulseiras e 2 Baterias Precisão Arte À Prova d'água",
+    "preco": 123.5,
+    "categoria": "Relógios",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/6VQPBcftFH",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lq-mvgw87p401kza4@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Mochila Bolsa Streetwear Camuflada Notebook Reforçada Ozil",
+    "preco": 74.9,
+    "categoria": "Mochilas",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/6L6yzBWDFS",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-7r98s-lmdla9tdfpyv78@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Kit Mochila Estojo Streetwear Espaçosa Reforçada Notebook Ozil",
+    "preco": 94.91,
+    "categoria": "Mochilas",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/4LLubWMAU5",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134201-23020-ch68e95xjjnv8c@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Mochila Masculina Streetwear Reforçada Notebook Viagem Volcom",
+    "preco": 170.91,
+    "categoria": "Mochilas",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/1gL9Qb1zgT",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-7qukw-ljd6lt1raab41e@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Mochila Bolsa Volcom Streetwear Universitária Notebook Reforçada",
+    "preco": 208.91,
+    "categoria": "Mochilas",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/7KzWAzph5x",
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-22100-ozpgn8gxrxiv42@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Kit 12 Pares Meia Altomax Cano Longo Grosso",
+    "preco": 22.99,
+    "categoria": "Meias",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/6fjpNiouFp",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134201-23010-1aksn5cwlbmv0c@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Kit com 3 pares de Meias Em algodão esportiva cano alto em algodão 3110",
+    "preco": 24.5,
+    "categoria": "Meias",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/1qeZcsO65t",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lp-mm27fqhfzk7bd5@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Meias de Algodão Cano Super Longo 28cm - KIT C/ 02 PARES  - Skate - Caminhada -Aeróbica - Barra Inglesa",
+    "preco": 29.6,
+    "categoria": "Meias",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/AAJhYANymM",
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-22090-mj6610boqzhv88@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Kit 12 Pares Meia Cano Longo Alto Esportes Original",
+    "preco": 41.99,
+    "categoria": "Meias",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/6AnYmpPGB3",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820l4-mpr74mqri8sh1f@resize_w800_nl.webp"
+  },
+  {
+    "nome": "Kit 3 Oversized Masculina Streetwear Básica Lisa Premium",
+    "preco": 64.9,
+    "categoria": "Oversized",
+    "loja": "Mercado Livre",
+    "link": "https://meli.la/1g6Eq3L",
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_2X_936773-MLB84099864797_042025-F.webp"
+  },
+  {
+    "nome": "Calça Cargo Masculina Larga Skatista Wide Leg",
+    "preco": 56.0,
+    "categoria": "Cargo",
+    "loja": "Mercado Livre",
+    "link": "https://meli.la/1tt56Hq",
+    "foto": "https://http2.mlstatic.com/D_Q_NP_2X_866547-MLB110182167895_042026-V-calca-cargo-masculina-larga-skate-elastico-cintura-unissex.jpeg"
+  },
+  {
+    "nome": "Kit 2 Calça Cargo Masculina Balão Sarja Premium",
+    "preco": 116.99,
+    "categoria": "Cargo",
+    "loja": "Mercado Livre",
+    "link": "https://meli.la/1o4zhB5",
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_656063-MLB71397413747_082023-W.jpg"
+  },
+  {
+    "nome": "Tênis Casual Academia Caminhada Corrida Leve Unissex",
+    "preco": 59.99,
+    "categoria": "Tênis",
+    "loja": "Mercado Livre",
+    "link": "https://meli.la/2dLSLYH",
+    "foto": "https://http2.mlstatic.com/D_Q_NP_2X_868216-MLB80900142184_122024-E-tenis-esportivo-unissex-original-corrida-caminhada-academia.webp"
+  },
+  {
+    "nome": "Tênis Sapatênis Polo Plus Masculino Casual",
+    "preco": 69.99,
+    "categoria": "Tênis",
+    "loja": "Mercado Livre",
+    "link": "https://meli.la/1Bvd6Rj",
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_827035-MLB77455161247_072024-O-tenis-sapatenis-polo-plus-masculino-casual-promocao-envio-ja.webp"
+  },
+  {
+    "nome": "Blusa Moletom Canguru Masculino Liso com Capuz",
+    "preco": 42.99,
+    "categoria": "Moletom",
+    "loja": "Mercado Livre",
+    "link": "https://meli.la/182egoK",
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_2X_619038-MLA99923755692_112025-E.webp"
+  },
+  {
+    "nome": "Moletom Capuz Canguru Casaco Blusa de Frio",
+    "preco": 54.99,
+    "categoria": "Moletom",
+    "loja": "Mercado Livre",
+    "link": "https://meli.la/2T7WKZa",
+    "foto": "https://http2.mlstatic.com/D_Q_NP_2X_780760-MLB74135061866_012024-V-moletom-blusa-de-frio-bolso-canguru-com-capuz-casaco-liso.webp"
+  },
+  {
+    "nome": "Jaqueta Corta Vento Masculina Puffer Impermeável",
+    "preco": 71.59,
+    "categoria": "Jaquetas",
+    "loja": "Mercado Livre",
+    "link": "https://meli.la/2nDenn7",
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_611724-MLB69928534761_062023-O.webp"
+  },
+  {
+    "nome": "Jaqueta Corta Vento Monster Energy Masculina",
+    "preco": 60.69,
+    "categoria": "Jaquetas",
+    "loja": "Mercado Livre",
+    "link": "https://meli.la/28TxqNm",
+    "foto": "https://http2.mlstatic.com/D_Q_NP_2X_933039-MLB114026853796_072026-AB--jaqueta-corta-vento-monster-impermeavel-unissex-sportivo-top.webp"
+  },
+  {
+    "nome": "Kit 2 Boné Masculino Aba Curva Preto e Vermelho",
+    "preco": 41.9,
+    "categoria": "Bonés",
+    "loja": "Mercado Livre",
+    "link": "https://meli.la/1SYsuNZ",
+    "foto": "https://i5.walmartimages.com/seo/2-Pack-Plain-Baseball-Cap-for-Men-Women-Adjustable-Size-Outdoor-Activities-Black-Red_de4b7a09-9b0b-4d61-9f0f-2aa92a452cea_1.425035945a889cb80b34fbce9980396b.jpeg?odnHeight=864&odnWidth=576&odnBg=FFFFFF"
+  },
+  {
+    "nome": "Boné Masculino Preto Aba Curva Ajustável",
+    "preco": 39.9,
+    "categoria": "Bonés",
+    "loja": "Mercado Livre",
+    "link": "https://meli.la/1U4uVAJ",
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_991743-MLB31147772986_062019-O.webp"
+  },
+  {
+    "nome": "Conjunto Feminino Casual Cropped e Short Preto",
+    "preco": 60.18,
+    "categoria": "Feminino",
+    "loja": "Mercado Livre",
+    "link": "https://meli.la/1PCLf7P",
+    "foto": "https://acdn-us.mitiendanube.com/stores/005/285/464/products/0e1cf9b9-c37d-4a7f-81c0-1685bc400965-1f82d21560070674f317812949498889-1024-1024.webp"
+  },
+  {
+    "nome": "Conjunto Shorts e Blusa Feminino Casual Soltinho",
+    "preco": 77.94,
+    "categoria": "Feminino",
+    "loja": "Mercado Livre",
+    "link": "https://meli.la/1CQ25tm",
+    "foto": "https://cdn2.toplojas.com.br/loja/WAssets/603/Produtos/1343386/Fotos/M_573e46-conjunto-feminino-molecotton-laine-areia-blusa-e-shorts-livny-moda-feminina12.jpg"
+  },
+  {
+    "nome": "Vestido Feminino Alcinha Soltinho Midi Estampado",
+    "preco": 49.0,
+    "categoria": "Vestidos",
+    "loja": "Mercado Livre",
+    "link": "https://meli.la/32J3m3g",
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_988982-MLB77637756310_072024-F.jpg"
+  },
+  {
+    "nome": "Vestido Justo Midi Tecido Premium Feminino",
+    "preco": 57.67,
+    "categoria": "Vestidos",
+    "loja": "Mercado Livre",
+    "link": "https://meli.la/1akSooS",
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_2X_886476-MLB84750411117_052025-F-vestido-midi-justo-tubinho-feminino-elegante-festa-trabalho.webp"
+  },
+  {
+    "nome": "Óculos de Sol Masculino Quadrado Retrô UV400",
+    "preco": 34.86,
+    "categoria": "Óculos",
+    "loja": "Mercado Livre",
+    "link": "https://meli.la/1ESF9mp",
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_807823-MLM90323366998_082025-O.webp"
+  },
+  {
+    "nome": "Óculos de Sol Masculino Viale Quadrado Preto UV",
+    "preco": 63.04,
+    "categoria": "Óculos",
+    "loja": "Mercado Livre",
+    "link": "https://meli.la/1wpVZ2E",
+    "foto": "https://http2.mlstatic.com/D_Q_NP_2X_812015-MLB53097674710_122022-E-oculos-de-sol-masculino-preto-quadrado-uv400-case-brinde.webp"
+  },
+  {
+    "nome": "Relógio Masculino Saint Germain Bronx Black 40mm",
+    "preco": 129.0,
+    "categoria": "Relógios",
+    "loja": "Mercado Livre",
+    "link": "https://meli.la/1spZrWT",
+    "foto": "https://http2.mlstatic.com/D_Q_NP_2X_891309-MLA99974332749_112025-AB.webp"
+  },
+  {
+    "nome": "Relógio Masculino Olevs 9931 Original com Caixa",
+    "preco": 119.99,
+    "categoria": "Relógios",
+    "loja": "Mercado Livre",
+    "link": "https://meli.la/1g8xy4n",
+    "foto": "https://http2.mlstatic.com/D_Q_NP_2X_609213-MLB101378159767_122025-B.jpeg"
+  },
+  {
+    "nome": "Mochila Notebook Impermeável Preta",
+    "preco": 65.6,
+    "categoria": "Mochilas",
+    "loja": "Mercado Livre",
+    "link": "https://meli.la/14fWrZE",
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_877850-MLB53379947085_012023-W.webp"
+  },
+  {
+    "nome": "Mochila Masculina Impermeável Reforçada Notebook",
+    "preco": 54.9,
+    "categoria": "Mochilas",
+    "loja": "Mercado Livre",
+    "link": "https://meli.la/1h2UTgo",
+    "foto": "https://http2.mlstatic.com/D_Q_NP_2X_851753-MLB119873300436_112026-E--mochila-masculina-impermeavel-grande-45l-reforcada-notebook.webp"
+  },
+  {
+    "nome": "Kit Corrente + Pulseira Grumet 5mm Banhada Ouro 18k",
+    "preco": 40.85,
+    "categoria": "Correntes",
+    "loja": "Mercado Livre",
+    "link": "https://meli.la/1XTLGbB",
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_716328-MLB50045266970_052022-O.jpg"
+  },
+  {
+    "nome": "Cordão Masculino Corrente Baiano 70cm Banhado Ouro 18k",
+    "preco": 36.9,
+    "categoria": "Correntes",
+    "loja": "Mercado Livre",
+    "link": "https://meli.la/1FMs6qg",
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_905679-MLB74558911669_022024-W.webp"
+  }
+];
+
+var CHAVE_LOCAL = "lira-estilo-produtos-v1";
+var CATEGORIAS = ["Todos","Kits prontos","Oversized","Básicas","Regatas","Cargo","Jeans","Bermuda","Shorts","Jogger","Moletom","Jaquetas","Tênis","Feminino","Croppeds","Saias","Vestidos","Bonés","Correntes","Óculos","Relógios","Mochilas","Meias"];
+var GRADIENTES = [
+  "linear-gradient(145deg,#2b2118,#57402a)",
+  "linear-gradient(145deg,#1a1f2e,#33406b)",
+  "linear-gradient(145deg,#241a2e,#4b2d63)",
+  "linear-gradient(145deg,#12261e,#1f4d3a)",
+  "linear-gradient(145deg,#2e1a1a,#632d2d)",
+  "linear-gradient(145deg,#26260f,#4d4d1a)"
+];
+
+var categoriaAtiva = "Todos";
+var lojaAtiva = "Todas as lojas"; // catalogo misturado, loja so no carrinho
+var termoBusca = "";
+
+function produtosDoPainel(){
+  try{
+    var bruto = localStorage.getItem(CHAVE_LOCAL);
+    var lista = bruto ? JSON.parse(bruto) : [];
+    return Array.isArray(lista) ? lista : [];
+  }catch(e){ return []; }
+}
+
+function todosProdutos(){
+  return produtosDoPainel().concat(PRODUTOS);
+}
+
+function formatarPreco(valor){
+  var n = Number(valor) || 0;
+  if(n <= 0) return "—";
+  return n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+}
+
+function classeLoja(loja){
+  var l = String(loja || "").toLowerCase();
+  if(l.indexOf("shopee") > -1) return "shopee";
+  if(l.indexOf("shein") > -1) return "shein";
+  return "mercadolivre";
+}
+
+function escapar(texto){
+  return String(texto == null ? "" : texto)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+
+
+function desenharFiltroLojas(){
+  var nav = document.getElementById("filtroLojas");
+  nav.innerHTML = "";
+  ["Todas as lojas","Shopee","Mercado Livre"].forEach(function(loja){
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = loja;
+    if(loja === lojaAtiva) b.className = loja === "Shopee" ? "ativo-shopee" : (loja === "Mercado Livre" ? "ativo-ml" : "ativo");
+    b.setAttribute("aria-pressed", String(loja === lojaAtiva));
+    b.addEventListener("click", function(){
+      lojaAtiva = loja;
+      desenharKits(); desenharGrade();
+    });
+    nav.appendChild(b);
+  });
+}
+
+function desenharFiltros(){
+  var nav = document.getElementById("filtros");
+  nav.innerHTML = "";
+  CATEGORIAS.forEach(function(cat){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = cat;
+    if(cat === categoriaAtiva) b.className = "ativo";
+    b.setAttribute("aria-pressed", String(cat === categoriaAtiva));
+    b.addEventListener("click", function(){
+      categoriaAtiva = cat;
+      desenharFiltros();
+      desenharGrade();
+    });
+    nav.appendChild(b);
+  });
+}
+
+function desenharGrade(){
+  var grade = document.getElementById("grade");
+  var termo = termoBusca.trim().toLowerCase();
+  var lista = todosProdutos().filter(function(p){
+    var naCategoria = categoriaAtiva === "Todos" || p.categoria === categoriaAtiva;
+    var naLoja = lojaAtiva === "Todas as lojas" || p.loja === lojaAtiva;
+    if(!naLoja) return false;
+    var noTermo = !termo || (String(p.nome||"") + " " + String(p.categoria||"") + " " + String(p.loja||"")).toLowerCase().indexOf(termo) > -1;
+    return naCategoria && noTermo;
+  });
+
+  listaAtual = lista;
+  var mostrandoKits = categoriaAtiva === "Kits prontos" && !termo;
+  document.getElementById("kits").style.display = mostrandoKits ? "" : "none";
+  document.getElementById("bannerKits").style.display = mostrandoKits ? "none" : "";
+  document.getElementById("contagem").innerHTML = mostrandoKits
+    ? "<b>" + KITS.length + "</b> kits prontos pra montar o look"
+    : "<b>" + lista.length + "</b> " + (lista.length === 1 ? "peça" : "peças") +
+      (categoriaAtiva !== "Todos" ? " em " + escapar(categoriaAtiva) : " na vitrine") +
+      (lojaAtiva !== "Todas as lojas" ? " · " + escapar(lojaAtiva) : "");
+  if(mostrandoKits){ grade.innerHTML = ""; return; }
+
+  if(!lista.length){
+    grade.innerHTML = '<div class="vazio"><div class="titulo">Nada por aqui ainda</div>' +
+      "Nenhuma peça bate com essa busca. Tenta outra palavra ou categoria.</div>";
+    return;
+  }
+
+  var catAnterior = null;
+  grade.innerHTML = lista.map(function(p, i){
+    var cabecalho = "";
+    if(categoriaAtiva === "Todos" && p.categoria !== catAnterior){
+      catAnterior = p.categoria;
+      var qtd = lista.filter(function(x){ return x.categoria === p.categoria; }).length;
+      cabecalho = '<div class="secao-cat"><h2>' + escapar(p.categoria) + '</h2><span>' + qtd + (qtd === 1 ? ' peça' : ' peças') + '</span></div>';
+    }
+    var foto = p.foto
+      ? '<img src="' + escapar(p.foto) + '" alt="' + escapar(p.nome) + '" loading="lazy" onerror="this.remove()">'
+      : '<div class="gradiente" style="background:' + GRADIENTES[i % GRADIENTES.length] + '"><span>LE</span></div>';
+    var botao = p.link
+      ? '<span class="oferta">Ver oferta' +
+        '<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>'
+      : '<button class="oferta desativada" type="button" disabled>Em breve</button>';
+    return cabecalho + '<article class="card" data-idx="' + i + '">' +
+      '<div class="foto">' + foto +
+        (p.exemplo ? '<span class="selo-exemplo">Exemplo</span>' : '') +
+        '<button class="add-carrinho' + (noCarrinho(p) ? ' no-carrinho' : '') + '" type="button" data-add="' + i + '" aria-label="Adicionar ao carrinho">' + (noCarrinho(p) ? '✓' : '+') + '</button>' +
+      '</div>' +
+      '<div class="corpo">' +
+        '<span class="categoria">' + escapar(p.categoria || "Destaques") + '</span>' +
+        '<h3>' + escapar(p.nome) + '</h3>' +
+        '<div class="preco">' + formatarPreco(p.preco) +
+          (Number(p.preco) > 0 ? ' <small>na loja</small>' : '') + '</div>' +
+        botao +
+      '</div></article>';
+  }).join("");
+}
+
+
+var listaAtual = [];
+function abrirModal(p){
+  var caixa = document.getElementById("modalCaixa");
+  caixa.innerHTML =
+    '<div class="m-foto">' +
+      (p.foto ? '<img src="' + escapar(p.foto) + '" alt="' + escapar(p.nome) + '">' : '') +
+      '<button class="fechar" type="button" id="modalFechar" aria-label="Fechar">✕</button>' +
+    '</div>' +
+    '<div class="m-corpo">' +
+      '<span class="m-cat">' + escapar(p.categoria || "") + '</span>' +
+      '<h2>' + escapar(p.nome) + '</h2>' +
+      '<div class="m-preco">' + formatarPreco(p.preco) + ' <small>na ' + escapar(p.loja || "loja") + '</small></div>' +
+      '<p class="m-nota">Você conclui a compra na loja oficial, com a sua conta de lá. A entrega é garantida e feita pela loja.</p>' +
+      (p.link
+        ? '<a class="comprar" href="' + escapar(p.link) + '" target="_blank" rel="noopener sponsored">Comprar na ' + escapar(p.loja || "loja") +
+          '<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>'
+        : '<span class="comprar" style="opacity:.5">Em breve</span>') +
+      (p.link ? '<button class="add-modal" type="button" id="modalAdd">' + (noCarrinho(p) ? '✓ No carrinho — ver carrinho' : '+ Adicionar ao carrinho') + '</button>' : '') +
+    '</div>';
+  document.getElementById("modalFundo").classList.add("aberto");
+  document.body.style.overflow = "hidden";
+  document.getElementById("modalFechar").addEventListener("click", fecharModal);
+  var btnAdd = document.getElementById("modalAdd");
+  if(btnAdd) btnAdd.addEventListener("click", function(){
+    if(!noCarrinho(p)) alternarCarrinho(p);
+    fecharModal(); abrirCarrinho();
+  });
+}
+function fecharModal(){
+  document.getElementById("modalFundo").classList.remove("aberto");
+  document.body.style.overflow = "";
+}
+document.getElementById("modalFundo").addEventListener("click", function(ev){
+  if(ev.target === this) fecharModal();
+});
+document.addEventListener("keydown", function(ev){
+  if(ev.key === "Escape") fecharModal();
+});
+document.getElementById("grade").addEventListener("click", function(ev){
+  var btn = ev.target.closest("[data-add]");
+  if(btn){
+    ev.stopPropagation();
+    var prod = listaAtual[Number(btn.getAttribute("data-add"))];
+    if(prod){ alternarCarrinho(prod); desenharGrade(); }
+    return;
+  }
+  var card = ev.target.closest(".card");
+  if(!card) return;
+  var p = listaAtual[Number(card.getAttribute("data-idx"))];
+  if(p) abrirModal(p);
+});
+
+document.getElementById("busca").addEventListener("input", function(ev){
+  termoBusca = ev.target.value;
+  desenharGrade();
+});
+
+
+/* ===== Carrinho DRIP ===== */
+var CHAVE_CARRINHO = "drip-carrinho-v1";
+var CHAVE_COMPRADOS = "drip-carrinho-comprados-v1";
+function lerCarrinho(){
+  try{ var l = JSON.parse(localStorage.getItem(CHAVE_CARRINHO) || "[]"); return Array.isArray(l) ? l : []; }
+  catch(e){ return []; }
+}
+function salvarCarrinho(l){ try{ localStorage.setItem(CHAVE_CARRINHO, JSON.stringify(l)); }catch(e){} atualizarBadge(); }
+function lerComprados(){
+  try{ var l = JSON.parse(localStorage.getItem(CHAVE_COMPRADOS) || "[]"); return Array.isArray(l) ? l : []; }
+  catch(e){ return []; }
+}
+function noCarrinho(p){ return lerCarrinho().indexOf(p.link) > -1; }
+function alternarCarrinho(p){
+  var l = lerCarrinho(); var i = l.indexOf(p.link);
+  if(i > -1) l.splice(i,1); else l.push(p.link);
+  salvarCarrinho(l);
+}
+function atualizarBadge(){
+  var q = lerCarrinho().length;
+  var el = document.getElementById("qtdCarrinho");
+  el.textContent = q; el.hidden = q === 0;
+}
+function desenharCarrinho(){
+  var links = lerCarrinho();
+  var comprados = lerComprados();
+  var itens = links.map(function(link){
+    return todosProdutos().filter(function(p){ return p.link === link; })[0];
+  }).filter(Boolean);
+  var caixa = document.getElementById("itensCarrinho");
+  var rodape = document.getElementById("rodapeCarrinho");
+  if(!itens.length){
+    caixa.innerHTML = '<div class="carrinho-vazio">Teu carrinho tá vazio.<br>Toca no <b>+</b> das peças que tu curtir e elas ficam guardadas aqui.</div>';
+    rodape.innerHTML = "";
+    return;
+  }
+  var lojasCarrinho = [];
+  itens.forEach(function(p){ var l = p.loja || "Loja"; if(lojasCarrinho.indexOf(l) === -1) lojasCarrinho.push(l); });
+  caixa.innerHTML = lojasCarrinho.map(function(loja){
+    var daLoja = itens.filter(function(p){ return (p.loja || "Loja") === loja; });
+    var subtotal = daLoja.reduce(function(s,p){ return s + (Number(p.preco)||0); }, 0);
+    return '<div class="grupo-loja"><div class="grupo-loja-topo"><span class="selo-loja ' + classeLoja(loja) + '">' + escapar(loja) + '</span>' +
+      '<span>' + daLoja.length + (daLoja.length === 1 ? ' peça' : ' peças') + ' · ' + formatarPreco(subtotal) + '</span></div>' +
+      daLoja.map(function(p){
+        var feito = comprados.indexOf(p.link) > -1;
+        return '<div class="item-carrinho">' +
+          (p.foto ? '<img src="' + escapar(p.foto) + '" alt="">' : '') +
+          '<div class="info"><span class="nome">' + escapar(p.nome) + '</span>' +
+          '<span class="preco">' + formatarPreco(p.preco) + '</span>' +
+          '<div class="acoes"><a class="comprar-item' + (feito ? ' feito' : '') + '" href="' + escapar(p.link) + '" target="_blank" rel="noopener sponsored" data-comprar="' + escapar(p.link) + '">' + (feito ? '✓ Aberto na ' + escapar(loja) : 'Comprar na ' + escapar(loja)) + '</a>' +
+          '<button class="remover" type="button" data-remover="' + escapar(p.link) + '" aria-label="Remover">✕</button></div></div></div>';
+      }).join("") + '</div>';
+  }).join("");
+  var total = itens.reduce(function(s,p){ return s + (Number(p.preco)||0); }, 0);
+  rodape.innerHTML = '<div class="total"><span>Total estimado</span><span>' + formatarPreco(total) + '</span></div>' +
+    '<p>Separei por loja pra facilitar: a compra é finalizada na loja de cada peça, com a tua conta de lá — é só tocar em “Comprar” em cada item. Preços e frete são os da loja.</p>';
+  caixa.querySelectorAll("[data-remover]").forEach(function(b){
+    b.addEventListener("click", function(){
+      salvarCarrinho(lerCarrinho().filter(function(l){ return l !== b.getAttribute("data-remover"); }));
+      desenharCarrinho(); desenharGrade();
+    });
+  });
+  caixa.querySelectorAll("[data-comprar]").forEach(function(a){
+    a.addEventListener("click", function(){
+      var l = lerComprados(); var link = a.getAttribute("data-comprar");
+      if(l.indexOf(link) === -1){ l.push(link); try{ localStorage.setItem(CHAVE_COMPRADOS, JSON.stringify(l)); }catch(e){} }
+      setTimeout(desenharCarrinho, 400);
+    });
+  });
+}
+function abrirCarrinho(){
+  desenharCarrinho();
+  document.getElementById("gavetaFundo").classList.add("aberto");
+  document.body.style.overflow = "hidden";
+}
+function fecharCarrinho(){
+  document.getElementById("gavetaFundo").classList.remove("aberto");
+  document.body.style.overflow = "";
+}
+document.getElementById("abrirCarrinho").addEventListener("click", abrirCarrinho);
+document.getElementById("fecharCarrinho").addEventListener("click", fecharCarrinho);
+document.getElementById("gavetaFundo").addEventListener("click", function(ev){ if(ev.target === this) fecharCarrinho(); });
+atualizarBadge();
+
+
+/* ===== Kits prontos ===== */
+var KITS = [
+  {nome:"Kit Street Essencial", cats:["Oversized","Cargo","Tênis","Bonés"]},
+  {nome:"Kit Verão", cats:["Regatas","Shorts","Óculos","Meias"]},
+  {nome:"Kit Frio", cats:["Moletom","Jogger","Jaquetas","Meias"]},
+  {nome:"Kit Feminino", cats:["Croppeds","Saias","Tênis","Óculos"]},
+  {nome:"Kit Acessórios", cats:["Bonés","Correntes","Óculos","Relógios"]},
+  {nome:"Kit Básico do Dia a Dia", cats:["Básicas","Jeans","Meias","Mochilas"]}
+];
+function pecasDoKit(kit){
+  return kit.cats.map(function(cat){
+    var opcoes = todosProdutos().filter(function(p){ return p.categoria === cat && p.link && (lojaAtiva === "Todas as lojas" || p.loja === lojaAtiva); })
+      .sort(function(a,b){ return a.preco - b.preco; });
+    return opcoes[0];
+  }).filter(Boolean);
+}
+function desenharKits(){
+  var grade = document.getElementById("kitsGrade");
+  grade.innerHTML = KITS.map(function(kit, ki){
+    var pecas = pecasDoKit(kit);
+    if(pecas.length < 2) return "";
+    var total = pecas.reduce(function(s,p){ return s + (Number(p.preco)||0); }, 0);
+    return '<article class="kit"><div class="kit-fotos">' +
+      pecas.map(function(p){ return '<img src="' + escapar(p.foto) + '" alt="" loading="lazy">'; }).join("") +
+      '</div><div class="kit-corpo"><h3>' + escapar(kit.nome) + '</h3>' +
+      '<p class="pecas">' + pecas.map(function(p){ return escapar(p.categoria); }).join(" + ") + '</p>' +
+      '<div class="total-kit">' + formatarPreco(total) + ' <small>o kit na Shopee</small></div>' +
+      '<button type="button" data-kit="' + ki + '">Adicionar kit ao carrinho</button></div></article>';
+  }).join("");
+  grade.querySelectorAll("[data-kit]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var pecas = pecasDoKit(KITS[Number(b.getAttribute("data-kit"))]);
+      var l = lerCarrinho();
+      pecas.forEach(function(p){ if(l.indexOf(p.link) === -1) l.push(p.link); });
+      salvarCarrinho(l); desenharGrade(); abrirCarrinho();
+    });
+  });
+}
+
+desenharKits();
+document.getElementById("bannerKits").addEventListener("click", function(){
+  categoriaAtiva = "Kits prontos";
+  desenharFiltros(); desenharGrade();
+  document.querySelector(".ferramentas").scrollIntoView({behavior:"smooth"});
+});
+
+desenharFiltros();
+desenharGrade();
+
+</script>
+<section style="max-width:1100px;margin:28px auto;padding:0 16px"><h2 style="text-align:center">Por que comprar pela DRIP?</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px"><div style="border:1px solid var(--linha);background:#fff;border-radius:16px;padding:18px"><b>Curadoria DRIP</b><p>A seleção é nossa: peças escolhidas uma a uma, kits montados pra ti, sem garimpar por horas.</p></div><div style="border:1px solid var(--linha);background:#fff;border-radius:16px;padding:18px"><b>Entrega Shopee e Mercado Livre</b><p>Tu finaliza na loja oficial: a entrega, a troca e a garantia são da Shopee ou do Mercado Livre, com a segurança deles.</p></div><div style="border:1px solid var(--linha);background:#fff;border-radius:16px;padding:18px"><b>Preço da loja</b><p>Sem taxa extra pra você: o preço é o da loja.</p></div></div></section></body>
+</html>
