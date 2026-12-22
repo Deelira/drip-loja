@@ -164,7 +164,7 @@ footer{border-top:1px solid var(--linha)}
 .gaveta-topo h2{font-family:Syne,sans-serif;font-weight:800;font-size:23px}
 .gaveta-topo button{width:36px;height:36px;border-radius:50%;border:1px solid var(--linha);background:transparent;color:var(--texto);font-size:16px;cursor:pointer}
 .gaveta-itens{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin;scrollbar-color:var(--acento) transparent}
-.item-carrinho{display:flex;gap:12px;border:1px solid var(--linha);border-radius:16px;padding:10px;background:var(--superficie2)}
+.grupo-loja .selo-loja{position:static}.grupo-loja{display:flex;flex-direction:column;gap:10px}.grupo-loja-topo{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;color:var(--muted);margin-top:6px}.item-carrinho{display:flex;gap:12px;border:1px solid var(--linha);border-radius:16px;padding:10px;background:var(--superficie2)}
 .item-carrinho img{width:64px;height:76px;object-fit:cover;border-radius:11px;flex:0 0 auto}
 .item-carrinho .info{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
 .item-carrinho .nome{font-size:13px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -258,7 +258,6 @@ footer{border-top:1px solid var(--linha)}
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="busca" type="search" placeholder="Buscar peça, tênis, acessório..." autocomplete="off">
     </div>
-    <nav class="filtros lojas-filtro" id="filtroLojas" aria-label="Lojas"></nav>
     <nav class="filtros" id="filtros" aria-label="Categorias"></nav>
     <p class="contagem" id="contagem"></p>
   </div>
@@ -1171,7 +1170,7 @@ var GRADIENTES = [
 ];
 
 var categoriaAtiva = "Todos";
-var lojaAtiva = "Todas as lojas";
+var lojaAtiva = "Todas as lojas"; // catalogo misturado, loja so no carrinho
 var termoBusca = "";
 
 function produtosDoPainel(){
@@ -1216,7 +1215,7 @@ function desenharFiltroLojas(){
     b.setAttribute("aria-pressed", String(loja === lojaAtiva));
     b.addEventListener("click", function(){
       lojaAtiva = loja;
-      desenharFiltroLojas(); desenharKits(); desenharGrade();
+      desenharKits(); desenharGrade();
     });
     nav.appendChild(b);
   });
@@ -1285,7 +1284,6 @@ function desenharGrade(){
       : '<button class="oferta desativada" type="button" disabled>Em breve</button>';
     return cabecalho + '<article class="card" data-idx="' + i + '">' +
       '<div class="foto">' + foto +
-        '<span class="selo-loja ' + classeLoja(p.loja) + '">' + escapar(p.loja || "Loja") + '</span>' +
         (p.exemplo ? '<span class="selo-exemplo">Exemplo</span>' : '') +
         '<button class="add-carrinho' + (noCarrinho(p) ? ' no-carrinho' : '') + '" type="button" data-add="' + i + '" aria-label="Adicionar ao carrinho">' + (noCarrinho(p) ? '✓' : '+') + '</button>' +
       '</div>' +
@@ -1306,7 +1304,6 @@ function abrirModal(p){
   caixa.innerHTML =
     '<div class="m-foto">' +
       (p.foto ? '<img src="' + escapar(p.foto) + '" alt="' + escapar(p.nome) + '">' : '') +
-      '<span class="selo-loja ' + classeLoja(p.loja) + '">' + escapar(p.loja || "Loja") + '</span>' +
       '<button class="fechar" type="button" id="modalFechar" aria-label="Fechar">✕</button>' +
     '</div>' +
     '<div class="m-corpo">' +
@@ -1395,18 +1392,26 @@ function desenharCarrinho(){
     rodape.innerHTML = "";
     return;
   }
-  caixa.innerHTML = itens.map(function(p){
-    var feito = comprados.indexOf(p.link) > -1;
-    return '<div class="item-carrinho">' +
-      (p.foto ? '<img src="' + escapar(p.foto) + '" alt="">' : '') +
-      '<div class="info"><span class="nome">' + escapar(p.nome) + '</span>' +
-      '<span class="preco">' + formatarPreco(p.preco) + '</span>' +
-      '<div class="acoes"><a class="comprar-item' + (feito ? ' feito' : '') + '" href="' + escapar(p.link) + '" target="_blank" rel="noopener sponsored" data-comprar="' + escapar(p.link) + '">' + (feito ? '✓ Aberto na Shopee' : 'Comprar na Shopee') + '</a>' +
-      '<button class="remover" type="button" data-remover="' + escapar(p.link) + '" aria-label="Remover">✕</button></div></div></div>';
+  var lojasCarrinho = [];
+  itens.forEach(function(p){ var l = p.loja || "Loja"; if(lojasCarrinho.indexOf(l) === -1) lojasCarrinho.push(l); });
+  caixa.innerHTML = lojasCarrinho.map(function(loja){
+    var daLoja = itens.filter(function(p){ return (p.loja || "Loja") === loja; });
+    var subtotal = daLoja.reduce(function(s,p){ return s + (Number(p.preco)||0); }, 0);
+    return '<div class="grupo-loja"><div class="grupo-loja-topo"><span class="selo-loja ' + classeLoja(loja) + '">' + escapar(loja) + '</span>' +
+      '<span>' + daLoja.length + (daLoja.length === 1 ? ' peça' : ' peças') + ' · ' + formatarPreco(subtotal) + '</span></div>' +
+      daLoja.map(function(p){
+        var feito = comprados.indexOf(p.link) > -1;
+        return '<div class="item-carrinho">' +
+          (p.foto ? '<img src="' + escapar(p.foto) + '" alt="">' : '') +
+          '<div class="info"><span class="nome">' + escapar(p.nome) + '</span>' +
+          '<span class="preco">' + formatarPreco(p.preco) + '</span>' +
+          '<div class="acoes"><a class="comprar-item' + (feito ? ' feito' : '') + '" href="' + escapar(p.link) + '" target="_blank" rel="noopener sponsored" data-comprar="' + escapar(p.link) + '">' + (feito ? '✓ Aberto na ' + escapar(loja) : 'Comprar na ' + escapar(loja)) + '</a>' +
+          '<button class="remover" type="button" data-remover="' + escapar(p.link) + '" aria-label="Remover">✕</button></div></div></div>';
+      }).join("") + '</div>';
   }).join("");
   var total = itens.reduce(function(s,p){ return s + (Number(p.preco)||0); }, 0);
   rodape.innerHTML = '<div class="total"><span>Total estimado</span><span>' + formatarPreco(total) + '</span></div>' +
-    '<p>A compra é finalizada na Shopee, peça por peça, com a tua conta de lá — é só tocar em “Comprar na Shopee” em cada item. Preços e frete são os da loja.</p>';
+    '<p>Separei por loja pra facilitar: a compra é finalizada na loja de cada peça, com a tua conta de lá — é só tocar em “Comprar” em cada item. Preços e frete são os da loja.</p>';
   caixa.querySelectorAll("[data-remover]").forEach(function(b){
     b.addEventListener("click", function(){
       salvarCarrinho(lerCarrinho().filter(function(l){ return l !== b.getAttribute("data-remover"); }));
@@ -1481,7 +1486,7 @@ document.getElementById("bannerKits").addEventListener("click", function(){
   desenharFiltros(); desenharGrade();
   document.querySelector(".ferramentas").scrollIntoView({behavior:"smooth"});
 });
-desenharFiltroLojas();
+
 desenharFiltros();
 desenharGrade();
 
