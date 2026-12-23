@@ -169,12 +169,13 @@ td.num,th.num{text-align:right}
 
       <div class="painel">
         <h2>Movimento da vitrine</h2>
-        <p class="nota">Números reais do contador da loja, desde que ele foi ligado. “Cliques pra comprar” é quem tocou pra finalizar na loja oficial — <b>não é venda confirmada</b>; venda e comissão de verdade só nos painéis de afiliado da Shopee e do Mercado Livre.</p>
+        <p class="nota">Números reais do contador da loja, desde que ele foi ligado. “Cliques pra comprar” é quem tocou pra finalizar na loja oficial — <b>não é venda</b>. Venda só conta quando a comissão for aceita e tu marcares <b>“+1 vendido”</b> no produto, na aba Produtos. Aí entra venda, comissão e o selo de compras no card da vitrine.</p>
         <div class="kpis" style="margin-top:0">
           <div class="kpi"><div class="rotulo">Visitas</div><div class="valor" id="metVisitas">—</div></div>
           <div class="kpi"><div class="rotulo">Carrinhos criados</div><div class="valor" id="metCarrinhos">—</div></div>
           <div class="kpi"><div class="rotulo">Produtos adicionados</div><div class="valor" id="metAdicionados">—</div></div>
           <div class="kpi"><div class="rotulo">Cliques pra comprar</div><div class="valor" id="metPedidos">—</div></div>
+          <div class="kpi destaque"><div class="rotulo">Vendas confirmadas</div><div class="valor" id="metVendas">—</div><div class="detalhe">só as que tu marcaste</div></div>
         </div>
         <p class="feedback" id="metFeedback" aria-live="polite"></p>
       </div>
@@ -276,6 +277,18 @@ td.num,th.num{text-align:right}
       <p class="subtitulo">Tudo aqui é <b>estimativa</b> calculada sobre o catálogo — o painel não tem acesso às tuas vendas reais. Comissão de verdade, só nos painéis de afiliado da Shopee e do Mercado Livre. Ajusta as taxas conforme o que aparece lá.</p>
 
       <div class="painel">
+        <h2>Vendas confirmadas por você</h2>
+        <p class="nota">Só entra aqui o que tu marcares em Produtos → “+1 vendido”, depois de conferir a comissão aceita na Shopee/Mercado Livre. Comissão abaixo usa a taxa configurada nesta página.</p>
+        <div class="resultado-simulador">
+          <div><div class="rotulo">Vendas confirmadas</div><div class="valor" id="vendasQtd">0</div></div>
+          <div><div class="rotulo">Comissão das vendas marcadas</div><div class="valor" id="vendasComissao">R$ 0,00</div></div>
+          <div><div class="rotulo">Última venda</div><div class="valor" id="vendasUltima" style="font-size:14px">—</div></div>
+        </div>
+        <div class="acoes"><button class="btn" type="button" id="desfazerVenda">Desfazer última marcação (só neste aparelho)</button></div>
+        <p class="feedback" id="feedbackVendas" aria-live="polite"></p>
+      </div>
+
+      <div class="painel">
         <h2>Taxas de comissão (estimativa)</h2>
         <p class="nota">Percentual sobre o preço da peça. Os valores abaixo são ponto de partida — confere no teu painel de afiliado e ajusta aqui; fica salvo neste aparelho.</p>
         <div class="grade-form">
@@ -337,6 +350,7 @@ td.num,th.num{text-align:right}
 var CHAVE_LOCAL = "lira-estilo-produtos-v1";          /* produtos do painel (a vitrine lê esta chave) */
 var CHAVE_OCULTOS = "drip-produtos-ocultos-v1";       /* produtos da vitrine editados/excluídos aqui */
 var CHAVE_TAXAS = "drip-taxas-comissao-v1";
+var CHAVE_VENDAS = "drip-vendas-confirmadas-v1";
 var WHATSAPP_CHEFE = "5583993323222";
 var CATEGORIAS = ["Oversized","Estampadas","Básicas","Regatas","Cargo","Jeans","Wide Leg","Bermuda","Shorts","Jogger","Moletom","Jaquetas","Conjuntos","Tênis","Sandálias","Croppeds","Saias","Blusas","Bonés","Correntes","Pulseiras","Brincos","Óculos","Relógios","Mochilas","Bolsas","Meias","Cuecas","Perfumes","Garrafas","Tech"];
 
@@ -444,10 +458,16 @@ function desenharLista(){
       '<span>' + escapar(p.categoria) + ' · ' + escapar(p.loja) + ' · ' + rotuloGenero(p.genero) + '</span></div>' +
       '<span class="preco">' + formatarPreco(p.preco) + '</span>' +
       '<div class="botoes">' +
+        '<button type="button" data-vendido="' + escapar(idProduto(p)) + '" data-origem="' + x.origem + '">+1 vendido</button>' +
         '<button type="button" data-editar="' + escapar(idProduto(p)) + '" data-origem="' + x.origem + '">Editar</button>' +
         '<button type="button" class="excluir" data-excluir="' + escapar(idProduto(p)) + '" data-origem="' + x.origem + '">Excluir</button>' +
       '</div></div>';
   }).join("");
+  caixa.querySelectorAll("[data-vendido]").forEach(function(botao){
+    botao.addEventListener("click", function(){
+      marcarVendido(botao.getAttribute("data-vendido"), botao.getAttribute("data-origem"));
+    });
+  });
   caixa.querySelectorAll("[data-editar]").forEach(function(botao){
     botao.addEventListener("click", function(){
       editar(botao.getAttribute("data-editar"), botao.getAttribute("data-origem"));
@@ -631,6 +651,50 @@ document.getElementById("limpar").addEventListener("click", function(){
   aviso("feedbackProdutos", "Rascunhos do painel apagados.");
 });
 
+/* ---------- Vendas confirmadas pelo dono ---------- */
+function vendasConfirmadas(){ var l = lerJSON(CHAVE_VENDAS, []); return Array.isArray(l) ? l : []; }
+function registrarMetrica(tipo, sistema){
+  var U = "https://xlwtwfnfkpsuktjhlraf.supabase.co";
+  var K = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhsd3R3Zm5ma3BzdWt0amhscmFmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyMDQzNzYsImV4cCI6MjExMjc4MDM3Nn0.DLoYZyDZ_XPxQNxi18AHWFb4iXtd4M3XQC3ZCZlpp-Q";
+  return fetch(U + "/rest/v1/rpc/registrar_metrica_sistema", {
+    method:"POST",
+    headers:{apikey:K, Authorization:"Bearer " + K, "Content-Type":"application/json"},
+    body: JSON.stringify({p_sistema:sistema, p_tipo:tipo})
+  });
+}
+function marcarVendido(id, origem){
+  var fonte = origem === "painel" ? produtosPainel() : vitrineCache;
+  var p = fonte.filter(function(x){ return idProduto(x) === id; })[0];
+  if(!p) return;
+  var comissao = comissaoEstimada(p);
+  if(!confirm('Marcar +1 vendido de "' + p.nome + '"?\n\nSó confirma se a comissão já foi aceita na ' + p.loja + '. Comissão estimada: ' + formatarPreco(comissao) + '.')) return;
+  var lista = vendasConfirmadas();
+  lista.push({link:p.link, nome:p.nome, loja:p.loja, preco:Number(p.preco)||0, comissao:comissao, data:new Date().toISOString()});
+  localStorage.setItem(CHAVE_VENDAS, JSON.stringify(lista));
+  Promise.all([
+    registrarMetrica("venda_confirmada", "drip"),
+    registrarMetrica("venda_confirmada", "drip-venda:" + p.link)
+  ]).then(function(){ carregarMetricas(); }).catch(function(){});
+  desenharVendas();
+  aviso("feedbackProdutos", "+1 vendido marcado: " + p.nome + " · comissão estimada " + formatarPreco(comissao) + ". O selo de compras entra no card da vitrine.");
+}
+function desenharVendas(){
+  var lista = vendasConfirmadas();
+  var total = lista.reduce(function(s,v){ return s + (Number(v.comissao)||0); }, 0);
+  var q = document.getElementById("vendasQtd"); if(q) q.textContent = lista.length;
+  var c = document.getElementById("vendasComissao"); if(c) c.textContent = formatarPreco(total);
+  var u = document.getElementById("vendasUltima");
+  if(u) u.textContent = lista.length ? lista[lista.length-1].nome : "—";
+}
+document.getElementById("desfazerVenda").addEventListener("click", function(){
+  var lista = vendasConfirmadas();
+  if(!lista.length){ aviso("feedbackVendas", "Nenhuma venda marcada neste aparelho.", true); return; }
+  var ultima = lista.pop();
+  localStorage.setItem(CHAVE_VENDAS, JSON.stringify(lista));
+  desenharVendas();
+  aviso("feedbackVendas", 'Marcação de "' + ultima.nome + '" desfeita neste aparelho. O contador público não volta sozinho — me avisa pra ajustar no banco.');
+});
+
 /* ---------- Estatísticas e comissões (estimativa) ---------- */
 function taxas(){
   var salvas = lerJSON(CHAVE_TAXAS, {});
@@ -696,6 +760,7 @@ function desenharComissoes(){
     .join("");
 
   simular();
+  desenharVendas();
 }
 function simular(){
   var todos = todosVisiveis().map(function(x){ return x.produto; });
@@ -738,7 +803,8 @@ function carregarMetricas(){
     document.getElementById("metVisitas").textContent = mapa.visita || 0;
     document.getElementById("metCarrinhos").textContent = mapa.carrinho_criado || 0;
     document.getElementById("metAdicionados").textContent = mapa.produto_adicionado || 0;
-    document.getElementById("metPedidos").textContent = mapa.pedido_finalizado || 0;
+    document.getElementById("metPedidos").textContent = (mapa.clique_comprar || 0) + (mapa.pedido_finalizado || 0);
+    document.getElementById("metVendas").textContent = mapa.venda_confirmada || 0;
   }).catch(function(){
     aviso("metFeedback", "Não consegui ler o contador agora — os números da vitrine aparecem quando a leitura voltar.", true);
   });

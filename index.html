@@ -107,6 +107,7 @@ button{font-family:inherit;cursor:pointer}
 .selo-loja.mercadolivre{background:var(--ml);color:#2d3277}
 .selo-exemplo{position:absolute;top:12px;right:12px;z-index:2;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:rgba(10,10,11,.72);color:#fff;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px)}
 .add-carrinho{position:absolute;right:10px;bottom:10px;z-index:3;width:38px;height:38px;border-radius:50%;border:1px solid var(--linha);background:rgba(250,248,244,.94);color:var(--texto);font-size:20px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(22,19,15,.18);transition:.25s}
+.compras-loja{display:inline-block;margin-top:4px;font-size:11px;font-weight:700;color:var(--destaque,#c7501f)}
 .add-carrinho:hover{background:var(--acento);color:var(--acento-texto)}
 .add-carrinho.no-carrinho{background:var(--destaque);border-color:var(--destaque);color:#fff;font-size:16px}
 .card .corpo{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
@@ -1839,6 +1840,7 @@ function desenharGrade(){
         '<h3>' + escapar(p.nome) + '</h3>' +
         '<div class="preco">' + formatarPreco(p.preco) +
           (Number(p.preco) > 0 ? ' <small>na loja</small>' : '') + '</div>' +
+        ((window.__vendasDrip && window.__vendasDrip[p.link]) ? '<span class="compras-loja">' + window.__vendasDrip[p.link] + (window.__vendasDrip[p.link] === 1 ? ' compra' : ' compras') + ' pela nossa loja</span>' : '') +
         botao +
       '</div></article>';
   }).join("");
@@ -2102,6 +2104,18 @@ document.getElementById("pedidoFundo").addEventListener("click", function(ev){ i
 desenharGeneros();
 desenharFiltros();
 desenharGrade();
+/* Compras reais marcadas pelo dono no painel (só número real, nada inventado) */
+(function(){
+  var U="https://xlwtwfnfkpsuktjhlraf.supabase.co";
+  var K="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhsd3R3Zm5ma3BzdWt0amhscmFmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyMDQzNzYsImV4cCI6MjExMjc4MDM3Nn0.DLoYZyDZ_XPxQNxi18AHWFb4iXtd4M3XQC3ZCZlpp-Q";
+  fetch(U+"/rest/v1/metricas_sistemas?sistema=like.drip-venda%3A*&tipo=eq.venda_confirmada&select=sistema,contagem",{headers:{apikey:K,Authorization:"Bearer "+K}})
+    .then(function(r){ return r.ok ? r.json() : []; })
+    .then(function(linhas){
+      var mapa={};
+      (linhas||[]).forEach(function(l){ mapa[String(l.sistema).slice(11)]=l.contagem; });
+      if(Object.keys(mapa).length){ window.__vendasDrip=mapa; desenharGrade(); }
+    }).catch(function(){});
+})();
 
 </script>
 <section style="max-width:1100px;margin:28px auto;padding:0 16px"><h2 style="text-align:center">Por que comprar pela DRIP?</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px"><div style="border:1px solid var(--linha);background:#fff;border-radius:16px;padding:18px"><b>Curadoria DRIP</b><p>A seleção é nossa: peças escolhidas uma a uma, sem garimpar por horas.</p></div><div style="border:1px solid var(--linha);background:#fff;border-radius:16px;padding:18px"><b>Entrega Shopee e Mercado Livre</b><p>Tu finaliza na loja oficial: a entrega, a troca e a garantia são da Shopee ou do Mercado Livre, com a segurança deles.</p></div><div style="border:1px solid var(--linha);background:#fff;border-radius:16px;padding:18px"><b>Preço da loja</b><p>Sem taxa extra pra você: o preço é o da loja.</p></div></div></section><script data-metrica-sistema="drip">
@@ -2111,9 +2125,9 @@ var adm=/admin/.test(location.pathname);
 if(!adm){var k="metrica-visita-"+S;try{if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");metricaSistema("visita")}}catch(e){metricaSistema("visita")}}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button,a");if(!b)return;var t=(b.textContent||"").trim().toLowerCase();
 if(/adicionar ao carrinho/.test(t)){metricaSistema("produto_adicionado");var dk="metrica-carrinho-"+S;try{if(!sessionStorage.getItem(dk)){sessionStorage.setItem(dk,"1");metricaSistema("carrinho_criado")}}catch(x){}}
-if(/^comprar na /.test(t))metricaSistema("pedido_finalizado");
+if(/^comprar na /.test(t))metricaSistema("clique_comprar");
 if(/adicionar|presentear|quero esse/.test(t)&&!/carrinho/.test(t)){metricaSistema("produto_adicionado");var ck="metrica-carrinho-"+S;try{if(!sessionStorage.getItem(ck)){sessionStorage.setItem(ck,"1");metricaSistema("carrinho_criado")}}catch(x){}}
-if(/finalizar|enviar pedido|confirmar.*pix|já paguei|ja paguei/.test(t))metricaSistema("pedido_finalizado");
+if(/finalizar|enviar pedido|confirmar.*pix|já paguei|ja paguei/.test(t))metricaSistema("clique_comprar");
 },true);
 })();
 </script>
