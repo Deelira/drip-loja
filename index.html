@@ -266,8 +266,10 @@ footer{border-top:1px solid var(--linha)}
 /* ===== Ajuste geral 2026-12-23: margem de segurança ===== */
 :root{--margem:clamp(16px,4vw,36px);--largura:1280px}
 .topo-in,.hero-in,.ferramentas,.grade,.rodape-in{max-width:var(--largura);padding-left:var(--margem);padding-right:var(--margem)}
-.hero-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero-mosaico{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(36px,4.5vw,64px);align-items:center}
+.hero-texto{min-width:0;padding-right:clamp(8px,1.5vw,20px)}
+.hero h1{font-size:clamp(44px,7vw,96px)}
+.hero-mosaico{display:grid;grid-template-columns:1fr 1fr;gap:14px;min-width:0}
 .hero-mosaico figure{position:relative;background:linear-gradient(145deg,#2b2118,#8a4a24);border:1px solid var(--linha);border-radius:20px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 14px 34px rgba(22,19,15,.10)}
 .hero-mosaico figure:nth-child(2){transform:translateY(22px)}
 .hero-mosaico figure:nth-child(3){transform:translateY(-6px)}
