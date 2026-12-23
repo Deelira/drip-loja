@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="app-version" content="20261222-1">
+<meta name="app-version" content="20261223-1">
 <title>DRIP — Moda e estilo</title>
 <meta name="description" content="Moda e estilo selecionados por Alisson Lira. Ofertas da Shopee, Shein e Mercado Livre.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -262,15 +262,46 @@ footer{border-top:1px solid var(--linha)}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+
+/* ===== Ajuste geral 2026-12-23: margem de segurança ===== */
+:root{--margem:clamp(16px,4vw,36px);--largura:1280px}
+.topo-in,.hero-in,.ferramentas,.grade,.rodape-in{max-width:var(--largura);padding-left:var(--margem);padding-right:var(--margem)}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero-mosaico{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hero-mosaico figure{position:relative;background:linear-gradient(145deg,#2b2118,#8a4a24);border:1px solid var(--linha);border-radius:20px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 14px 34px rgba(22,19,15,.10)}
+.hero-mosaico figure:nth-child(2){transform:translateY(22px)}
+.hero-mosaico figure:nth-child(3){transform:translateY(-6px)}
+.hero-mosaico img{width:100%;height:100%;object-fit:contain;padding:8px;display:block;background:#fff}
+.hero-mosaico figcaption{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(250,248,244,.94);border:1px solid var(--linha);border-radius:12px;padding:8px 11px;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-mosaico figcaption b{color:var(--destaque)}
+.card .foto{background:#fff}
+.card .foto img{object-fit:contain;object-position:center;padding:7px;background:#fff}
+.card:hover .foto img{transform:scale(1.02)}
+.modal .m-foto img{object-fit:contain;padding:10px;background:#fff}
+.grade{grid-auto-flow:dense}
+.card-preenche{border:1px dashed rgba(199,80,31,.45);border-radius:var(--raio);background:linear-gradient(145deg,#fff7f0,#f1ede6);padding:18px;display:flex;flex-direction:column;justify-content:center;gap:10px;min-width:0}
+.card-preenche strong{font-family:Syne,sans-serif;font-size:18px;line-height:1.2;text-transform:uppercase}
+.card-preenche p{font-size:13px;line-height:1.55;color:var(--muted)}
+.card-preenche .miniaturas{display:flex;gap:8px}
+.card-preenche .miniaturas img{width:52px;height:62px;object-fit:contain;padding:3px;background:#fff;border:1px solid var(--linha);border-radius:10px}
+@media(max-width:860px){.hero-in{grid-template-columns:1fr}.hero-mosaico{max-width:560px}.hero-mosaico figure:nth-child(2){transform:none}}
+@media(max-width:560px){
+  .topo-in,.hero-in,.ferramentas,.grade,.rodape-in{padding-left:14px;padding-right:14px}
+  .hero-mosaico{gap:9px}.hero-mosaico figure{border-radius:14px}
+  .hero-mosaico figcaption{font-size:10px;padding:6px 8px;left:7px;right:7px;bottom:7px}
+  .card .foto img{padding:4px}
+  .card-preenche{padding:12px;border-radius:14px}.card-preenche strong{font-size:13px}.card-preenche p{font-size:11px}
+  .card-preenche .miniaturas img{width:38px;height:46px}
+}
 </style>
 </head>
 <body>
 
-<script src="https://alissonlira.com.br/loading.js?v=20261222-1" data-tema="claro" data-marca="DRIP." data-subtitulo="Desenvolvido por Alisson Lira" data-frase="Separando o drip"></script>
+<script src="https://alissonlira.com.br/loading.js?v=20261223-1" data-tema="claro" data-marca="DRIP." data-subtitulo="Desenvolvido por Alisson Lira" data-frase="Separando o drip"></script>
 
 <header class="topo">
   <div class="topo-in">
-    <a class="logo" href="./?v=20261222-1">DRIP<em>.</em></a>
+    <a class="logo" href="./?v=20261223-1">DRIP<em>.</em></a>
     <div class="topo-acoes">
       <a class="perfil" href="https://instagram.com/usedrip.loja" target="_blank" rel="noopener">@usedrip.loja</a>
       <button class="btn-pedido" id="abrirPedido" type="button" aria-label="Acompanhar meu pedido">
@@ -287,6 +318,7 @@ footer{border-top:1px solid var(--linha)}
 
 <section class="hero">
   <div class="hero-in">
+   <div class="hero-texto">
     <span class="selo">Novidades toda semana</span>
     <h1>Estilo<br><span class="vazado">que se</span><br><span class="destaque">veste.</span></h1>
     <p class="sub">Curadoria de moda e estilo selecionada por <strong>Alisson Lira</strong> — peças que eu usaria, com preço que cabe no bolso.</p>
@@ -295,6 +327,8 @@ footer{border-top:1px solid var(--linha)}
       <span><b>Shein</b></span>
       <span><b>Mercado Livre</b></span>
     </div>
+   </div>
+   <div class="hero-mosaico" id="heroMosaico" aria-label="Produtos em destaque"></div>
   </div>
 </section>
 
@@ -1778,6 +1812,33 @@ function desenharFiltros(){
   });
 }
 
+function colunasGrade(){
+  var largura = Math.min(1280, window.innerWidth || 1280);
+  if((window.innerWidth || 1280) <= 560) return 3;
+  return Math.max(2, Math.floor((largura - 72 + 18) / 218));
+}
+function preencherHero(){
+  var caixa = document.getElementById("heroMosaico");
+  if(!caixa) return;
+  var vistos = {}, escolhidos = [];
+  todosProdutos().forEach(function(p){
+    if(escolhidos.length >= 4 || !p.foto || vistos[p.categoria]) return;
+    vistos[p.categoria] = 1; escolhidos.push(p);
+  });
+  caixa.innerHTML = escolhidos.map(function(p){
+    return '<figure><img src="' + escapar(p.foto) + '" alt="' + escapar(p.nome) + '" loading="eager" onerror="this.remove()">' +
+      '<figcaption>' + escapar(p.categoria) + ' · <b>' + formatarPreco(p.preco) + '</b></figcaption></figure>';
+  }).join("");
+}
+var colunasAnteriores = colunasGrade(), timerGrade = null;
+window.addEventListener("resize", function(){
+  clearTimeout(timerGrade);
+  timerGrade = setTimeout(function(){
+    var atuais = colunasGrade();
+    if(atuais !== colunasAnteriores){ colunasAnteriores = atuais; desenharGrade(); }
+  }, 180);
+});
+
 function desenharGrade(){
   var grade = document.getElementById("grade");
   var termo = termoBusca.trim().toLowerCase();
@@ -1830,6 +1891,20 @@ function desenharGrade(){
       ? '<span class="oferta">Ver oferta' +
         '<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span>'
       : '<button class="oferta desativada" type="button" disabled>Em breve</button>';
+    var preenchimento = "";
+    var proximo = lista[i + 1];
+    if(categoriaAtiva === "Todos" && (!proximo || proximo.categoria !== p.categoria)){
+      var colunas = colunasGrade();
+      var resto = (contagens[p.categoria] || 0) % colunas;
+      if(resto && (contagens[p.categoria] || 0) > colunas){
+        var mini = lista.filter(function(x){ return x.categoria === p.categoria && x.foto; }).slice(0,3)
+          .map(function(x){ return '<img src="' + escapar(x.foto) + '" alt="" loading="lazy" onerror="this.remove()">'; }).join("");
+        preenchimento = '<aside class="card-preenche" style="grid-column:span ' + (colunas - resto) + '">' +
+          '<strong>Mais ' + escapar(p.categoria) + ' toda semana</strong>' +
+          '<p>Curadoria DRIP atualizada com novidades dessa categoria.</p>' +
+          (mini ? '<div class="miniaturas">' + mini + '</div>' : '') + '</aside>';
+      }
+    }
     return cabecalho + '<article class="card" data-idx="' + i + '">' +
       '<div class="foto">' + foto +
         (p.exemplo ? '<span class="selo-exemplo">Exemplo</span>' : '') +
@@ -1842,7 +1917,7 @@ function desenharGrade(){
           (Number(p.preco) > 0 ? ' <small>na loja</small>' : '') + '</div>' +
         ((window.__vendasDrip && window.__vendasDrip[p.link]) ? '<span class="compras-loja">' + window.__vendasDrip[p.link] + (window.__vendasDrip[p.link] === 1 ? ' compra' : ' compras') + ' pela nossa loja</span>' : '') +
         botao +
-      '</div></article>';
+      '</div></article>' + preenchimento;
   }).join("");
 }
 
@@ -2103,6 +2178,7 @@ document.getElementById("pedidoFundo").addEventListener("click", function(ev){ i
 
 desenharGeneros();
 desenharFiltros();
+preencherHero();
 desenharGrade();
 /* Compras reais marcadas pelo dono no painel (só número real, nada inventado) */
 (function(){
@@ -2118,7 +2194,7 @@ desenharGrade();
 })();
 
 </script>
-<section style="max-width:1100px;margin:28px auto;padding:0 16px"><h2 style="text-align:center">Por que comprar pela DRIP?</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px"><div style="border:1px solid var(--linha);background:#fff;border-radius:16px;padding:18px"><b>Curadoria DRIP</b><p>A seleção é nossa: peças escolhidas uma a uma, sem garimpar por horas.</p></div><div style="border:1px solid var(--linha);background:#fff;border-radius:16px;padding:18px"><b>Entrega Shopee e Mercado Livre</b><p>Tu finaliza na loja oficial: a entrega, a troca e a garantia são da Shopee ou do Mercado Livre, com a segurança deles.</p></div><div style="border:1px solid var(--linha);background:#fff;border-radius:16px;padding:18px"><b>Preço da loja</b><p>Sem taxa extra pra você: o preço é o da loja.</p></div></div></section><script data-metrica-sistema="drip">
+<section style="max-width:1280px;margin:28px auto;padding:0 clamp(16px,4vw,36px)"><h2 style="text-align:center">Por que comprar pela DRIP?</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px"><div style="border:1px solid var(--linha);background:#fff;border-radius:16px;padding:18px"><b>Curadoria DRIP</b><p>A seleção é nossa: peças escolhidas uma a uma, sem garimpar por horas.</p></div><div style="border:1px solid var(--linha);background:#fff;border-radius:16px;padding:18px"><b>Entrega Shopee e Mercado Livre</b><p>Tu finaliza na loja oficial: a entrega, a troca e a garantia são da Shopee ou do Mercado Livre, com a segurança deles.</p></div><div style="border:1px solid var(--linha);background:#fff;border-radius:16px;padding:18px"><b>Preço da loja</b><p>Sem taxa extra pra você: o preço é o da loja.</p></div></div></section><script data-metrica-sistema="drip">
 (function(){var S="drip",U="https://xlwtwfnfkpsuktjhlraf.supabase.co",K="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhsd3R3Zm5ma3BzdWt0amhscmFmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyMDQzNzYsImV4cCI6MjExMjc4MDM3Nn0.DLoYZyDZ_XPxQNxi18AHWFb4iXtd4M3XQC3ZCZlpp-Q";
 window.metricaSistema=function(t){try{fetch(U+"/rest/v1/rpc/registrar_metrica_sistema",{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({p_sistema:S,p_tipo:t}),keepalive:true}).catch(function(){})}catch(e){}};
 var adm=/admin/.test(location.pathname);
