@@ -64,6 +64,11 @@ button{font-family:inherit;cursor:pointer}
 .btn-carrinho .qtd{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--destaque);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid var(--fundo)}
 .btn-carrinho .qtd[hidden]{display:none}
 
+/* ===== Seletor Masculino / Feminino ===== */
+.generos{display:flex;background:var(--superficie2);border:1px solid var(--linha);border-radius:999px;padding:5px;max-width:560px;margin-bottom:18px}
+.generos button{flex:1;border:none;background:transparent;border-radius:999px;padding:13px 10px;font-weight:800;font-size:15px;color:var(--muted);transition:.25s}
+.generos button.ativo{background:var(--acento);color:var(--acento-texto);box-shadow:0 4px 14px rgba(22,19,15,.18)}
+
 /* ===== Busca e filtros ===== */
 .ferramentas{max-width:1240px;margin:0 auto;padding:34px 20px 6px}
 .busca{position:relative;max-width:560px}
@@ -275,6 +280,10 @@ footer{border-top:1px solid var(--linha)}
 
 <main>
   <div class="ferramentas">
+    <nav class="generos" id="generos" aria-label="Loja masculino ou feminino">
+      <button type="button" data-genero="masculino" class="ativo" aria-pressed="true">Masculino</button>
+      <button type="button" data-genero="feminino" aria-pressed="false">Feminino</button>
+    </nav>
     <div class="busca">
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="busca" type="search" placeholder="Buscar peça, tênis, acessório..." autocomplete="off">
@@ -330,7 +339,8 @@ var PRODUTOS = [
     "categoria": "Oversized",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/1W1jDIRGJJ",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-mdbqq7uhmpma21@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-mdbqq7uhmpma21@resize_w800_nl.webp",
+    "genero": "masculino"
   },
   {
     "nome": "BEAST FASHION Camiseta oversized streetwear, modelagem larga para um e",
@@ -338,7 +348,8 @@ var PRODUTOS = [
     "categoria": "Oversized",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/3g6DnI5p3b",
-    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-8259i-mg19o5wyqgi182@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-8259i-mg19o5wyqgi182@resize_w800_nl.webp",
+    "genero": "unissex"
   },
   {
     "nome": "Camiseta Oversized Streetwear Masculina 100% Algodão Padrão Americano",
@@ -346,7 +357,8 @@ var PRODUTOS = [
     "categoria": "Oversized",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/1BOsoijJwi",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-81zuk-ml3t433frcoz43@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-81zuk-ml3t433frcoz43@resize_w800_nl.webp",
+    "genero": "masculino"
   },
   {
     "nome": "Camiseta Oversized Streetwear Samurai 100% Algodão Unissex Feminino Ma",
@@ -354,15 +366,8 @@ var PRODUTOS = [
     "categoria": "Oversized",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/6q3FZ7gAC3",
-    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-81zvg-mn4d57q526143c@resize_w800_nl.webp"
-  },
-  {
-    "nome": "Kit 3 Camisetas para Senhor Masculina 100% Algodão Premium Básica Lisa Manga Curta Confortável",
-    "preco": 49.93,
-    "categoria": "Básicas",
-    "loja": "Shopee",
-    "link": "https://s.shopee.com.br/LplpwCOGB",
-    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-82582-mtx3e1x4xg5i07@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-81zvg-mn4d57q526143c@resize_w800_nl.webp",
+    "genero": "unissex"
   },
   {
     "nome": "Kit 3 Camisetas Básicas Masculina 100% Algodão Reforço Ombro a Ombro Moderna Casual Lisa",
@@ -370,15 +375,8 @@ var PRODUTOS = [
     "categoria": "Básicas",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/2LaqDdZ6Oi",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820ly-mlnobp2w385gf2@resize_w800_nl.webp"
-  },
-  {
-    "nome": "Kit 3 Camisetas 100% Algodão Masculina Básicas Lisa Premium Fio 30.1 Gola Redonda",
-    "preco": 74.9,
-    "categoria": "Básicas",
-    "loja": "Shopee",
-    "link": "https://s.shopee.com.br/6VQPBHbF4Y",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lg-muappb0r04xt67@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820ly-mlnobp2w385gf2@resize_w800_nl.webp",
+    "genero": "masculino"
   },
   {
     "nome": "Kit 5 Camiseta Masculina 100% Algodão Básica Varias Cores Lisa Gola Redonda Camisa do P ao G5",
@@ -386,7 +384,8 @@ var PRODUTOS = [
     "categoria": "Básicas",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/gScEaNVrE",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820mc-mt4c15l305qfaa@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820mc-mt4c15l305qfaa@resize_w800_nl.webp",
+    "genero": "masculino"
   },
   {
     "nome": "Regata Masculina Oversized 100% Algodão Streetwear Básica Blusa Lisa Larga Estilosa Confortável",
@@ -394,15 +393,8 @@ var PRODUTOS = [
     "categoria": "Regatas",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/5qAiOL1dtz",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820ly-msa167cwef4403@resize_w800_nl.webp"
-  },
-  {
-    "nome": "Regata Masculina Oversized Algodão Básica Lisa Treino Estilo Streetwear",
-    "preco": 28.78,
-    "categoria": "Regatas",
-    "loja": "Shopee",
-    "link": "https://s.shopee.com.br/5qAiOMWApr",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820l4-mw04tr0a3x1cc8@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820ly-msa167cwef4403@resize_w800_nl.webp",
+    "genero": "masculino"
   },
   {
     "nome": "Regata Oversized Masculina Streetwear Discipline Is Everything Academia Fitness Estilo Urbano Premium Algodão",
@@ -410,7 +402,8 @@ var PRODUTOS = [
     "categoria": "Regatas",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/9fNQxOZVyc",
-    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-8258z-mrlwgazlhy4l96@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-8258z-mrlwgazlhy4l96@resize_w800_nl.webp",
+    "genero": "masculino"
   },
   {
     "nome": "Regata Masculina Streetwear Marvel X-Men Nerd Casual",
@@ -418,7 +411,8 @@ var PRODUTOS = [
     "categoria": "Regatas",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/6fjpNuAvlQ",
-    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-8259p-mqqci02uk5q8e1@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-8259p-mqqci02uk5q8e1@resize_w800_nl.webp",
+    "genero": "masculino"
   },
   {
     "nome": "Calça Cargo Masculina/Feminina Streetwear Preta Mescla Cinza Grafite",
@@ -426,23 +420,8 @@ var PRODUTOS = [
     "categoria": "Cargo",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/8fUtkW3Zvh",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134201-820ma-mumqvh8cdd6q33@resize_w800_nl.webp"
-  },
-  {
-    "nome": "Calça Cargo Masculina Streetwear Preta Mescla Cinza Grafite 34 Ao 44",
-    "preco": 58.0,
-    "categoria": "Cargo",
-    "loja": "Shopee",
-    "link": "https://s.shopee.com.br/9fNQwMcxNH",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134201-820m3-muccjad1ezgi07@resize_w800_nl.webp"
-  },
-  {
-    "nome": "Calça Jeans Cargo Masculina/Feminina Streetwear Preta Mescla Cinza Gra",
-    "preco": 59.0,
-    "categoria": "Cargo",
-    "loja": "Shopee",
-    "link": "https://s.shopee.com.br/7pvml0WoVO",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134201-820lb-mv3yjs10kw75ba@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134201-820ma-mumqvh8cdd6q33@resize_w800_nl.webp",
+    "genero": "unissex"
   },
   {
     "nome": "Calça Cargo Unissex Larga Baggy Streetwear Ajustável Bolsos Moda Cargo",
@@ -450,7 +429,8 @@ var PRODUTOS = [
     "categoria": "Cargo",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/1qeZbzbaFF",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820m2-mr8497b037d08e@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820m2-mr8497b037d08e@resize_w800_nl.webp",
+    "genero": "unissex"
   },
   {
     "nome": "Calça Balão Jeans Masculina Grafite 100% Algodão Grosso Boca Larga Bag",
@@ -458,7 +438,8 @@ var PRODUTOS = [
     "categoria": "Jeans",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/1CvQsyATL",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134201-820le-mu4crwrg9p8h5c@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134201-820le-mu4crwrg9p8h5c@resize_w800_nl.webp",
+    "genero": "masculino"
   },
   {
     "nome": "Calça Denim Baggy Masculina Balão Larga Carpenter Jeans Premium Street",
@@ -466,7 +447,8 @@ var PRODUTOS = [
     "categoria": "Jeans",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/4LLuarPfUH",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820l8-mq8fa2rxab5tec@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820l8-mq8fa2rxab5tec@resize_w800_nl.webp",
+    "genero": "masculino"
   },
   {
     "nome": "Calça Jeans Baggy Masculina Balão Larga Carpenter Streetwear Skatista",
@@ -474,7 +456,8 @@ var PRODUTOS = [
     "categoria": "Jeans",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/70Mfllx22h",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820m0-mqrqa4vzelmqdf@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820m0-mqrqa4vzelmqdf@resize_w800_nl.webp",
+    "genero": "masculino"
   },
   {
     "nome": "Calça Jeans Balão Masculina Baggy Wide Larga Premium Unissex do 36 ao",
@@ -482,7 +465,8 @@ var PRODUTOS = [
     "categoria": "Jeans",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/7VIwMhhwD9",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-81ztc-mkbgvww57w8zb3@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-81ztc-mkbgvww57w8zb3@resize_w800_nl.webp",
+    "genero": "unissex"
   },
   {
     "nome": "Bermuda Masculina Tactel Cargo Premium Techwear Streetwear com Bolso Z",
@@ -490,7 +474,8 @@ var PRODUTOS = [
     "categoria": "Bermuda",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/70MfliyFAP",
-    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-82620-mlzl2ehawxl4f6@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-82620-mlzl2ehawxl4f6@resize_w800_nl.webp",
+    "genero": "masculino"
   },
   {
     "nome": "Bermuda Cargo Masculino Bolso Lateral Skatista Streetwear Preta Mescla",
@@ -498,7 +483,8 @@ var PRODUTOS = [
     "categoria": "Bermuda",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/5LERmfrOjP",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-81z1k-mg3ti1x4ay9s98@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-81z1k-mg3ti1x4ay9s98@resize_w800_nl.webp",
+    "genero": "masculino"
   },
   {
     "nome": "Bermuda Cargo Larga Masculina Streetwear 6 Bolsos Skate",
@@ -506,7 +492,8 @@ var PRODUTOS = [
     "categoria": "Bermuda",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/1W1jDakrxc",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820mc-mu87e3yld4ap52@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820mc-mu87e3yld4ap52@resize_w800_nl.webp",
+    "genero": "masculino"
   },
   {
     "nome": "Kit 2 Bermuda cargo elastano masculina P ao G1 Plus size 4 bolsos com",
@@ -514,7 +501,8 @@ var PRODUTOS = [
     "categoria": "Bermuda",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/2BHQ0pUFNj",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820m2-mwm60h49j9j790@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820m2-mwm60h49j9j790@resize_w800_nl.webp",
+    "genero": "masculino"
   },
   {
     "nome": "Short Bermuda Tactel Masculina Praia Academia Dragão Seca Rápido Streetwear Várias Cores",
@@ -522,7 +510,8 @@ var PRODUTOS = [
     "categoria": "Shorts",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/1qeZd9dMmo",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-m1ict9x0jr4817@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-m1ict9x0jr4817@resize_w800_nl.webp",
+    "genero": "masculino"
   },
   {
     "nome": "BERMUDA SHORTS DOLLARS TACTEL ELASTANO PRAIA SKATE VERAO OFERTA UNISSEX",
@@ -530,7 +519,8 @@ var PRODUTOS = [
     "categoria": "Shorts",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/8poJxziBbk",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-m84y43w7mdqpd8@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-m84y43w7mdqpd8@resize_w800_nl.webp",
+    "genero": "unissex"
   },
   {
     "nome": "Bermuda Masculina Shorts Streetwear Impure Star Tactel com Elastano Academia",
@@ -538,15 +528,8 @@ var PRODUTOS = [
     "categoria": "Shorts",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/6fjpO32Twt",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-m85jz5i4z08hb4@resize_w800_nl.webp"
-  },
-  {
-    "nome": "Kit 4 Shorts Bermudas Liso Lisa Masculino Tactel elastano Básico Academia Treino Praia com 2 bolsos",
-    "preco": 93.96,
-    "categoria": "Shorts",
-    "loja": "Shopee",
-    "link": "https://s.shopee.com.br/40j4D7iaG4",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820la-mp3qx85oe03ndf@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-m85jz5i4z08hb4@resize_w800_nl.webp",
+    "genero": "masculino"
   },
   {
     "nome": "Calça moletom Unissex calça Jogger aveludada 100% algodão confortável quentinha Com bolso caimento perfeito",
@@ -554,7 +537,8 @@ var PRODUTOS = [
     "categoria": "Jogger",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/907k9qwuzV",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134201-820lr-mwdfslccn4sh5f@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134201-820lr-mwdfslccn4sh5f@resize_w800_nl.webp",
+    "genero": "unissex"
   },
   {
     "nome": "Calça Jogger Moletom Art Life masculina streetwear 100% algodão com estampa lateral urbana",
@@ -562,7 +546,8 @@ var PRODUTOS = [
     "categoria": "Jogger",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/20xzoyg3EA",
-    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-8258i-muce7a5ozmdif7@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-8258i-muce7a5ozmdif7@resize_w800_nl.webp",
+    "genero": "masculino"
   },
   {
     "nome": "KIT 2 Calças Moletom Jogger Macio Confortável P M G GG 2 Cores Casual Academia",
@@ -570,7 +555,8 @@ var PRODUTOS = [
     "categoria": "Jogger",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/Lplpu000g",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820mg-mq9dqot1qf42e5@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820mg-mq9dqot1qf42e5@resize_w800_nl.webp",
+    "genero": "unissex"
   },
   {
     "nome": "Calça Moletom Masculino Slim Jogger Algodão Premium Conforto",
@@ -578,7 +564,8 @@ var PRODUTOS = [
     "categoria": "Jogger",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/8Ks3Man45X",
-    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-8226n-mhhwn8invymecc@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-8226n-mhhwn8invymecc@resize_w800_nl.webp",
+    "genero": "masculino"
   },
   {
     "nome": "Moletom Canguru Cruz Gótica Unissex Masculino e Feminino Streetwear Fl",
@@ -586,7 +573,8 @@ var PRODUTOS = [
     "categoria": "Moletom",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/2LaqD4ZyKT",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-lvizd3i0xs9db9@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-lvizd3i0xs9db9@resize_w800_nl.webp",
+    "genero": "unissex"
   },
   {
     "nome": "Moletom Masculino Adulto e Infantil Canguru Preto Unissex Estampado Alc",
@@ -594,7 +582,8 @@ var PRODUTOS = [
     "categoria": "Moletom",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/1LiJ1Gycrs",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820l9-mmsxdy03jbifdb@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820l9-mmsxdy03jbifdb@resize_w800_nl.webp",
+    "genero": "unissex"
   },
   {
     "nome": "Moletom Canguru Unissex Estampado Anjo Gótico Cruz Espinhos Street Dar",
@@ -602,7 +591,8 @@ var PRODUTOS = [
     "categoria": "Moletom",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/1gL9PsBN8M",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lz-mn4pxgpo0x6qc1@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lz-mn4pxgpo0x6qc1@resize_w800_nl.webp",
+    "genero": "unissex"
   },
   {
     "nome": "Moletom Canguru Preto Estampa Streetwear Capuz Bolso Frontal Manga Lon",
@@ -610,7 +600,8 @@ var PRODUTOS = [
     "categoria": "Moletom",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/A00HLAsq4c",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lf-ms4b34fkdszo5f@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lf-ms4b34fkdszo5f@resize_w800_nl.webp",
+    "genero": "masculino"
   },
   {
     "nome": "Corta Vento Jaqueta Ziper Masculino Money Impermeável Leve Semi Forrado Estampa Streetwear Envio em 24 Horas",
@@ -618,7 +609,8 @@ var PRODUTOS = [
     "categoria": "Jaquetas",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/9V40ktRnVq",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820ld-mqqddeiry8sib0@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820ld-mqqddeiry8sib0@resize_w800_nl.webp",
+    "genero": "masculino"
   },
   {
     "nome": "Corta Vento Masculina Streetwear Impermeável Semi Forrada Berth",
@@ -626,7 +618,8 @@ var PRODUTOS = [
     "categoria": "Jaquetas",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/AUwXwifa46",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820mb-mofq6ejycrgjcb@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820mb-mofq6ejycrgjcb@resize_w800_nl.webp",
+    "genero": "masculino"
   },
   {
     "nome": "Jaqueta Blusa Corta Vento Moto Masculina Esportiva Impermeável Corrida Motors Racing Alpine Streetwear Leve do P ao XG",
@@ -634,7 +627,8 @@ var PRODUTOS = [
     "categoria": "Jaquetas",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/5frIBrOJuD",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820m9-mqqapkhuf37leb@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820m9-mqqapkhuf37leb@resize_w800_nl.webp",
+    "genero": "masculino"
   },
   {
     "nome": "Corta Vento Preta Masculina Modelo Paris modelo sem forro e Forrado– Jaqueta Streetwear – Repelente à Água e Leve",
@@ -642,7 +636,8 @@ var PRODUTOS = [
     "categoria": "Jaquetas",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/9KkaYbwpHL",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-mdb6pu23hvea79@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-mdb6pu23hvea79@resize_w800_nl.webp",
+    "genero": "masculino"
   },
   {
     "nome": "Tênis Brown Suplly Low Skate Robusto Streetwear Premium Solado Resiste",
@@ -650,7 +645,8 @@ var PRODUTOS = [
     "categoria": "Tênis",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/W9C1ZoeTc",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820ll-mv6j88qgjdoh27@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820ll-mv6j88qgjdoh27@resize_w800_nl.webp",
+    "genero": "unissex"
   },
   {
     "nome": "Tênis Skate HEY JHOW Streetwear Premium Robusto Casual Confortável + 2",
@@ -658,7 +654,8 @@ var PRODUTOS = [
     "categoria": "Tênis",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/7KzWA9B6Rl",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lh-musj56zzmewzfe@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lh-musj56zzmewzfe@resize_w800_nl.webp",
+    "genero": "unissex"
   },
   {
     "nome": "Tênis Masculino Casual Red Nose Chunky Skate Original",
@@ -666,7 +663,8 @@ var PRODUTOS = [
     "categoria": "Tênis",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/7KzWA6yZeU",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lm-mrt1mqzrokcn95@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lm-mrt1mqzrokcn95@resize_w800_nl.webp",
+    "genero": "masculino"
   },
   {
     "nome": "Tênis Red Nose Rising Bumper Robusto Chunky Masculino RN-865",
@@ -674,39 +672,35 @@ var PRODUTOS = [
     "categoria": "Tênis",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/2VuGPEz2a6",
-    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-7rep5-m83hanv6ybyt7f@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-7rep5-m83hanv6ybyt7f@resize_w800_nl.webp",
+    "genero": "masculino"
   },
   {
     "nome": "Camiseta Oversized Feminina Streetwear Moda Cristã Yeshua Estampada 10",
     "preco": 24.99,
-    "categoria": "Feminino",
+    "categoria": "Oversized",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/70MflXttBG",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820l5-mo017pmntp8h26@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820l5-mo017pmntp8h26@resize_w800_nl.webp",
+    "genero": "feminino"
   },
   {
     "nome": "Camiseta Oversized Feminina Streetwear Número 23 Esportiva Algodão - En",
     "preco": 35.65,
-    "categoria": "Feminino",
+    "categoria": "Oversized",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/1qeZc5dd1g",
-    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-8258i-mvoze5u9li4gba@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-8258i-mvoze5u9li4gba@resize_w800_nl.webp",
+    "genero": "feminino"
   },
   {
     "nome": "Kit 2 Camisetão Feminina Streetwear King Numero 93 Camiseta Oversized",
     "preco": 39.9,
-    "categoria": "Feminino",
+    "categoria": "Oversized",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/2gDgbbjagk",
-    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-8260h-mjeayd0nzfgicb@resize_w800_nl.webp"
-  },
-  {
-    "nome": "Camiseta Feminina Streetwear Oversized Algodão Esportiva Número 23 - En",
-    "preco": 54.9,
-    "categoria": "Feminino",
-    "loja": "Shopee",
-    "link": "https://s.shopee.com.br/8poJwvZJ20",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lj-mmrwmi22du699b@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-8260h-mjeayd0nzfgicb@resize_w800_nl.webp",
+    "genero": "feminino"
   },
   {
     "nome": "Cropped Feminino Oversized Liso Camiseta Algodão Blusa Básica Academia Casual Confortável Streetwear Dia a Dia Feminina",
@@ -714,7 +708,8 @@ var PRODUTOS = [
     "categoria": "Croppeds",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/30qX0t0xQz",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820mh-mtshaz86ww0214@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820mh-mtshaz86ww0214@resize_w800_nl.webp",
+    "genero": "feminino"
   },
   {
     "nome": "T-shirt Streetwear Slim Feminina Cropped De Algodão Estampa Urbana Casual",
@@ -722,7 +717,8 @@ var PRODUTOS = [
     "categoria": "Croppeds",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/3VmnbqFQv0",
-    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-824i5-mpmno8468npd35@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-824i5-mpmno8468npd35@resize_w800_nl.webp",
+    "genero": "feminino"
   },
   {
     "nome": "Cropped Feminino Oversized Oncinha Estampado Camiseta Algodão Animal Print Blusa Streetwear Casual Moda Feminina Tendênc",
@@ -730,7 +726,8 @@ var PRODUTOS = [
     "categoria": "Croppeds",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/9fNQx9Je0e",
-    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-8258f-mskn6bhvbvnm1a@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-8258f-mskn6bhvbvnm1a@resize_w800_nl.webp",
+    "genero": "feminino"
   },
   {
     "nome": "Kit 3 Cropped Feminino 100% Algodão | Estilo Streetwear | Blogueira | Moda Casual",
@@ -738,7 +735,8 @@ var PRODUTOS = [
     "categoria": "Croppeds",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/4VfKnfPEGE",
-    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-82583-mru7yr1p0oaw35@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-82583-mru7yr1p0oaw35@resize_w800_nl.webp",
+    "genero": "feminino"
   },
   {
     "nome": "Saia Cargo Feminino Moletinho Cintura Alta Bolso Lateral Confortável Casual Verão 2027",
@@ -746,15 +744,8 @@ var PRODUTOS = [
     "categoria": "Saias",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/7fcMZpIIpr",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134201-820lg-mqyscmgwsgsk80@resize_w800_nl.webp"
-  },
-  {
-    "nome": "Saia Cargo Moletinho Moleton com Cintura Alta Conforto e Estilo Tendência 2026 Moda Verão",
-    "preco": 32.95,
-    "categoria": "Saias",
-    "loja": "Shopee",
-    "link": "https://s.shopee.com.br/9V40lBOvVs",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820mh-mskgyk0bwsn9a9@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134201-820lg-mqyscmgwsgsk80@resize_w800_nl.webp",
+    "genero": "feminino"
   },
   {
     "nome": "Saia Jeans Marmorizada Cargo Lápis Com Bolso Lateral E Barra Desfiada Cintura Alta Com Elastano",
@@ -762,7 +753,8 @@ var PRODUTOS = [
     "categoria": "Saias",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/2gDgceJP7r",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lk-mswa5ltxl8n8e3@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lk-mswa5ltxl8n8e3@resize_w800_nl.webp",
+    "genero": "feminino"
   },
   {
     "nome": "Shorts Saia Cargo Jeans Grafite Feminino Moda Lançamento Verão",
@@ -770,39 +762,8 @@ var PRODUTOS = [
     "categoria": "Saias",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/115SdYDDeh",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lj-msddu9uhtk3rf9@resize_w800_nl.webp"
-  },
-  {
-    "nome": "Vestido Longo Feminino Estampado Bolinhas Poá Soltinho Casual Elegante",
-    "preco": 44.84,
-    "categoria": "Vestidos",
-    "loja": "Shopee",
-    "link": "https://s.shopee.com.br/AUwXx6ad5E",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820m9-mu52yx968b28b4@resize_w800_nl.webp"
-  },
-  {
-    "nome": "Vestido Casual Jeans Tencel com Botões e Bolsos para Mulheres Moda Verão Confortável",
-    "preco": 65.8,
-    "categoria": "Vestidos",
-    "loja": "Shopee",
-    "link": "https://s.shopee.com.br/4VfKo6WOzy",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lu-mt0ftram874440@resize_w800_nl.webp"
-  },
-  {
-    "nome": "Vestido Chemise Feminino Elegante Acinturado com Elástico nas Costas Casual Confortável",
-    "preco": 68.4,
-    "categoria": "Vestidos",
-    "loja": "Shopee",
-    "link": "https://s.shopee.com.br/4qIBCjHShB",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820me-mnkxkmzxwykgfb@resize_w800_nl.webp"
-  },
-  {
-    "nome": "Kit 3 Vestidos Midi Feminino Algodão Premium Casual Confortável Moda Evangélica Com Bolso",
-    "preco": 100.61,
-    "categoria": "Vestidos",
-    "loja": "Shopee",
-    "link": "https://s.shopee.com.br/AKd7koJOnB",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lu-mp9of5ekya6e2e@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lj-msddu9uhtk3rf9@resize_w800_nl.webp",
+    "genero": "feminino"
   },
   {
     "nome": "Boné Five Panel Aba Reta New York NY Fecho Ajustável 5-Panel Original",
@@ -810,7 +771,8 @@ var PRODUTOS = [
     "categoria": "Bonés",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/907k9IX3Vt",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lp-mrxhztdajev98e@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lp-mrxhztdajev98e@resize_w800_nl.webp",
+    "genero": "unissex"
   },
   {
     "nome": "Boné Aba RETA FIVE PANEL COMPTON THUG LIFE E CALIFÓRNIA FITÃO",
@@ -818,15 +780,8 @@ var PRODUTOS = [
     "categoria": "Bonés",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/gScDyGj5Y",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-lzb3i7hvatn916@resize_w800_nl.webp"
-  },
-  {
-    "nome": "Boné Five Panel NY New York Aba Reta Bicolor Tactel Premium Regulável",
-    "preco": 30.0,
-    "categoria": "Bonés",
-    "loja": "Shopee",
-    "link": "https://s.shopee.com.br/8AYd9mN2Mg",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820l4-mrn8rrdnukudd4@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-lzb3i7hvatn916@resize_w800_nl.webp",
+    "genero": "unissex"
   },
   {
     "nome": "Boné Aba Reta Masculino Skate Bordado MXC BRASIL",
@@ -834,7 +789,8 @@ var PRODUTOS = [
     "categoria": "Bonés",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/4B2UOOCbcR",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820m7-mnel8qkqr08y47@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820m7-mnel8qkqr08y47@resize_w800_nl.webp",
+    "genero": "masculino"
   },
   {
     "nome": "Colar Corrente Masculina Aço Inox Grumet Grossa 8mm Prata 60cm 70cm NÃ",
@@ -842,7 +798,8 @@ var PRODUTOS = [
     "categoria": "Correntes",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/2VuGPYvIDw",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-81ztc-mjrrpnwddk3q95@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-81ztc-mjrrpnwddk3q95@resize_w800_nl.webp",
+    "genero": "masculino"
   },
   {
     "nome": "Colar 3x1 Masculino De Prata De Aço Inoxidável Com Corrente Grossa De",
@@ -850,7 +807,8 @@ var PRODUTOS = [
     "categoria": "Correntes",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/1qeZcKBZVH",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lo-mv2jfhaji1oh1d@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lo-mv2jfhaji1oh1d@resize_w800_nl.webp",
+    "genero": "masculino"
   },
   {
     "nome": "Corrente Aço Inox Masculina Pingente Lâmina Elegante",
@@ -858,7 +816,8 @@ var PRODUTOS = [
     "categoria": "Correntes",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/60U8ZyDduo",
-    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-7rceh-lserprkmd8m9a6@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-7rceh-lserprkmd8m9a6@resize_w800_nl.webp",
+    "genero": "masculino"
   },
   {
     "nome": "Colar Cruz Toretto Aço Inox Legítimo Cravejado - Cordão Crucifixo Masc",
@@ -866,47 +825,8 @@ var PRODUTOS = [
     "categoria": "Correntes",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/9pgr90Gdiq",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-maltldobdkzz14@resize_w800_nl.webp"
-  },
-  {
-    "nome": "Óculos de Sol Retrô Vintage Feminino Masculino Festa Hype Preto Branco",
-    "preco": 10.47,
-    "categoria": "Óculos",
-    "loja": "Shopee",
-    "link": "https://s.shopee.com.br/8poJxpLU3W",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-81zu7-mkke5ox1bxmrac@resize_w800_nl.webp"
-  },
-  {
-    "nome": "Y2k Millennium Future Sense Cyberpunk Futuristic Hip Hop Óculos De Sol Para Homens E Mulheres Spice Girls Millennial Style Riding Shades Ciclismo De Resistência UV",
-    "preco": 18.75,
-    "categoria": "Óculos",
-    "loja": "Shopee",
-    "link": "https://s.shopee.com.br/30qX1602Ma",
-    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-7qvcp-lhk3up0y26rc50@resize_w800_nl.webp"
-  },
-  {
-    "nome": "Óculos de ciclismo futurista UV400 estilo Y2K, leves, para homens e mulheres",
-    "preco": 19.89,
-    "categoria": "Óculos",
-    "loja": "Shopee",
-    "link": "https://s.shopee.com.br/A00HLwmzaC",
-    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-8258l-mtypdckkdjidb8@resize_w800_nl.webp"
-  },
-  {
-    "nome": "Óculos De Sol Y2K Prata Punk Esportes Designer Feminino E Masculino Moda Futurista Steampunk Com Proteção Uv400",
-    "preco": 21.5,
-    "categoria": "Óculos",
-    "loja": "Shopee",
-    "link": "https://s.shopee.com.br/1CvRbbaf3",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lc-mvfxq92r6l8hda@resize_w800_nl.webp"
-  },
-  {
-    "nome": "Relógio Masculino De Pulso Social Clássico Casual Analógico Modelo Tipo Couro Dia Dos Pais Natal Amigo Secreto",
-    "preco": 27.9,
-    "categoria": "Relógios",
-    "loja": "Shopee",
-    "link": "https://s.shopee.com.br/qm2RCJSt5",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820m1-mudki9qqs0lf51@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-maltldobdkzz14@resize_w800_nl.webp",
+    "genero": "masculino"
   },
   {
     "nome": "VETRA Relógio Masculino Original Relogio Luxo a Prova d Água Presente para Homem Aço Inoxidável Preto Prata 6115",
@@ -914,7 +834,8 @@ var PRODUTOS = [
     "categoria": "Relógios",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/60U8ajCBhe",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820ld-mnji2ixdz7y864@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820ld-mnji2ixdz7y864@resize_w800_nl.webp",
+    "genero": "masculino"
   },
   {
     "nome": "OPK Relógio Masculino de Quartzo Aço Inox Impermeável E Luminoso Estilo Casual Presente Ideal 6026",
@@ -922,7 +843,8 @@ var PRODUTOS = [
     "categoria": "Relógios",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/5LERnUSOg5",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-mdgxt3n7n3khaa@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-mdgxt3n7n3khaa@resize_w800_nl.webp",
+    "genero": "masculino"
   },
   {
     "nome": "Relógio Unissex Luxo Cronógrafo 30M + 6 Pulseiras e 2 Baterias Precisão Arte À Prova d'água",
@@ -930,7 +852,8 @@ var PRODUTOS = [
     "categoria": "Relógios",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/6VQPBcftFH",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lq-mvgw87p401kza4@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lq-mvgw87p401kza4@resize_w800_nl.webp",
+    "genero": "unissex"
   },
   {
     "nome": "Mochila Bolsa Streetwear Camuflada Notebook Reforçada Ozil",
@@ -938,15 +861,8 @@ var PRODUTOS = [
     "categoria": "Mochilas",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/6L6yzBWDFS",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-7r98s-lmdla9tdfpyv78@resize_w800_nl.webp"
-  },
-  {
-    "nome": "Kit Mochila Estojo Streetwear Espaçosa Reforçada Notebook Ozil",
-    "preco": 94.91,
-    "categoria": "Mochilas",
-    "loja": "Shopee",
-    "link": "https://s.shopee.com.br/4LLubWMAU5",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134201-23020-ch68e95xjjnv8c@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-7r98s-lmdla9tdfpyv78@resize_w800_nl.webp",
+    "genero": "unissex"
   },
   {
     "nome": "Mochila Masculina Streetwear Reforçada Notebook Viagem Volcom",
@@ -954,47 +870,8 @@ var PRODUTOS = [
     "categoria": "Mochilas",
     "loja": "Shopee",
     "link": "https://s.shopee.com.br/1gL9Qb1zgT",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-7qukw-ljd6lt1raab41e@resize_w800_nl.webp"
-  },
-  {
-    "nome": "Mochila Bolsa Volcom Streetwear Universitária Notebook Reforçada",
-    "preco": 208.91,
-    "categoria": "Mochilas",
-    "loja": "Shopee",
-    "link": "https://s.shopee.com.br/7KzWAzph5x",
-    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-22100-ozpgn8gxrxiv42@resize_w800_nl.webp"
-  },
-  {
-    "nome": "Kit 12 Pares Meia Altomax Cano Longo Grosso",
-    "preco": 22.99,
-    "categoria": "Meias",
-    "loja": "Shopee",
-    "link": "https://s.shopee.com.br/6fjpNiouFp",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134201-23010-1aksn5cwlbmv0c@resize_w800_nl.webp"
-  },
-  {
-    "nome": "Kit com 3 pares de Meias Em algodão esportiva cano alto em algodão 3110",
-    "preco": 24.5,
-    "categoria": "Meias",
-    "loja": "Shopee",
-    "link": "https://s.shopee.com.br/1qeZcsO65t",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lp-mm27fqhfzk7bd5@resize_w800_nl.webp"
-  },
-  {
-    "nome": "Meias de Algodão Cano Super Longo 28cm - KIT C/ 02 PARES  - Skate - Caminhada -Aeróbica - Barra Inglesa",
-    "preco": 29.6,
-    "categoria": "Meias",
-    "loja": "Shopee",
-    "link": "https://s.shopee.com.br/AAJhYANymM",
-    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-22090-mj6610boqzhv88@resize_w800_nl.webp"
-  },
-  {
-    "nome": "Kit 12 Pares Meia Cano Longo Alto Esportes Original",
-    "preco": 41.99,
-    "categoria": "Meias",
-    "loja": "Shopee",
-    "link": "https://s.shopee.com.br/6AnYmpPGB3",
-    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820l4-mpr74mqri8sh1f@resize_w800_nl.webp"
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-7qukw-ljd6lt1raab41e@resize_w800_nl.webp",
+    "genero": "masculino"
   },
   {
     "nome": "Kit 3 Oversized Masculina Streetwear Básica Lisa Premium",
@@ -1002,7 +879,8 @@ var PRODUTOS = [
     "categoria": "Oversized",
     "loja": "Mercado Livre",
     "link": "https://meli.la/1g6Eq3L",
-    "foto": "https://http2.mlstatic.com/D_NQ_NP_2X_936773-MLB84099864797_042025-F.webp"
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_2X_936773-MLB84099864797_042025-F.webp",
+    "genero": "masculino"
   },
   {
     "nome": "Calça Cargo Masculina Larga Skatista Wide Leg",
@@ -1010,7 +888,8 @@ var PRODUTOS = [
     "categoria": "Cargo",
     "loja": "Mercado Livre",
     "link": "https://meli.la/1tt56Hq",
-    "foto": "https://http2.mlstatic.com/D_Q_NP_2X_866547-MLB110182167895_042026-V-calca-cargo-masculina-larga-skate-elastico-cintura-unissex.jpeg"
+    "foto": "https://http2.mlstatic.com/D_Q_NP_2X_866547-MLB110182167895_042026-V-calca-cargo-masculina-larga-skate-elastico-cintura-unissex.jpeg",
+    "genero": "masculino"
   },
   {
     "nome": "Kit 2 Calça Cargo Masculina Balão Sarja Premium",
@@ -1018,23 +897,8 @@ var PRODUTOS = [
     "categoria": "Cargo",
     "loja": "Mercado Livre",
     "link": "https://meli.la/1o4zhB5",
-    "foto": "https://http2.mlstatic.com/D_NQ_NP_656063-MLB71397413747_082023-W.jpg"
-  },
-  {
-    "nome": "Tênis Casual Academia Caminhada Corrida Leve Unissex",
-    "preco": 59.99,
-    "categoria": "Tênis",
-    "loja": "Mercado Livre",
-    "link": "https://meli.la/2dLSLYH",
-    "foto": "https://http2.mlstatic.com/D_Q_NP_2X_868216-MLB80900142184_122024-E-tenis-esportivo-unissex-original-corrida-caminhada-academia.webp"
-  },
-  {
-    "nome": "Tênis Sapatênis Polo Plus Masculino Casual",
-    "preco": 69.99,
-    "categoria": "Tênis",
-    "loja": "Mercado Livre",
-    "link": "https://meli.la/1Bvd6Rj",
-    "foto": "https://http2.mlstatic.com/D_NQ_NP_827035-MLB77455161247_072024-O-tenis-sapatenis-polo-plus-masculino-casual-promocao-envio-ja.webp"
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_656063-MLB71397413747_082023-W.jpg",
+    "genero": "masculino"
   },
   {
     "nome": "Blusa Moletom Canguru Masculino Liso com Capuz",
@@ -1042,15 +906,8 @@ var PRODUTOS = [
     "categoria": "Moletom",
     "loja": "Mercado Livre",
     "link": "https://meli.la/182egoK",
-    "foto": "https://http2.mlstatic.com/D_NQ_NP_2X_619038-MLA99923755692_112025-E.webp"
-  },
-  {
-    "nome": "Moletom Capuz Canguru Casaco Blusa de Frio",
-    "preco": 54.99,
-    "categoria": "Moletom",
-    "loja": "Mercado Livre",
-    "link": "https://meli.la/2T7WKZa",
-    "foto": "https://http2.mlstatic.com/D_Q_NP_2X_780760-MLB74135061866_012024-V-moletom-blusa-de-frio-bolso-canguru-com-capuz-casaco-liso.webp"
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_2X_619038-MLA99923755692_112025-E.webp",
+    "genero": "masculino"
   },
   {
     "nome": "Jaqueta Corta Vento Masculina Puffer Impermeável",
@@ -1058,7 +915,8 @@ var PRODUTOS = [
     "categoria": "Jaquetas",
     "loja": "Mercado Livre",
     "link": "https://meli.la/2nDenn7",
-    "foto": "https://http2.mlstatic.com/D_NQ_NP_611724-MLB69928534761_062023-O.webp"
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_611724-MLB69928534761_062023-O.webp",
+    "genero": "masculino"
   },
   {
     "nome": "Jaqueta Corta Vento Monster Energy Masculina",
@@ -1066,7 +924,8 @@ var PRODUTOS = [
     "categoria": "Jaquetas",
     "loja": "Mercado Livre",
     "link": "https://meli.la/28TxqNm",
-    "foto": "https://http2.mlstatic.com/D_Q_NP_2X_933039-MLB114026853796_072026-AB--jaqueta-corta-vento-monster-impermeavel-unissex-sportivo-top.webp"
+    "foto": "https://http2.mlstatic.com/D_Q_NP_2X_933039-MLB114026853796_072026-AB--jaqueta-corta-vento-monster-impermeavel-unissex-sportivo-top.webp",
+    "genero": "masculino"
   },
   {
     "nome": "Kit 2 Boné Masculino Aba Curva Preto e Vermelho",
@@ -1074,7 +933,8 @@ var PRODUTOS = [
     "categoria": "Bonés",
     "loja": "Mercado Livre",
     "link": "https://meli.la/1SYsuNZ",
-    "foto": "https://i5.walmartimages.com/seo/2-Pack-Plain-Baseball-Cap-for-Men-Women-Adjustable-Size-Outdoor-Activities-Black-Red_de4b7a09-9b0b-4d61-9f0f-2aa92a452cea_1.425035945a889cb80b34fbce9980396b.jpeg?odnHeight=864&odnWidth=576&odnBg=FFFFFF"
+    "foto": "https://i5.walmartimages.com/seo/2-Pack-Plain-Baseball-Cap-for-Men-Women-Adjustable-Size-Outdoor-Activities-Black-Red_de4b7a09-9b0b-4d61-9f0f-2aa92a452cea_1.425035945a889cb80b34fbce9980396b.jpeg?odnHeight=864&odnWidth=576&odnBg=FFFFFF",
+    "genero": "masculino"
   },
   {
     "nome": "Boné Masculino Preto Aba Curva Ajustável",
@@ -1082,39 +942,8 @@ var PRODUTOS = [
     "categoria": "Bonés",
     "loja": "Mercado Livre",
     "link": "https://meli.la/1U4uVAJ",
-    "foto": "https://http2.mlstatic.com/D_NQ_NP_991743-MLB31147772986_062019-O.webp"
-  },
-  {
-    "nome": "Conjunto Feminino Casual Cropped e Short Preto",
-    "preco": 60.18,
-    "categoria": "Feminino",
-    "loja": "Mercado Livre",
-    "link": "https://meli.la/1PCLf7P",
-    "foto": "https://acdn-us.mitiendanube.com/stores/005/285/464/products/0e1cf9b9-c37d-4a7f-81c0-1685bc400965-1f82d21560070674f317812949498889-1024-1024.webp"
-  },
-  {
-    "nome": "Conjunto Shorts e Blusa Feminino Casual Soltinho",
-    "preco": 77.94,
-    "categoria": "Feminino",
-    "loja": "Mercado Livre",
-    "link": "https://meli.la/1CQ25tm",
-    "foto": "https://cdn2.toplojas.com.br/loja/WAssets/603/Produtos/1343386/Fotos/M_573e46-conjunto-feminino-molecotton-laine-areia-blusa-e-shorts-livny-moda-feminina12.jpg"
-  },
-  {
-    "nome": "Vestido Feminino Alcinha Soltinho Midi Estampado",
-    "preco": 49.0,
-    "categoria": "Vestidos",
-    "loja": "Mercado Livre",
-    "link": "https://meli.la/32J3m3g",
-    "foto": "https://http2.mlstatic.com/D_NQ_NP_988982-MLB77637756310_072024-F.jpg"
-  },
-  {
-    "nome": "Vestido Justo Midi Tecido Premium Feminino",
-    "preco": 57.67,
-    "categoria": "Vestidos",
-    "loja": "Mercado Livre",
-    "link": "https://meli.la/1akSooS",
-    "foto": "https://http2.mlstatic.com/D_NQ_NP_2X_886476-MLB84750411117_052025-F-vestido-midi-justo-tubinho-feminino-elegante-festa-trabalho.webp"
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_991743-MLB31147772986_062019-O.webp",
+    "genero": "masculino"
   },
   {
     "nome": "Óculos de Sol Masculino Quadrado Retrô UV400",
@@ -1122,7 +951,8 @@ var PRODUTOS = [
     "categoria": "Óculos",
     "loja": "Mercado Livre",
     "link": "https://meli.la/1ESF9mp",
-    "foto": "https://http2.mlstatic.com/D_NQ_NP_807823-MLM90323366998_082025-O.webp"
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_807823-MLM90323366998_082025-O.webp",
+    "genero": "masculino"
   },
   {
     "nome": "Óculos de Sol Masculino Viale Quadrado Preto UV",
@@ -1130,7 +960,8 @@ var PRODUTOS = [
     "categoria": "Óculos",
     "loja": "Mercado Livre",
     "link": "https://meli.la/1wpVZ2E",
-    "foto": "https://http2.mlstatic.com/D_Q_NP_2X_812015-MLB53097674710_122022-E-oculos-de-sol-masculino-preto-quadrado-uv400-case-brinde.webp"
+    "foto": "https://http2.mlstatic.com/D_Q_NP_2X_812015-MLB53097674710_122022-E-oculos-de-sol-masculino-preto-quadrado-uv400-case-brinde.webp",
+    "genero": "masculino"
   },
   {
     "nome": "Relógio Masculino Saint Germain Bronx Black 40mm",
@@ -1138,7 +969,8 @@ var PRODUTOS = [
     "categoria": "Relógios",
     "loja": "Mercado Livre",
     "link": "https://meli.la/1spZrWT",
-    "foto": "https://http2.mlstatic.com/D_Q_NP_2X_891309-MLA99974332749_112025-AB.webp"
+    "foto": "https://http2.mlstatic.com/D_Q_NP_2X_891309-MLA99974332749_112025-AB.webp",
+    "genero": "masculino"
   },
   {
     "nome": "Relógio Masculino Olevs 9931 Original com Caixa",
@@ -1146,23 +978,8 @@ var PRODUTOS = [
     "categoria": "Relógios",
     "loja": "Mercado Livre",
     "link": "https://meli.la/1g8xy4n",
-    "foto": "https://http2.mlstatic.com/D_Q_NP_2X_609213-MLB101378159767_122025-B.jpeg"
-  },
-  {
-    "nome": "Mochila Notebook Impermeável Preta",
-    "preco": 65.6,
-    "categoria": "Mochilas",
-    "loja": "Mercado Livre",
-    "link": "https://meli.la/14fWrZE",
-    "foto": "https://http2.mlstatic.com/D_NQ_NP_877850-MLB53379947085_012023-W.webp"
-  },
-  {
-    "nome": "Mochila Masculina Impermeável Reforçada Notebook",
-    "preco": 54.9,
-    "categoria": "Mochilas",
-    "loja": "Mercado Livre",
-    "link": "https://meli.la/1h2UTgo",
-    "foto": "https://http2.mlstatic.com/D_Q_NP_2X_851753-MLB119873300436_112026-E--mochila-masculina-impermeavel-grande-45l-reforcada-notebook.webp"
+    "foto": "https://http2.mlstatic.com/D_Q_NP_2X_609213-MLB101378159767_122025-B.jpeg",
+    "genero": "masculino"
   },
   {
     "nome": "Kit Corrente + Pulseira Grumet 5mm Banhada Ouro 18k",
@@ -1170,7 +987,8 @@ var PRODUTOS = [
     "categoria": "Correntes",
     "loja": "Mercado Livre",
     "link": "https://meli.la/1XTLGbB",
-    "foto": "https://http2.mlstatic.com/D_NQ_NP_716328-MLB50045266970_052022-O.jpg"
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_716328-MLB50045266970_052022-O.jpg",
+    "genero": "masculino"
   },
   {
     "nome": "Cordão Masculino Corrente Baiano 70cm Banhado Ouro 18k",
@@ -1178,39 +996,8 @@ var PRODUTOS = [
     "categoria": "Correntes",
     "loja": "Mercado Livre",
     "link": "https://meli.la/1FMs6qg",
-    "foto": "https://http2.mlstatic.com/D_NQ_NP_905679-MLB74558911669_022024-W.webp"
-  },
-  {
-    "nome": "Camisa Masculina Social Manga Curta Slim Premium Gola Padre",
-    "preco": 46.9,
-    "categoria": "Camisas",
-    "loja": "Mercado Livre",
-    "link": "https://meli.la/26iRJ2w",
-    "foto": "https://http2.mlstatic.com/D_NQ_NP_2X_847654-MLB76938566491_062024-F.webp"
-  },
-  {
-    "nome": "Camisa Social Masculina Linho Premium Manga Curta Slim",
-    "preco": 55.9,
-    "categoria": "Camisas",
-    "loja": "Mercado Livre",
-    "link": "https://meli.la/2M2xuyb",
-    "foto": "https://http2.mlstatic.com/D_Q_NP_2X_842510-MLB81986410202_022025-V-camisa-de-linho-masculina-manga-curta-para-vero-moda-praia.webp"
-  },
-  {
-    "nome": "Polo Piquet Masculina Casual Polo Wear",
-    "preco": 69.99,
-    "categoria": "Polos",
-    "loja": "Mercado Livre",
-    "link": "https://meli.la/1bkyBQx",
-    "foto": "https://http2.mlstatic.com/D_Q_NP_2X_791508-MLB113028843484_072026-AB.webp"
-  },
-  {
-    "nome": "Camisa Polo Piquet Algodao Egipcio Slim Premium Confortavel",
-    "preco": 39.14,
-    "categoria": "Polos",
-    "loja": "Mercado Livre",
-    "link": "https://meli.la/2cazcwE",
-    "foto": "https://www.urbanostyle.com.br/cdn/shop/files/5_5b7e1d95-8879-49a4-8633-990e244406a7.png?v=1774488566&width=1200"
+    "foto": "https://http2.mlstatic.com/D_NQ_NP_905679-MLB74558911669_022024-W.webp",
+    "genero": "masculino"
   },
   {
     "nome": "Bermuda Cargo Masculina Sarja Premium Bolso Lateral Street",
@@ -1218,23 +1005,8 @@ var PRODUTOS = [
     "categoria": "Shorts",
     "loja": "Mercado Livre",
     "link": "https://meli.la/2eRAL5h",
-    "foto": "https://a-static.mlcdn.com.br/420x420/bermuda-cargo-masculina-6-bolsos-lateral-sarja-premium-lisa-byflorentina/belkamodas/01cqgg/b8ea3241dd643f9303aec655abae1f8d.jpeg"
-  },
-  {
-    "nome": "Short De Linho Masculino Bermuda Mauricinho Praia Verão",
-    "preco": 35.03,
-    "categoria": "Shorts",
-    "loja": "Mercado Livre",
-    "link": "https://meli.la/26ps1os",
-    "foto": "https://http2.mlstatic.com/D_NQ_NP_2X_847443-MLB106723759466_022026-F-bermuda-masculina-mauricinho-linho-slim-leve-praia-casual.webp"
-  },
-  {
-    "nome": "Camisa Masculina De Linho Manga Curta Social Casual Slim",
-    "preco": 76.9,
-    "categoria": "Camisas",
-    "loja": "Mercado Livre",
-    "link": "https://meli.la/2mHJnmc",
-    "foto": "https://static.dafiti.com.br/p/Zafina-Camisa-Social-Masculina-Manga-Curta-Linho-Bot%C3%A3o-Madeirado-2850-73141001-1-zoom.jpg"
+    "foto": "https://a-static.mlcdn.com.br/420x420/bermuda-cargo-masculina-6-bolsos-lateral-sarja-premium-lisa-byflorentina/belkamodas/01cqgg/b8ea3241dd643f9303aec655abae1f8d.jpeg",
+    "genero": "masculino"
   },
   {
     "nome": "Bermuda Cargo Masculina Streetwear High",
@@ -1242,12 +1014,616 @@ var PRODUTOS = [
     "categoria": "Shorts",
     "loja": "Mercado Livre",
     "link": "https://meli.la/1LGaDBc",
-    "foto": "https://bravmen.shop/cdn/shop/files/B6FC033E-CBB1-4D03-9C49-B6E8149E1686.png?v=1792534841&width=1400"
+    "foto": "https://bravmen.shop/cdn/shop/files/B6FC033E-CBB1-4D03-9C49-B6E8149E1686.png?v=1792534841&width=1400",
+    "genero": "masculino"
+  },
+  {
+    "nome": "Kit 12 Pares Meia Altomax Cano Longo Grosso",
+    "preco": 22.99,
+    "categoria": "Meias",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/6fjpNiouFp",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134201-23010-1aksn5cwlbmv0c@resize_w800_nl.webp",
+    "genero": "masculino"
+  },
+  {
+    "nome": "Kit com 3 pares de Meias Em algodão esportiva cano alto em algodão 3110",
+    "preco": 24.5,
+    "categoria": "Meias",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/1qeZcsO65t",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lp-mm27fqhfzk7bd5@resize_w800_nl.webp",
+    "genero": "masculino"
+  },
+  {
+    "nome": "Chinelo Rider Street Slide Ad 11578 Sandália Gáspea Casual",
+    "preco": 44.87,
+    "categoria": "Sandálias",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/9KkbYQ24JW",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820m2-mtzc8xy05uyp63@resize_w800_nl.webp",
+    "genero": "unissex"
+  },
+  {
+    "nome": "Chinelo Masculino Nuvem Street Leve e Confortavel Modelo Lancamento",
+    "preco": 45.0,
+    "categoria": "Sandálias",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/AKd8kFyGHk",
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134202-8259o-mt614zapj9jc81@resize_w800_nl.webp",
+    "genero": "masculino"
+  },
+  {
+    "nome": "CHINELO SLIDE MASCULINO ASUNA STREET CASUAL URBANO CONFORTÁVEL SOLADO ANTIDERRAPANTE",
+    "preco": 35.15,
+    "categoria": "Sandálias",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/AUwYwYxcwn",
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-8258c-mscwki5y8u122d@resize_w800_nl.webp",
+    "genero": "masculino"
+  },
+  {
+    "nome": "Kit com 10 Cuecas Boxer Adulto Envio Imediato ONE FOR ALL microfibra cores variadas",
+    "preco": 59.97,
+    "categoria": "Cuecas",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/A00ILdzWxi",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-lqux74s5i619a0@resize_w800_nl.webp",
+    "genero": "masculino"
+  },
+  {
+    "nome": "Kit 5 Cuecas Boxer AODIN Preta Original  Em Microfibra Adulto",
+    "preco": 64.9,
+    "categoria": "Cuecas",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/BWMdaAA9T",
+    "foto": "https://down-br.img.susercontent.com/file/48625657349f87e9ea3e13ed65b34225@resize_w800_nl.webp",
+    "genero": "masculino"
+  },
+  {
+    "nome": "Kit com 3 Unid Cueca Boxer ESPORTIVA pernas alongadas em microfibra ultraleve sem costura  Zeus original DeMillus",
+    "preco": 148.89,
+    "categoria": "Cuecas",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/115Td76zSe",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-7qukw-lhgvl7slxyku58@resize_w800_nl.webp",
+    "genero": "masculino"
+  },
+  {
+    "nome": "Conjunto Camiseta + Short Moletom Synaworld Central Trap Hip Hop Conjunto Y2k Streetwear Syna Shirt de Verão",
+    "preco": 36.9,
+    "categoria": "Conjuntos",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/2VuHPt9XPm",
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-825ba-mq6ei8dwzvuq42@resize_w800_nl.webp",
+    "genero": "unissex"
+  },
+  {
+    "nome": "Conjunto Streetwear NY Blessed Camiseta Camisa 100% Algodão + Short Mauricinho Tactel",
+    "preco": 55.9,
+    "categoria": "Conjuntos",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/2LarDaAAkl",
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-825zr-mj4a7d4psb2ec0@resize_w800_nl.webp",
+    "genero": "unissex"
+  },
+  {
+    "nome": "Conjunto Camiseta Algodão E Bermuda Moletom Streetwar Camisa Brooklyn 66",
+    "preco": 72.89,
+    "categoria": "Conjuntos",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/1W1kE3DLRc",
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-824i3-mpxzv8nlcdfz6e@resize_w800_nl.webp",
+    "genero": "unissex"
+  },
+  {
+    "nome": "Kit Camiseta Bermuda Estilo Y2K Streetwear Unissex Estampa A Fashion Korean Camisa",
+    "preco": 79.9,
+    "categoria": "Conjuntos",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/1LiK1kDymb",
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-8259p-mt9o4dhnupl10d@resize_w800_nl.webp",
+    "genero": "unissex"
+  },
+  {
+    "nome": "Pochete Bolsa Transversal Shoulder Bag Hurley Resistente Masculina Feminina",
+    "preco": 78.9,
+    "categoria": "Bolsas",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/5qAjO1Re7u",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-lx9ra0jec03ab6@resize_w800_nl.webp",
+    "genero": "unissex"
+  },
+  {
+    "nome": "pochete cartucheira de perna Back to Skull Bag B.D.O (Bolsa Herança  da Caveira BDO)",
+    "preco": 29.99,
+    "categoria": "Bolsas",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/6AnZmdQNS0",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-m0okaeo4832913@resize_w800_nl.webp",
+    "genero": "unissex"
+  },
+  {
+    "nome": "Pochete Chronic Tag Street New 026  - Preta",
+    "preco": 122.27,
+    "categoria": "Bolsas",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/60U9aKR0mz",
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-820ns-mng1kkd5h8uac5@resize_w800_nl.webp",
+    "genero": "unissex"
+  },
+  {
+    "nome": "Envio 24h São Paulo Pulseira Punk Com Punho De Couro Para Mulheres E Homens , Hip Hop , Multicamadas,Larga,Estilo Rua",
+    "preco": 16.98,
+    "categoria": "Pulseiras",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/6VQQBFP6m6",
+    "foto": "https://down-br.img.susercontent.com/file/cn-11134207-820l4-mwjy6xrkdh5b24@resize_w800_nl.webp",
+    "genero": "unissex"
+  },
+  {
+    "nome": "Pulseiras Y2K Cyberpunk - Conjunto de Pulseiras de Couro com Studs e Espinhos, Estilo Alternativo e Moderno-TL",
+    "preco": 18.98,
+    "categoria": "Pulseiras",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/1gLAQN82q8",
+    "foto": "https://down-br.img.susercontent.com/file/cn-11134207-820l4-mx0lixazpcsy32@resize_w800_nl.webp",
+    "genero": "unissex"
+  },
+  {
+    "nome": "Pulseira masculina estilo hip-hop, de aço inoxidável, frontal e traseira, simples e dominadora, punk, de alta qualidade",
+    "preco": 27.0,
+    "categoria": "Pulseiras",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/1qeacg7PVB",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-81z1k-me0u6xs5u0oy77@resize_w800_nl.webp",
+    "genero": "masculino"
+  },
+  {
+    "nome": "Kit 4 Pulseiras Unissex Punk Rock Góticas com Spikes, Tachas, Estrelas e Corrente – Grafite/Preto e Prateado",
+    "preco": 29.99,
+    "categoria": "Pulseiras",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/1LiK1l9JW6",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820m1-mspm0oed8y6f67@resize_w800_nl.webp",
+    "genero": "unissex"
+  },
+  {
+    "nome": "Brinco  Argola Masculino Feminino Cravejado Strass Brilho",
+    "preco": 13.9,
+    "categoria": "Brincos",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/2LarDb5VUK",
+    "foto": "https://down-br.img.susercontent.com/file/a48e1317d4e95101326eb32770fd7a81@resize_w800_nl.webp",
+    "genero": "unissex"
+  },
+  {
+    "nome": "Camiseta OVERSIZED Streetwear Estampada Stave Smile",
+    "preco": 59.9,
+    "categoria": "Estampadas",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/8Ks4MdHrX8",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820m9-muwo0a0fp81vbb@resize_w800_nl.webp",
+    "genero": "unissex"
+  },
+  {
+    "nome": "Camiseta New York King 93 Camisa Streetwear Algodão Premium Casual Estampada Stylos",
+    "preco": 29.63,
+    "categoria": "Estampadas",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/8VBUYwHECB",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lo-mlzgjyad3lds6c@resize_w800_nl.webp",
+    "genero": "unissex"
+  },
+  {
+    "nome": "Camiseta Grin Fang Mouth Estampada Boxy Oversized Estilosa Divertida Moderna Streetwear",
+    "preco": 46.99,
+    "categoria": "Estampadas",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/8fUulFGarE",
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-81zus-mmo1hwl7dwch84@resize_w800_nl.webp",
+    "genero": "unissex"
+  },
+  {
+    "nome": "Camiseta Los Angeles Masculina Preta Estampada Frente e Costas Oversized Streetwear Unissex",
+    "preco": 36.9,
+    "categoria": "Estampadas",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/9KkbYTeSCx",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lz-mumcsrojqozk7b@resize_w800_nl.webp",
+    "genero": "masculino"
+  },
+  {
+    "nome": "Blusa De Frio Moletom Feminino Liso Look Básico Casual Chic Casaco Com Capuz Algodão Premium",
+    "preco": 42.96,
+    "categoria": "Moletom",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/AUwYwca0qC",
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-82613-mldlq9ovmm14fa@resize_w800_nl.webp",
+    "genero": "feminino"
+  },
+  {
+    "nome": "Moletom Feminino Cropped Flanelado | Blusa de Frio Casual Moda Blogueira Confortável Inverno",
+    "preco": 41.96,
+    "categoria": "Moletom",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/A00ILhbur9",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820ld-mtp4hyour8xs83@resize_w800_nl.webp",
+    "genero": "feminino"
+  },
+  {
+    "nome": "Calça Wide Leg Jeans Feminina Marmorizada Cintura Alta 100% Algodão Premium",
+    "preco": 58.99,
+    "categoria": "Wide Leg",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/7Ag6yVHQs7",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820l6-mua1s0on4gld44@resize_w800_nl.webp",
+    "genero": "feminino"
+  },
+  {
+    "nome": "Calça Wide Leg Jeans Feminina Cintura Alta Pantalona",
+    "preco": 59.99,
+    "categoria": "Wide Leg",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/7KzXAoGnXA",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-81z1k-mftpfyzvikn40c@resize_w800_nl.webp",
+    "genero": "feminino"
+  },
+  {
+    "nome": "Calça Jeans Feminina Wide Leg Pantalona Grafite Marmorizada Cintura Alta 34 ao 44",
+    "preco": 46.36,
+    "categoria": "Wide Leg",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/7VIxN7GACD",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lc-mrmcbc9uji1068@resize_w800_nl.webp",
+    "genero": "feminino"
+  },
+  {
+    "nome": "Calça Jeans Feminina Wide Leg Cintura Alta Lisa ou Destroyed Rasgada Premium do 36 ao 44",
+    "preco": 50.9,
+    "categoria": "Wide Leg",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/7fcNZQFWrG",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820mc-mthcwrguy0ap46@resize_w800_nl.webp",
+    "genero": "feminino"
+  },
+  {
+    "nome": "SHORT MOM CINTURA ALTA JEANS PREMIUM",
+    "preco": 59.99,
+    "categoria": "Shorts",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/7pvnljEtWJ",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820mf-mu2dl8drl0ch35@resize_w800_nl.webp",
+    "genero": "feminino"
+  },
+  {
+    "nome": "Short Jeans Feminino Cintura Alta Barra Virada Sem Lycra Blogueira Sem Bolso",
+    "preco": 49.99,
+    "categoria": "Shorts",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/60U9aMmCe1",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-mdf6tdf1j9oxf7@resize_w800_nl.webp",
+    "genero": "feminino"
+  },
+  {
+    "nome": "Short Jeans Feminino Preto Stonado Cintura Alta Barra Desfiada 100% Algodão Casual Com Bolsos",
+    "preco": 49.92,
+    "categoria": "Shorts",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/6VQQBHkId8",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lq-mnvqi7515ypw7b@resize_w800_nl.webp",
+    "genero": "feminino"
+  },
+  {
+    "nome": "Sandália Papete Plataforma Feminina Estilosa Confortável Leve Antiderrapante Tendência Casual Lançamento",
+    "preco": 26.98,
+    "categoria": "Sandálias",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/qm3Qswo1b",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820m9-mo965lxe7qipaa@resize_w800_nl.webp",
+    "genero": "feminino"
+  },
+  {
+    "nome": "Perfume Hibernatus 100ml _ Paris Elysses",
+    "preco": 48.9,
+    "categoria": "Perfumes",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/8Ks4Mg2yFp",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134201-23020-ijjzb0ep5anv13@resize_w800_nl.webp",
+    "genero": "masculino"
+  },
+  {
+    "nome": "Trio Perfume Masculino 300ml | 211 For Men + Gold Milion + Selvage 100ml Cada",
+    "preco": 35.9,
+    "categoria": "Perfumes",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/3g6Eo6lThP",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820lh-mseg92p4be2s92@resize_w800_nl.webp",
+    "genero": "masculino"
+  },
+  {
+    "nome": "Fone De Ouvido Sem Fio E6s Bluetooth 5.0  Tws Preto",
+    "preco": 15.04,
+    "categoria": "Tech",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/2LarDfGbpw",
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-822yz-mi8voaunyole28@resize_w800_nl.webp",
+    "genero": "masculino"
+  },
+  {
+    "nome": "Fone Bluetooth Pro5 Premium | Imersão Total c Cancelamento Ruído Qualidade Superior p iPhoneAndroid",
+    "preco": 66.88,
+    "categoria": "Tech",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/2VuHPyFyUz",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-81z1k-mg4gj8nwxkw7e0@resize_w800_nl.webp",
+    "genero": "masculino"
+  },
+  {
+    "nome": "Fone de Ouvido Sem Fio Com Cancelamento De Ruído Bluetooth Pop-Up",
+    "preco": 59.99,
+    "categoria": "Tech",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/20y0p3HsVu",
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-7rffm-m4f5wo6pi7mjaa@resize_w800_nl.webp",
+    "genero": "masculino"
+  },
+  {
+    "nome": "Fone M10 De Ouvido bluetooth 5.3 Sem Fio tws Estéreo Com Pod Carregador Power Bank",
+    "preco": 17.99,
+    "categoria": "Tech",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/2BHR1MHFAx",
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-8259y-mulayfalz1mt40@resize_w800_nl.webp",
+    "genero": "masculino"
+  },
+  {
+    "nome": "Smartwatch Samsung Galaxy Fit 3 Sm-R390 Relógio Digital 40mm Grafite",
+    "preco": 208.48,
+    "categoria": "Tech",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/9KkbYXGhai",
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-7rdwf-mcjnhbqzlmww8c@resize_w800_nl.webp",
+    "genero": "masculino"
+  },
+  {
+    "nome": "Relógio Smartwatch W99+ Plus Serie 9 Amoled Chat GPT 45mm Ilha Dinamica GPS Microwear Original",
+    "preco": 151.6,
+    "categoria": "Tech",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/9V41kqG4Fl",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-ls9g1zdtcnqcfa@resize_w800_nl.webp",
+    "genero": "masculino"
+  },
+  {
+    "nome": "Relogio Smartwatch Feminino Masculino  Series 10 Para Android ios Faz Recebe Chamada",
+    "preco": 46.99,
+    "categoria": "Tech",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/9fNRx9FQuo",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-81ztc-mk9cs8cko8ap5e@resize_w800_nl.webp",
+    "genero": "masculino"
+  },
+  {
+    "nome": "Smartwatch WL23 PRO(46mm)2026 3 Pulseiras inteligente GPS unisex Esportes Faz Recebe Chamada",
+    "preco": 52.99,
+    "categoria": "Tech",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/9pgs9SEnZr",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820m0-mpp5kpuip537a4@resize_w800_nl.webp",
+    "genero": "masculino"
+  },
+  {
+    "nome": "Bainha Capinha De Celular Em Couro Legitimo - Vários Modelos",
+    "preco": 18.9,
+    "categoria": "Tech",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/A00ILlEAEu",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134201-23030-sp3gpz7tmnova9@resize_w800_nl.webp",
+    "genero": "masculino"
+  },
+  {
+    "nome": "BGM—Capinha Case Silicone Aveludada Para capinha iphone 11 12 13 14 15 16 Pro Max Premium",
+    "preco": 16.5,
+    "categoria": "Tech",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/Lpmq0FMZP",
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-825ak-msbv4czczk0986@resize_w800_nl.webp",
+    "genero": "masculino"
+  },
+  {
+    "nome": "Capinha Case PREMIUM A07 A17 A27 A37 A57 A08 A18 Silicone Aveludada",
+    "preco": 13.09,
+    "categoria": "Tech",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/qm3QvDSYW",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820l9-mpy12zhpovsx62@resize_w800_nl.webp",
+    "genero": "masculino"
+  },
+  {
+    "nome": "Carregador Turbo 50W Carregador Rápido Super Rápido Acompanha cabo USB C",
+    "preco": 18.88,
+    "categoria": "Tech",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/gSdEcE5tV",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-lzox24bojuwxc5@resize_w800_nl.webp",
+    "genero": "masculino"
+  },
+  {
+    "nome": "Cabo Carregador USB Typo C 1 Metro Para Android Galaxy Xiomi Moto G Carregamento Turbo Reforçado",
+    "preco": 10.0,
+    "categoria": "Tech",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/1BOtpXCBsc",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134201-820lh-mqy2kshjlo1x20@resize_w800_nl.webp",
+    "genero": "masculino"
+  },
+  {
+    "nome": "Cabo 4 em 1 Multifuncional Anti-Nó Flat Wire Carregador Rápido 65W Para iPhone Android Notebook PC 1 Metro",
+    "preco": 12.88,
+    "categoria": "Tech",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/115TdECpDb",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820l7-ms5r8z27tp8k0b@resize_w800_nl.webp",
+    "genero": "masculino"
+  },
+  {
+    "nome": "Cabo Carregador Tipo C Para Tipo C",
+    "preco": 16.9,
+    "categoria": "Tech",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/40j5CkVrIY",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820ld-mtyra9ympr7m22@resize_w800_nl.webp",
+    "genero": "masculino"
+  },
+  {
+    "nome": "ROMANTIC CROWN Garrafa Térmica 800ml Aço Inox 304 Grande Capacidade com 2 Formas de Beber para Viagem e Esporte",
+    "preco": 44.99,
+    "categoria": "Garrafas",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/4B2VP3VDxb",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820m6-muvpgy6h648z59@resize_w800_nl.webp",
+    "genero": "masculino"
+  },
+  {
+    "nome": "Garrafa Térmica Inox 500ml com Termômetro LED - Estilo Moderno e Isolamento Superior",
+    "preco": 18.51,
+    "categoria": "Garrafas",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/4fylzyTJwk",
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-7ravr-ma1alm0fi8pu71@resize_w800_nl.webp",
+    "genero": "masculino"
+  },
+  {
+    "nome": "Perfume Masculino Importado  Livence Rain 100ml | Marcante e Cheio de Atitude Entrega rapida",
+    "preco": 84.55,
+    "categoria": "Perfumes",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/9KkbYZ2lPf",
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-8262j-mjr5rbk92xol08@resize_w800_nl.webp",
+    "genero": "masculino"
+  },
+  {
+    "nome": "Perfume Saheb Intense Ard Al Zaafaran Masculino  50 ml • Alta Fixação • Importado • Aromático Amadeirado",
+    "preco": 75.0,
+    "categoria": "Perfumes",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/AUwYwhyK2u",
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-81zuf-mmjdbo32hnnl6e@resize_w800_nl.webp",
+    "genero": "masculino"
+  },
+  {
+    "nome": "Kit com 4 Perfumes Árabes Masculinos 100ml Cada Alta Fixação Importados",
+    "preco": 53.9,
+    "categoria": "Perfumes",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/115TdG3M3w",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820l9-mr1s244nilfr94@resize_w800_nl.webp",
+    "genero": "masculino"
+  },
+  {
+    "nome": "pulseira masculino de 3-5mm. Pulseira moderna de corrente de aço inoxidável",
+    "preco": 10.0,
+    "categoria": "Pulseiras",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/1BOtpZ2iiz",
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-7rblv-lpgtpxzuy9uf2d@resize_w800_nl.webp",
+    "genero": "masculino"
+  },
+  {
+    "nome": "Pulseira masculina fina aço inox Legítimo cirúrgico prata 1×1",
+    "preco": 9.9,
+    "categoria": "Pulseiras",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/gSdEe4cju",
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-7rbmi-m5g7gxuf60z8ca@resize_w800_nl.webp",
+    "genero": "masculino"
+  },
+  {
+    "nome": "Pulseira Corrente Figaro Fina de Aço Inoxidável - Jóias Punk Casual para Homens e Mulheres, Presente Perfeito para Rappers e Amantes",
+    "preco": 10.0,
+    "categoria": "Pulseiras",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/qm3Qx3zOx",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134201-7r98o-lxpnqp50vypi05@resize_w800_nl.webp",
+    "genero": "unissex"
+  },
+  {
+    "nome": "Pulseira  aco inox para masculina BANHADO",
+    "preco": 16.99,
+    "categoria": "Pulseiras",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/1gLAQU0oi8",
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-23010-q6uyxajwaumve1@resize_w800_nl.webp",
+    "genero": "masculino"
+  },
+  {
+    "nome": "Kit 3 Ou 1 Unidade Baby Tee Feminina Blusa Slim Fit Baby Look Manga Curta Blusa de Compressão Academia",
+    "preco": 14.99,
+    "categoria": "Blusas",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/8fUulM4tiY",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820m7-mnlye1mmakg264@resize_w800_nl.webp",
+    "genero": "feminino"
+  },
+  {
+    "nome": "Calça Wide Leg Jeans Feminina COM BRILHO GLITTER Cintura Alta 100% Algodão Premium CARAMELO SUJINHA",
+    "preco": 54.9,
+    "categoria": "Wide Leg",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/W9D2M0SFG",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820ls-mvgakezwq48y8f@resize_w800_nl.webp",
+    "genero": "feminino"
+  },
+  {
+    "nome": "Camiseta Oversized Personalizada com Sua Estampa Algodão 30.1 ou Malhão 240g Sua Arte Exclusiva Streetwear",
+    "preco": 49.9,
+    "categoria": "Estampadas",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/Lpmq315aF",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820m7-mquklr92baipf0@resize_w800_nl.webp",
+    "genero": "unissex"
+  },
+  {
+    "nome": "Camiseta Streetwear Masculina Feminina camisa 100% Algodão Estampada BART SIMPSON",
+    "preco": 29.45,
+    "categoria": "Estampadas",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/qm3QxzBZM",
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-821g8-mgx4r3e90niia5@resize_w800_nl.webp",
+    "genero": "unissex"
+  },
+  {
+    "nome": "Conjunto Streetwear Camiseta Y2k Bermuda Moletom Syna Hip Hop Estilo Gringo",
+    "preco": 79.9,
+    "categoria": "Conjuntos",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/3qPf0UE1eY",
+    "foto": "https://down-br.img.susercontent.com/file/br-11134207-820ld-ml6pigj1c8p0d9@resize_w800_nl.webp",
+    "genero": "unissex"
+  },
+  {
+    "nome": "Kit 12 Cuecas Boxer Masculina Microfibra Polo Wear",
+    "preco": 151.91,
+    "categoria": "Cuecas",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/3g6EoBEezX",
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-7rdw9-lzq40mkxuzvse1@resize_w800_nl.webp",
+    "genero": "masculino"
+  },
+  {
+    "nome": "Garrafa térmica de aço inoxidável de 1.000 ml, com coador de chá, para água/café, mantém bebidas quentes e frias",
+    "preco": 34.8,
+    "categoria": "Garrafas",
+    "loja": "Shopee",
+    "link": "https://s.shopee.com.br/1BOtpaoe26",
+    "foto": "https://down-br.img.susercontent.com/file/sg-11134201-825a6-mq33df0l9bm369@resize_w800_nl.webp",
+    "genero": "masculino"
   }
 ];
 
 var CHAVE_LOCAL = "lira-estilo-produtos-v1";
-var CATEGORIAS = ["Todos","Oversized","Básicas","Camisas","Polos","Regatas","Cargo","Jeans","Bermuda","Shorts","Jogger","Moletom","Jaquetas","Tênis","Feminino","Croppeds","Saias","Vestidos","Bonés","Correntes","Óculos","Relógios","Mochilas","Meias"];
+var CATEGORIAS = ["Todos", "Oversized", "Estampadas", "Básicas", "Regatas", "Cargo", "Jeans", "Wide Leg", "Bermuda", "Shorts", "Jogger", "Moletom", "Jaquetas", "Conjuntos", "Tênis", "Sandálias", "Croppeds", "Saias", "Blusas", "Bonés", "Correntes", "Pulseiras", "Brincos", "Óculos", "Relógios", "Mochilas", "Bolsas", "Meias", "Cuecas", "Perfumes", "Garrafas", "Tech"];
 var GRADIENTES = [
   "linear-gradient(145deg,#2b2118,#57402a)",
   "linear-gradient(145deg,#1a1f2e,#33406b)",
@@ -1257,6 +1633,8 @@ var GRADIENTES = [
   "linear-gradient(145deg,#26260f,#4d4d1a)"
 ];
 
+var generoAtivo = "masculino";
+try{ var gSalvo = localStorage.getItem("drip-genero-v1"); if(gSalvo === "feminino" || gSalvo === "masculino") generoAtivo = gSalvo; }catch(e){}
 var categoriaAtiva = "Todos";
 var lojaAtiva = "Todas as lojas"; // catalogo misturado, loja so no carrinho
 var termoBusca = "";
@@ -1309,10 +1687,37 @@ function desenharFiltroLojas(){
   });
 }
 
+function noGenero(p){
+  var g = p.genero || "unissex";
+  return g === "unissex" || g === generoAtivo;
+}
+function categoriasDoGenero(){
+  var presentes = {};
+  todosProdutos().forEach(function(p){ if(noGenero(p)) presentes[p.categoria] = 1; });
+  return CATEGORIAS.filter(function(cat){ return cat === "Todos" || presentes[cat]; });
+}
+function desenharGeneros(){
+  document.querySelectorAll("#generos button").forEach(function(b){
+    var ativo = b.getAttribute("data-genero") === generoAtivo;
+    b.className = ativo ? "ativo" : "";
+    b.setAttribute("aria-pressed", String(ativo));
+  });
+}
+document.getElementById("generos").addEventListener("click", function(ev){
+  var b = ev.target.closest("[data-genero]");
+  if(!b) return;
+  generoAtivo = b.getAttribute("data-genero");
+  try{ localStorage.setItem("drip-genero-v1", generoAtivo); }catch(e){}
+  categoriaAtiva = "Todos";
+  desenharGeneros();
+  desenharFiltros();
+  desenharGrade();
+});
+
 function desenharFiltros(){
   var nav = document.getElementById("filtros");
   nav.innerHTML = "";
-  CATEGORIAS.forEach(function(cat){
+  categoriasDoGenero().forEach(function(cat){
     var b = document.createElement("button");
     b.type = "button";
     b.textContent = cat;
@@ -1331,6 +1736,7 @@ function desenharGrade(){
   var grade = document.getElementById("grade");
   var termo = termoBusca.trim().toLowerCase();
   var lista = todosProdutos().filter(function(p){
+    if(!noGenero(p)) return false;
     var naCategoria = categoriaAtiva === "Todos" || p.categoria === categoriaAtiva;
     var naLoja = lojaAtiva === "Todas as lojas" || p.loja === lojaAtiva;
     if(!naLoja) return false;
@@ -1338,10 +1744,16 @@ function desenharGrade(){
     return naCategoria && noTermo;
   });
 
+  if(categoriaAtiva === "Todos"){
+    lista = lista.slice().sort(function(a,b){
+      return CATEGORIAS.indexOf(a.categoria) - CATEGORIAS.indexOf(b.categoria);
+    });
+  }
   listaAtual = lista;
   document.getElementById("contagem").innerHTML =
     "<b>" + lista.length + "</b> " + (lista.length === 1 ? "peça" : "peças") +
     (categoriaAtiva !== "Todos" ? " em " + escapar(categoriaAtiva) : " na vitrine") +
+    " · " + (generoAtivo === "feminino" ? "Feminino" : "Masculino") +
     (lojaAtiva !== "Todas as lojas" ? " · " + escapar(lojaAtiva) : "");
 
   if(!lista.length){
@@ -1635,6 +2047,7 @@ document.getElementById("abrirPedido").addEventListener("click", abrirPedido);
 document.getElementById("fecharPedido").addEventListener("click", fecharPedido);
 document.getElementById("pedidoFundo").addEventListener("click", function(ev){ if(ev.target === this) fecharPedido(); });
 
+desenharGeneros();
 desenharFiltros();
 desenharGrade();
 
