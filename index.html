@@ -1639,5 +1639,18 @@ desenharFiltros();
 desenharGrade();
 
 </script>
-<section style="max-width:1100px;margin:28px auto;padding:0 16px"><h2 style="text-align:center">Por que comprar pela DRIP?</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px"><div style="border:1px solid var(--linha);background:#fff;border-radius:16px;padding:18px"><b>Curadoria DRIP</b><p>A seleção é nossa: peças escolhidas uma a uma, sem garimpar por horas.</p></div><div style="border:1px solid var(--linha);background:#fff;border-radius:16px;padding:18px"><b>Entrega Shopee e Mercado Livre</b><p>Tu finaliza na loja oficial: a entrega, a troca e a garantia são da Shopee ou do Mercado Livre, com a segurança deles.</p></div><div style="border:1px solid var(--linha);background:#fff;border-radius:16px;padding:18px"><b>Preço da loja</b><p>Sem taxa extra pra você: o preço é o da loja.</p></div></div></section></body>
+<section style="max-width:1100px;margin:28px auto;padding:0 16px"><h2 style="text-align:center">Por que comprar pela DRIP?</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px"><div style="border:1px solid var(--linha);background:#fff;border-radius:16px;padding:18px"><b>Curadoria DRIP</b><p>A seleção é nossa: peças escolhidas uma a uma, sem garimpar por horas.</p></div><div style="border:1px solid var(--linha);background:#fff;border-radius:16px;padding:18px"><b>Entrega Shopee e Mercado Livre</b><p>Tu finaliza na loja oficial: a entrega, a troca e a garantia são da Shopee ou do Mercado Livre, com a segurança deles.</p></div><div style="border:1px solid var(--linha);background:#fff;border-radius:16px;padding:18px"><b>Preço da loja</b><p>Sem taxa extra pra você: o preço é o da loja.</p></div></div></section><script data-metrica-sistema="drip">
+(function(){var S="drip",U="https://xlwtwfnfkpsuktjhlraf.supabase.co",K="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhsd3R3Zm5ma3BzdWt0amhscmFmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyMDQzNzYsImV4cCI6MjExMjc4MDM3Nn0.DLoYZyDZ_XPxQNxi18AHWFb4iXtd4M3XQC3ZCZlpp-Q";
+window.metricaSistema=function(t){try{fetch(U+"/rest/v1/rpc/registrar_metrica_sistema",{method:"POST",headers:{apikey:K,Authorization:"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({p_sistema:S,p_tipo:t}),keepalive:true}).catch(function(){})}catch(e){}};
+var adm=/admin/.test(location.pathname);
+if(!adm){var k="metrica-visita-"+S;try{if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");metricaSistema("visita")}}catch(e){metricaSistema("visita")}}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button,a");if(!b)return;var t=(b.textContent||"").trim().toLowerCase();
+if(/adicionar ao carrinho/.test(t)){metricaSistema("produto_adicionado");var dk="metrica-carrinho-"+S;try{if(!sessionStorage.getItem(dk)){sessionStorage.setItem(dk,"1");metricaSistema("carrinho_criado")}}catch(x){}}
+if(/^comprar na /.test(t))metricaSistema("pedido_finalizado");
+if(/adicionar|presentear|quero esse/.test(t)&&!/carrinho/.test(t)){metricaSistema("produto_adicionado");var ck="metrica-carrinho-"+S;try{if(!sessionStorage.getItem(ck)){sessionStorage.setItem(ck,"1");metricaSistema("carrinho_criado")}}catch(x){}}
+if(/finalizar|enviar pedido|confirmar.*pix|já paguei|ja paguei/.test(t))metricaSistema("pedido_finalizado");
+},true);
+})();
+</script>
+</body>
 </html>
